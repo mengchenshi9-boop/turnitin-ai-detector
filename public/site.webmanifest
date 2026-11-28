@@ -1,0 +1,16 @@
+{
+  "name": "Turnitin AI Detector",
+  "short_name": "Turnitin AI Detector",
+  "description": "Run a free AI check in your browser before you submit. Get an estimated AI score, sentence-level highlights and an honest explanation — no sign-up, nothing stored.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#16203a",
+  "theme_color": "#16203a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

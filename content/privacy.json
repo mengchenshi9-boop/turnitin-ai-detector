@@ -1,0 +1,43 @@
+{
+  "title": "Privacy Policy — Turnitin AI Detector",
+  "description": "The free browser estimate keeps your text on your device. Deep scans send text to our server. Here is exactly what is collected, stored, and how to have it deleted.",
+  "h1": "Privacy policy",
+  "heroText": "Turnitin AI Detector collects as little as possible: the free estimate never leaves your device, and the cloud deep scan stores only what a signed-in subscriber's report needs. This page says exactly what that means.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "free-estimate",
+      "title": "The free estimate",
+      "body": "The free ai checker runs entirely in your browser. Text you paste for an ai detection estimate is analysed on your device and is not sent to any server, logged, or stored by this site."
+    },
+    {
+      "id": "deep-scans",
+      "title": "Deep scans and accounts",
+      "body": "A deep scan is different: it sends the text you paste to this site's server, where the analysis runs, so that per-paragraph risk scores and a PDF report can be produced and stored for you. Deep scans are a paid feature with no free version, so no scan happens without a subscription."
+    },
+    {
+      "id": "what-is-stored",
+      "title": "What is stored",
+      "body": "For subscribers: your email address from checkout, your subscription status and remaining monthly scan allowance, and the reports your scans produced, so you can reopen them from your account.",
+      "items": [
+        {
+          "title": "Payment details",
+          "body": "Payments are handled by our payment provider. This site never sees or stores your card number."
+        },
+        {
+          "title": "Deletion",
+          "body": "Ask through the contact form, from the email address your subscription is under, and your stored reports and account data are deleted."
+        },
+        {
+          "title": "Changes",
+          "body": "If this policy changes in a way that matters to subscribers, the updated version appears on this page with a new date."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "dateModified": "2026-11-28"
+  }
+}

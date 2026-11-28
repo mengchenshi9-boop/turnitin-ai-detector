@@ -1,0 +1,407 @@
+"use client";
+
+import { useMemo, useRef, useState } from "react";
+import {
+  countWords,
+  estimateText,
+  WORD_LIMIT,
+} from "../../../lib/ai-estimate-core.mjs";
+import { formatMessage, type UiStrings } from "../../../lib/ui-strings";
+
+type EstimateResult = ReturnType<typeof estimateText>;
+
+/* The three one-click samples. Every one is real prose of the kind a
+   visitor brings, credited where it is not ours. */
+const SAMPLE_FORMULAIC = "In today's rapidly evolving digital landscape, it is important to note that artificial intelligence plays a pivotal role in shaping modern education. Furthermore, leveraging adaptive learning platforms streamlines assessment and fosters holistic development across diverse classrooms. Moreover, the multifaceted nature of these tools underscores the need for a comprehensive framework guiding their implementation. In conclusion, educators must delve into the intricate tapestry of technology if they hope to unlock unprecedented potential for all stakeholders.";
+const SAMPLE_FORMULAIC_CREDIT = "Formulaic specimen: stock academic prose written for this site.";
+const SAMPLE_HUMAN = "I failed my first driving test. The instructor said nothing for the whole drive back, which was worse than any list of mistakes. I sat in the car park for twenty minutes afterwards, watching a boy on a bike circle a puddle. When I tried again in June, I passed, and I cried in the car before I even started the engine.";
+const SAMPLE_HUMAN_CREDIT = "Human narrative: a first-person draft written for this site.";
+const SAMPLE_MIXED = "One dollar and eighty-seven cents. That was all. And sixty cents of it was in pennies. Pennies saved one and two at a time by bulldozing the grocer and the vegetable man and the butcher until one's cheeks burned with the silent imputation of parsimony that such close dealing implied. Three times Della counted it. One dollar and eighty-seven cents. And the next day would be Christmas. In today's rapidly evolving digital landscape, it is important to note that artificial intelligence plays a pivotal role in shaping modern education. Furthermore, leveraging adaptive learning platforms streamlines assessment and fosters holistic development across diverse classrooms. In conclusion, educators must delve into the intricate tapestry of technology if they hope to unlock unprecedented potential for all stakeholders.";
+const SAMPLE_MIXED_CREDIT = "Mixed draft: opens with O. Henry\u2019s \u201cThe Gift of the Magi\u201d (public domain).";
+
+// Licences for the three one-click samples, printed by the page just below the
+// tool card (inside the card they would crowd the first screen).
+export const EXAMPLE_CREDITS = `${SAMPLE_FORMULAIC_CREDIT} ${SAMPLE_HUMAN_CREDIT} ${SAMPLE_MIXED_CREDIT}`;
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+export function BrowserAiEstimate({
+  strings,
+  pricingHref,
+}: {
+  strings: UiStrings;
+  pricingHref: string;
+}) {
+  const [draft, setDraft] = useState("");
+  const [phase, setPhase] = useState<"input" | "working" | "result">("input");
+  const [result, setResult] = useState<EstimateResult | null>(null);
+  const [progress, setProgress] = useState({ done: 0, total: 1, loading: true });
+  const [error, setError] = useState<string | null>(null);
+  const [dismissed, setDismissed] = useState<number[]>([]);
+  const [showDismissed, setShowDismissed] = useState(false);
+  const [copied, setCopied] = useState<"ok" | "fail" | "">("");
+  const [collapsed, setCollapsed] = useState(false);
+  const draftRef = useRef<HTMLTextAreaElement | null>(null);
+
+  const words = useMemo(() => countWords(draft), [draft]);
+  const overLimit = words > WORD_LIMIT;
+  const ready = draft.trim().length > 0 && !overLimit;
+
+  const samples: Array<[string, string, string]> = [
+    ["formulaic-paragraph", strings.exampleFormulaic, SAMPLE_FORMULAIC],
+    ["human-narrative", strings.exampleHuman, SAMPLE_HUMAN],
+    ["mixed-text", strings.exampleMixed, SAMPLE_MIXED],
+  ];
+
+  function fireBeacon(name: string, props: Record<string, unknown>) {
+    const body = JSON.stringify({ name, path: location.pathname, props });
+    try {
+      if (typeof navigator.sendBeacon === "function") {
+        navigator.sendBeacon("/api/_site/events", new Blob([body], { type: "application/json" }));
+      } else {
+        void fetch("/api/_site/events", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body,
+          keepalive: true,
+        }).catch(() => undefined);
+      }
+    } catch {
+      // analytics must never break the tool
+    }
+  }
+
+  async function run(textArg?: string) {
+    const text = textArg ?? draft;
+    const n = countWords(text);
+    if (!text.trim()) {
+      setError(strings.emptyError);
+      draftRef.current?.focus();
+      return;
+    }
+    if (n > WORD_LIMIT) {
+      setError(formatMessage(strings.overLimit, { words: String(n) }));
+      return;
+    }
+    setError(null);
+    setCopied("");
+    setDismissed([]);
+    setShowDismissed(false);
+    setPhase("working");
+    setProgress({ done: 0, total: 1, loading: true });
+    await sleep(320);
+    let est: EstimateResult;
+    try {
+      est = estimateText(text);
+    } catch {
+      setPhase("input");
+      setError(strings.runtimeError);
+      return;
+    }
+    const total = Math.max(1, est.sentenceCount);
+    setProgress({ done: 0, total, loading: false });
+    const chunk = Math.max(1, Math.ceil(total / 14));
+    for (let done = chunk; done <= total + chunk; done += chunk) {
+      const d = Math.min(done, total);
+      setProgress({ done: d, total, loading: false });
+      await sleep(40);
+    }
+    setResult(est);
+    fireBeacon("tool_use", { tool: "browser-ai-estimate", words: n });
+    setPhase("result");
+    setCollapsed(true);
+  }
+
+  function loadSample(id: string) {
+    const found = samples.find(([sid]) => sid === id);
+    if (!found) return;
+    setDraft(found[2]);
+    void run(found[2]);
+  }
+
+  function onPrimary() {
+    if (phase === "working") return;
+    if (!draft.trim()) {
+      setError(strings.emptyError);
+      draftRef.current?.focus();
+      return;
+    }
+    if (overLimit) {
+      setError(formatMessage(strings.overLimit, { words: String(words) }));
+      return;
+    }
+    void run();
+  }
+
+  function clearAll() {
+    setDraft("");
+    setResult(null);
+    setError(null);
+    setPhase("input");
+    setCollapsed(false);
+    setProgress({ done: 0, total: 1, loading: true });
+    draftRef.current?.focus();
+  }
+
+  function openEditor() {
+    setCollapsed(false);
+    setTimeout(() => draftRef.current?.focus(), 30);
+  }
+
+  async function copyReport() {
+    if (!result) return;
+    const lines = [
+      `${strings.scoreLabel}: ${result.pct}% (${result.band.name})`,
+      `${result.words} words, ${result.sentenceCount} sentences — checked in the browser, nothing stored`,
+      "",
+      `${strings.flaggedTitle}:`,
+      ...result.flagged.slice(0, 30).map(
+        (f) => `- [${f.patterns[0]?.name ?? ""}] ${f.text}`
+      ),
+    ];
+    try {
+      await navigator.clipboard.writeText(lines.join("\n"));
+      setCopied("ok");
+    } catch {
+      setCopied("fail");
+    }
+  }
+
+  const visible = result
+    ? result.flagged
+        .map((f, i) => ({ f, i }))
+        .filter(({ i }) => showDismissed || !dismissed.includes(i))
+    : [];
+  const hiddenCount = result ? result.flagged.length - visible.length : 0;
+  const shown = visible.slice(0, 15);
+  const extraFlagged = visible.length - shown.length;
+  const barPct =
+    progress.loading ? 6 : Math.round((progress.done / progress.total) * 100);
+  const stageLabel = progress.loading
+    ? strings.stageLoading
+    : formatMessage(strings.stageChecking, {
+        done: String(progress.done),
+        total: String(progress.total),
+      });
+
+  return (
+    <section
+      className="proof tool-card"
+      id="check"
+      data-capability="browser-ai-estimate" data-operation="estimate"
+      data-state={phase === "result" ? "success" : phase === "working" ? "processing" : error || overLimit ? "error" : "input"}
+    >
+      {collapsed && result && (
+        <button type="button" className="draft-summary" onClick={openEditor}>
+          {formatMessage(strings.draftSummary, { words: String(result.words) })}
+        </button>
+      )}
+      <div className="draft-editor" hidden={collapsed && !!result}>
+          <label className="tool-label" htmlFor="draft">
+            {strings.draftLabel}
+          </label>
+          <textarea
+            id="draft"
+            name="draft"
+            data-tool-input="draft"
+            ref={draftRef}
+            className="field"
+            value={draft}
+            onChange={(e) => {
+              setDraft(e.target.value);
+              if (error) setError(null);
+            }}
+            placeholder={strings.draftPlaceholder}
+            rows={9}
+            spellCheck={false}
+          />
+      </div>
+
+      <div className="proof-tools">
+        <span className="count" aria-live="polite">
+          {formatMessage(strings.wordCount, { words: String(words) })}
+        </span>
+        <span className="hint-line">{strings.reliabilityHint}</span>
+        <button
+          type="button"
+          className="btn"
+          data-jtbd-action="estimate"
+          aria-disabled={!draft.trim() || undefined}
+          
+          aria-busy={phase === "working"}
+          onClick={onPrimary}
+        >
+          {phase === "working" ? stageLabel : !ready ? strings.estimateNotReady : strings.estimateButton}
+        </button>
+      </div>
+
+      {overLimit && (
+        <p className="form-error" role="alert">
+          {formatMessage(strings.overLimit, { words: String(words) })}
+        </p>
+      )}
+      {error && !overLimit && (
+        <p className="form-error" role="alert">
+          {error}
+        </p>
+      )}
+
+      <p className="privacy-note">{strings.privacyLine}</p>
+
+      {phase === "working" && (
+        <div className="stage-line" role="status">
+          <span>{stageLabel}</span>
+          <div
+            className={`bar${progress.loading ? " live" : ""}`}
+            role="progressbar"
+            aria-label={strings.workingNote}
+            aria-valuemin={0}
+            aria-valuemax={progress.total}
+            aria-valuenow={progress.done}
+          >
+            <i style={{ width: `${barPct}%` }} />
+          </div>
+        </div>
+      )}
+
+      {result && (
+        <div className="result" data-tool-output="estimated-ai-score">
+          <div className="score-row">
+            <div>
+              <p className="score-label">{strings.scoreLabel}</p>
+              <p className="score">{result.pct}%</p>
+            </div>
+            <div className="score-side">
+              <p className="band-line">
+                {strings.bandLabel}: <strong>{result.band.name}</strong>
+              </p>
+              <p className="hint-line">
+                {formatMessage(strings.checkedNote, {
+                  words: String(result.words),
+                  sentences: String(result.sentenceCount),
+                })}
+              </p>
+              {result.short && <p className="hint-line">{strings.shortNote}</p>}
+            </div>
+          </div>
+
+          <div className="gauge" aria-hidden="true">
+            <div className="gauge-rail">
+              <span className="gauge-chip" style={{ left: `${result.pct}%` }}>
+                {result.pct}%
+              </span>
+              <i className="gauge-needle" style={{ left: `${result.pct}%` }} />
+            </div>
+            <div className="gauge-scale">
+              <span>{strings.gaugeLow}</span>
+              <span>{strings.gaugeMedium}</span>
+              <span>{strings.gaugeHigh}</span>
+            </div>
+          </div>
+
+          <div className="means">
+            <h3>{strings.meansTitle}</h3>
+            <p>{strings.meansBody}</p>
+            <h3 className="means-not">{strings.meansNotTitle}</h3>
+            <p>{strings.meansNotBody}</p>
+          </div>
+
+          <h3>{strings.flaggedTitle}</h3>
+          {shown.length === 0 ? (
+            <p className="hint-line">{strings.noneFlagged}</p>
+          ) : (
+            <ul className="sentences">
+              {shown.map(({ f, i }) => (
+                <li className="sent" key={i} data-dismissed={dismissed.includes(i) || undefined}>
+                  <p className="sent-text">
+                    <span className="mark">{f.text}</span>
+                  </p>
+                  <span className="pattern">{f.patterns[0]?.name}</span>
+                  <p className="reason">
+                    <strong>{strings.flagWhy}</strong> {f.patterns[0]?.why}
+                  </p>
+                  <button
+                    type="button"
+                    className="x-btn"
+                    aria-label={strings.dismissOneLabel}
+                    onClick={() =>
+                      setDismissed((d) => (d.includes(i) ? d : [...d, i]))
+                    }
+                  >
+                    ×
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {(hiddenCount > 0 || extraFlagged > 0) && (
+            <div className="sentences-foot">
+              {hiddenCount > 0 &&
+                (showDismissed ? (
+                  <button type="button" className="link-quiet" onClick={() => setShowDismissed(false)}>
+                    {strings.hideDismissed}
+                  </button>
+                ) : (
+                  <button type="button" className="link-quiet" onClick={() => setShowDismissed(true)}>
+                    {formatMessage(strings.showDismissed, { count: String(hiddenCount) })}
+                  </button>
+                ))}
+              {hiddenCount > 0 && (
+                <button type="button" className="link-quiet" onClick={() => setDismissed(result.flagged.map((_, i) => i))}>
+                  {strings.dismissAll}
+                </button>
+              )}
+              {extraFlagged > 0 && (
+                <span>{formatMessage(strings.moreFlagged, { count: String(extraFlagged) })}</span>
+              )}
+            </div>
+          )}
+
+          {result.band.key === "high" && (
+            <div className="upsell">
+              <div className="upsell-copy">
+                <p className="band-line">
+                  <strong>{strings.upsellTitle}</strong>
+                </p>
+                <p className="hint-line">{strings.upsellBody}</p>
+              </div>
+              <div className="upsell-actions">
+                <a className="btn" href={pricingHref}>
+                  {strings.comparePlans}
+                </a>
+              </div>
+            </div>
+          )}
+
+          <div className="actions-row">
+            <button type="button" className="link-quiet" onClick={copyReport}>
+              {copied === "ok" ? strings.copied : copied === "fail" ? strings.copyFail : strings.copyReport}
+            </button>
+            <button type="button" className="link-quiet" onClick={clearAll}>
+              {strings.resetAction}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {(
+        <div className="examples-row">
+          <span className="hint-line">{strings.examplesLabel}</span>
+          {samples.map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              className="example-link"
+              data-tool-sample={id}
+              data-shipsite-example={id}
+              onClick={() => loadSample(id)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
