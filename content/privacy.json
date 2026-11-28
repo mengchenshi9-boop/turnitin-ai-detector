@@ -1,8 +1,8 @@
 {
   "title": "Privacy Policy — Turnitin AI Detector",
-  "description": "The free browser estimate keeps your text on your device. Deep scans send text to our server. Here is exactly what is collected, stored, and how to have it deleted.",
+  "description": "The free estimate and the free deep scan keep your text on your device. Here is exactly what this site collects, what it stores, and how to have anything deleted.",
   "h1": "Privacy policy",
-  "heroText": "Turnitin AI Detector collects as little as possible: the free estimate never leaves your device, and the cloud deep scan stores only what a signed-in subscriber's report needs. This page says exactly what that means.",
+  "heroText": "Turnitin AI Detector collects as little as possible: the free estimate and the free deep scan run entirely on your device, and nothing you paste is sent anywhere. This page says exactly what that means.",
   "ctas": [],
   "sections": [
     {
@@ -13,12 +13,12 @@
     {
       "id": "deep-scans",
       "title": "Deep scans and accounts",
-      "body": "A deep scan is different: it sends the text you paste to this site's server, where the analysis runs, so that per-paragraph risk scores and a PDF report can be produced and stored for you. Deep scans are a paid feature with no free version, so no scan happens without a subscription."
+      "body": "A deep scan runs free on this site and, like the estimate, runs entirely in your browser: the text you paste is analysed on your device and never sent to this site's server. A Pro deep scan that runs on our servers is planned for launch; until sign-in and payments are connected there is no subscription and no paid tier."
     },
     {
       "id": "what-is-stored",
       "title": "What is stored",
-      "body": "For subscribers: your email address from checkout, your subscription status and remaining monthly scan allowance, and the reports your scans produced, so you can reopen them from your account.",
+      "body": "Once Pro opens: your email address from checkout, your subscription status and remaining monthly scan allowance, and the reports your scans produced, so you can reopen them from your account. Today the site stores only the messages you send through the contact form.",
       "items": [
         {
           "title": "Payment details",
@@ -26,7 +26,7 @@
         },
         {
           "title": "Deletion",
-          "body": "Ask through the contact form, from the email address your subscription is under, and your stored reports and account data are deleted."
+          "body": "Once Pro opens, ask through the contact form from your subscription's email address and your stored reports and account data are deleted. Today, ask through the contact form and your messages are deleted — just send the request from the same address."
         },
         {
           "title": "Changes",

@@ -84,7 +84,7 @@ export function PricingPlans({ strings, free, monthly, annual, planHref }: Props
   const annualCompare = annualPlan.compareNote ?? strings.monthlyComparison;
 
   return (
-    <div id="plans">
+    <div id="plan-cards">
       {/* The three-up grid is declared here so the pricing contract's first
           screen holds at 1440 regardless of the recipe's grid default; the
           cards stack below 900px. */}
@@ -116,7 +116,9 @@ export function PricingPlans({ strings, free, monthly, annual, planHref }: Props
           <div className="tier-body">
             <p>{renderInline(monthlyPlan.body ?? "")}</p>
           </div>
-          <a className="btn" href={monthlyPlan.href ?? "/contact/"}>{strings.askAboutPro}</a>
+          <button type="button" className="btn" disabled>
+            {strings.comingSoonCta}
+          </button>
           <p className="price-sub">{strings.comingSoonNote}</p>
         </div>
 
@@ -133,7 +135,9 @@ export function PricingPlans({ strings, free, monthly, annual, planHref }: Props
           <div className="tier-body">
             <p>{renderInline(annualPlan.body ?? "")}</p>
           </div>
-          <a className="btn" href={annualPlan.href ?? "/contact/"}>{strings.askAboutPro}</a>
+          <button type="button" className="btn" disabled>
+            {strings.comingSoonCta}
+          </button>
           <p className="price-sub">{strings.comingSoonNote}</p>
         </div>
       </div>

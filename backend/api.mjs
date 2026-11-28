@@ -4,6 +4,7 @@
 // noindex, redirects included.
 
 import { htmlPage, json, wantsHtml } from "./store.mjs";
+import { ensureSchema } from "./schema.mjs";
 import * as auth from "./auth.mjs";
 import * as engage from "./engage.mjs";
 import * as pay from "./pay.mjs";
@@ -41,12 +42,18 @@ export async function handleApi(request, env) {
   else if (route === "GET /api/auth/google/start") handler = auth.start;
   else if (route === "GET /api/auth/google/callback") handler = auth.callback;
   else if (route === "POST /api/auth/signout") handler = auth.signout;
+  else if (route === "POST /api/contact") handler = engage.contact;
   else if (route === "POST /api/_site/contact") handler = engage.contact;
   else if (route === "POST /api/_site/events") handler = engage.events;
   else if (route === "GET /api/stats/estimates") handler = engage.estimateStats;
 
   let response;
   if (handler) {
+    // The database the Worker is bound to may be fresh (a local stack, a
+    // throwaway check environment): make sure its tables exist before any
+    // handler touches it, so a valid message or event is never a 503 from a
+    // missing table.
+    await ensureSchema(env);
     try {
       response = await handler(env, request, params);
     } catch (error) {

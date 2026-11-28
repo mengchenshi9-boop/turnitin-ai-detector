@@ -41,6 +41,16 @@ function fmtDate(iso?: string | null): string {
   return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 }
 
+// The one-click sample document: three real paragraphs — the formulaic
+// specimen, a first-person draft, and the public-domain opening of O.
+// Henry's "The Gift of the Magi" — so one click shows paragraphs landing in
+// different risk bands, which is what the deep scan is for.
+const SAMPLE_DOCUMENT = `In today's rapidly evolving digital landscape, it is important to note that artificial intelligence plays a pivotal role in shaping modern education. Furthermore, leveraging adaptive learning platforms streamlines assessment and fosters holistic development across diverse classrooms. Moreover, the multifaceted nature of these tools underscores the need for a comprehensive framework guiding their implementation. In conclusion, educators must delve into the intricate tapestry of technology if they hope to unlock unprecedented potential for all stakeholders.
+
+I failed my first driving test. The instructor said nothing for the whole drive back, which was worse than any list of mistakes. I sat in the car park for twenty minutes afterwards, watching a boy on a bike circle a puddle. When I tried again in June, I passed, and I cried in the car before I even started the engine.
+
+One dollar and eighty-seven cents. That was all. And sixty cents of it was in pennies. Pennies saved one and two at a time by bulldozing the grocer and the vegetable man and the butcher until one's cheeks burned with the silent imputation of parsimony that such close dealing implied. Three times Della counted it. One dollar and eighty-seven cents. And the next day would be Christmas.`;
+
 // One panel, two lanes, never a visitor choice (the lane follows the plan):
 // every visitor gets the deep scan. Signed out or on the free plan it runs
 // entirely in this tab with the same engine as the home estimate — the text
@@ -66,6 +76,7 @@ export function DeepScanPanel({
   const [report, setReport] = useState<Report | null>(null);
   const [reports, setReports] = useState<ReportStub[]>([]);
   const [error, setError] = useState("");
+  const [collapsed, setCollapsed] = useState(false);
   const fieldRef = useRef<HTMLTextAreaElement>(null);
 
   // Completion beacons feed the site's own event record — the honest-proof
@@ -143,9 +154,10 @@ export function DeepScanPanel({
     void loadMe();
   }, [loadMe]);
 
-  async function runScan() {
-    const words = countWords(draft);
-    if (!draft.trim()) {
+  async function runScan(textArg?: string) {
+    const text = textArg ?? draft;
+    const words = countWords(text);
+    if (!text.trim()) {
       setError(strings.deepScanEmptyError);
       fieldRef.current?.focus();
       return;
@@ -163,7 +175,7 @@ export function DeepScanPanel({
         const res = await fetch("/api/scan/deep", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text: draft }),
+          body: JSON.stringify({ text }),
         });
         if (res.status === 401) {
           setMe(null);
@@ -198,6 +210,7 @@ export function DeepScanPanel({
         if (!data.report) throw new Error("no report");
         setStage(strings.scanStageSaving);
         setReport(data.report);
+        setCollapsed(true);
         setScanPhase("result");
         fireBeacon("tool_use", { tool: "pro-cloud-deep-scan", lane: "server" });
         setMe((m) => (m ? { ...m, plan: { ...(m.plan ?? {}), scansUsed: (m.plan?.scansUsed ?? 0) + 1 } } : m));
@@ -212,8 +225,8 @@ export function DeepScanPanel({
     setStage(strings.deepScanFreeStage);
     await new Promise((r) => setTimeout(r, 150));
     try {
-      const res = deepScan(draft);
-      const blocks = splitParagraphBlocks(draft);
+      const res = deepScan(text);
+      const blocks = splitParagraphBlocks(text);
       setReport({
         id: "",
         createdAt: new Date().toISOString(),
@@ -227,6 +240,7 @@ export function DeepScanPanel({
         })),
       });
       fireBeacon("tool_use", { tool: "pro-cloud-deep-scan", lane: "free", words });
+      setCollapsed(true);
       setScanPhase("result");
     } catch {
       setError(strings.deepScanFreeError);
@@ -278,7 +292,13 @@ export function DeepScanPanel({
     setDraft("");
     setReport(null);
     setError("");
+    setCollapsed(false);
     setScanPhase("input");
+  }
+
+  function loadSample() {
+    setDraft(SAMPLE_DOCUMENT);
+    void runScan(SAMPLE_DOCUMENT);
   }
 
   async function signOut() {
@@ -293,6 +313,8 @@ export function DeepScanPanel({
     setScanPhase("input");
   }
 
+  const shownParagraphs = report ? (report.paragraphs ?? []).slice(0, 6) : [];
+  const extraParagraphs = report ? (report.paragraphs ?? []).length - shownParagraphs.length : 0;
   const panelState =
     scanPhase === "result" ? "success" : scanPhase === "working" ? "processing" : error ? "error" : "input";
 
@@ -306,21 +328,37 @@ export function DeepScanPanel({
       {heading !== false && (
         <h2 className="panel-title">{pro ? strings.deepScanTitle : strings.deepScanFreeTitle}</h2>
       )}
-      <label className="tool-label" htmlFor="deep-scan-draft">
-        {strings.deepScanDraftLabel}
-      </label>
-      <textarea
-        id="deep-scan-draft"
-        name="draft"
-        data-tool-input="draft"
-        className="field"
-        ref={fieldRef}
-        rows={9}
-        spellCheck={false}
-        placeholder={strings.deepScanPlaceholder}
-        value={draft}
-        onChange={(e) => setDraft(e.target.value)}
-      />
+      <div className={report && scanPhase === "result" ? "tool-cols" : ""}>
+        <div className="tool-col">
+      {collapsed && report && (
+        <button
+          type="button"
+          className="draft-summary"
+          onClick={() => {
+            setCollapsed(false);
+            setTimeout(() => fieldRef.current?.focus(), 30);
+          }}
+        >
+          {formatMessage(strings.draftSummary, { words: String(countWords(draft)) })}
+        </button>
+      )}
+      <div className="draft-editor" hidden={collapsed && !!report}>
+        <label className="tool-label" htmlFor="deep-scan-draft">
+          {strings.deepScanDraftLabel}
+        </label>
+        <textarea
+          id="deep-scan-draft"
+          name="draft"
+          data-tool-input="draft"
+          className="field"
+          ref={fieldRef}
+          rows={9}
+          spellCheck={false}
+          placeholder={strings.deepScanPlaceholder}
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+        />
+      </div>
       <div className="proof-tools">
         <span className="count">{formatMessage(strings.wordCount, { words: String(countWords(draft)) })}</span>
         <button type="button" className="link-quiet" onClick={resetScan}>
@@ -331,7 +369,7 @@ export function DeepScanPanel({
           className="btn"
           data-jtbd-action="deep-scan"
           aria-disabled={!draft.trim() && scanPhase !== "working"}
-          onClick={runScan}
+          onClick={() => void runScan()}
         >
           {scanPhase === "working"
             ? stage
@@ -341,6 +379,21 @@ export function DeepScanPanel({
                 ? strings.deepScanButton
                 : strings.deepScanFreeButton}
         </button>
+      </div>
+      <div className="examples-row">
+        <span className="hint-line">{strings.examplesLabel}</span>
+        <button
+          type="button"
+          className="example-link"
+          data-tool-sample="deep-scan-sample-document"
+          data-shipsite-example="deep-scan-sample-document"
+          onClick={loadSample}
+        >
+          {strings.deepScanExampleLabel}
+        </button>
+        <span className="example-credit" data-shipsite-example-credit>
+          {strings.deepScanExampleCredit}
+        </span>
       </div>
       <p className="privacy-note">{pro ? strings.deepScanPrivacy : strings.privacyLine}</p>
       {error && (
@@ -358,7 +411,9 @@ export function DeepScanPanel({
         </div>
       )}
 
+        </div>
       {scanPhase === "result" && report && (
+        <div className="tool-col tool-col-result">
         <div className="result" data-tool-output="deep-scan-report">
           <div className="score-row">
             <div>
@@ -373,17 +428,17 @@ export function DeepScanPanel({
               <p className="hint-line">{formatMessage(strings.reportFrom, { date: fmtDate(report.createdAt) })}</p>
             </div>
           </div>
-          <div className="means">
-            <h3>{strings.guideTitle}</h3>
+          <details className="means">
+            <summary>{strings.guideTitle}</summary>
             <p>{strings.guideOverall}</p>
             {report.paragraphs?.some((p) => p.band.key === "high") && <p>{strings.guideHigh}</p>}
             {report.paragraphs?.some((p) => p.band.key === "medium") && <p>{strings.guideMedium}</p>}
             {report.paragraphs?.every((p) => p.band.key === "low") && <p>{strings.guideLow}</p>}
             <p>{strings.guideKeep}</p>
-          </div>
+          </details>
           <h3>{strings.paragraphListTitle}</h3>
           <ul className="paragraph-risk">
-            {(report.paragraphs ?? []).map((p) => (
+            {shownParagraphs.map((p) => (
               <li className="para-risk" key={p.index}>
                 <p className="band-line">
                   {formatMessage(strings.paragraphLine, { index: String(p.index), pct: String(p.pct), band: p.band.name })}
@@ -399,31 +454,24 @@ export function DeepScanPanel({
               </li>
             ))}
           </ul>
+          {extraParagraphs > 0 && (
+            <p className="hint-line">{formatMessage(strings.moreParagraphs, { count: String(extraParagraphs) })}</p>
+          )}
           <div className="actions-row">
-            {pro && report.id && (
-              <a className="link-quiet" href={`/api/scan/reports/${report.id}/export.pdf`} download>
-                {strings.exportPdf}
-              </a>
-            )}
-            {pro && report.id && (
-              <button type="button" className="link-quiet" onClick={() => deleteReport(report.id)}>
-                {strings.reportDelete}
-              </button>
-            )}
             <button type="button" className="link-quiet" onClick={resetScan}>
               {strings.resetAction}
             </button>
           </div>
         </div>
-      )}
-      {scanPhase === "result" && report && !pro && (
         <p className="hint-line">
           {strings.deepScanFreeNote}{" "}
           <a className="link-quiet" href={pricingHref}>
             {strings.comparePlans}
           </a>
         </p>
+        </div>
       )}
+      </div>
 
       {pro && (
         <>

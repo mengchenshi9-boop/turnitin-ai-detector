@@ -173,7 +173,7 @@ export function BrowserAiEstimate({
         .filter(({ i }) => showDismissed || !dismissed.includes(i))
     : [];
   const hiddenCount = result ? result.flagged.length - visible.length : 0;
-  const shown = visible.slice(0, 15);
+  const shown = visible.slice(0, 3);
   const extraFlagged = visible.length - shown.length;
   const barPct =
     progress.loading ? 6 : Math.round((progress.done / progress.total) * 100);
@@ -191,6 +191,8 @@ export function BrowserAiEstimate({
       data-capability="browser-ai-estimate" data-operation="estimate"
       data-state={phase === "result" ? "success" : phase === "working" ? "processing" : error || overLimit ? "error" : "input"}
     >
+      <div className={result ? "tool-cols" : ""}>
+        <div className="tool-col">
       {collapsed && result && (
         <button type="button" className="draft-summary" onClick={openEditor}>
           {formatMessage(strings.draftSummary, { words: String(result.words) })}
@@ -264,7 +266,26 @@ export function BrowserAiEstimate({
         </div>
       )}
 
+      {(
+        <div className="examples-row">
+          <span className="hint-line">{strings.examplesLabel}</span>
+          {samples.map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              className="example-link"
+              data-tool-sample={id}
+              data-shipsite-example={id}
+              onClick={() => loadSample(id)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+        </div>
       {result && (
+        <div className="tool-col tool-col-result">
         <div className="result" data-tool-output="estimated-ai-score">
           <div className="score-row">
             <div>
@@ -287,9 +308,6 @@ export function BrowserAiEstimate({
 
           <div className="gauge" aria-hidden="true">
             <div className="gauge-rail">
-              <span className="gauge-chip" style={{ left: `${result.pct}%` }}>
-                {result.pct}%
-              </span>
               <i className="gauge-needle" style={{ left: `${result.pct}%` }} />
             </div>
             <div className="gauge-scale">
@@ -299,12 +317,12 @@ export function BrowserAiEstimate({
             </div>
           </div>
 
-          <div className="means">
-            <h3>{strings.meansTitle}</h3>
+          <details className="means">
+            <summary>{strings.meansTitle}</summary>
             <p>{strings.meansBody}</p>
             <h3 className="means-not">{strings.meansNotTitle}</h3>
             <p>{strings.meansNotBody}</p>
-          </div>
+          </details>
 
           <h3>{strings.flaggedTitle}</h3>
           {shown.length === 0 ? (
@@ -364,7 +382,6 @@ export function BrowserAiEstimate({
                 <p className="band-line">
                   <strong>{strings.upsellTitle}</strong>
                 </p>
-                <p className="hint-line">{strings.upsellBody}</p>
               </div>
               <div className="upsell-actions">
                 <a className="btn" href={pricingHref}>
@@ -383,25 +400,9 @@ export function BrowserAiEstimate({
             </button>
           </div>
         </div>
-      )}
-
-      {(
-        <div className="examples-row">
-          <span className="hint-line">{strings.examplesLabel}</span>
-          {samples.map(([id, label]) => (
-            <button
-              key={id}
-              type="button"
-              className="example-link"
-              data-tool-sample={id}
-              data-shipsite-example={id}
-              onClick={() => loadSample(id)}
-            >
-              {label}
-            </button>
-          ))}
         </div>
       )}
+      </div>
     </section>
   );
 }

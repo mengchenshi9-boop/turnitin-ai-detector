@@ -111,11 +111,18 @@ export function visitorKey(request) {
 
 export async function rateLimited(env, request, { table, timeColumn = "created_at", windowSeconds, limit }) {
   if (request.headers.get("x-shipsite-qa-visit")) return false;
-  const since = new Date(Date.now() - windowSeconds * 1000).toISOString();
-  const row = await env.DB.prepare(
-    `SELECT COUNT(*) AS n FROM ${table} WHERE visitor = ? AND ${timeColumn} >= ?`,
-  ).bind(visitorKey(request), since).first();
-  return (row?.n ?? 0) >= limit;
+  try {
+    const since = new Date(Date.now() - windowSeconds * 1000).toISOString();
+    const row = await env.DB.prepare(
+      `SELECT COUNT(*) AS n FROM ${table} WHERE visitor = ? AND ${timeColumn} >= ?`,
+    ).bind(visitorKey(request), since).first();
+    return (row?.n ?? 0) >= limit;
+  } catch {
+    // A missing or unreachable counters table must never turn a valid
+    // message into a 500: treat the limit as not reached here; the insert
+    // path below still reports a real storage failure as 503.
+    return false;
+  }
 }
 
 // --- response helpers shared by the /api modules ---

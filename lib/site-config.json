@@ -327,28 +327,28 @@
       "children": [
         {
           "type": "nav",
-          "variant": "细头：方形品牌标 + 字标在左，Home/Pricing/Contact 靠拢成一组，Your Account 在最右",
-          "motion": "无"
+          "variant": "Thin header: square brand mark + wordmark left, Home/Pricing/Contact grouped close, Your Account far right",
+          "motion": "none"
         },
         {
           "type": "group",
-          "variant": "首屏舞台：主栏 + 桌面页边",
+          "variant": "First-screen stage: main column + desktop margin strip",
           "children": [
             {
               "type": "hero",
-              "variant": "左对齐 h1 + 一行导语，无眉标、无装饰图",
+              "variant": "Left-aligned h1 + one-line lede, no kicker, no decorative image",
               "emphasis": "lead",
-              "motion": "结果态时标题降到 34px、导语收起，过渡 240ms"
+              "motion": "In the result state the headline drops to 34px and the lede folds away; 240ms transition"
             },
             {
               "type": "tool",
-              "variant": "校样卡：粘贴框、计数与提示、Clear 与唯一实心主按钮；跑完后输入折成一行摘要，结果在同一张卡里出现",
+              "variant": "Proof card: paste box, count and hint, Clear and the single solid primary button; after a run the input folds into a one-line summary and the result appears in the same card",
               "capability": "browser-ai-estimate",
-              "motion": "刻度尺指针 360ms 滑到估计值，高亮句子逐条淡入（prefers-reduced-motion 下直接呈现）"
+              "motion": "Gauge needle slides to the estimate over 360ms; flagged sentences fade in one by one (shown instantly under prefers-reduced-motion)"
             },
             {
               "type": "media",
-              "variant": "桌面右侧 200px 竖幅页边照片带，整幅高，底部一行 13px 说明；1100px 隐藏",
+              "variant": "Desktop right-edge 200px vertical photo strip, full height, one 13px caption line at the bottom; hidden under 1100px",
               "emphasis": "quiet"
             }
           ]
@@ -383,7 +383,7 @@
               "children": [
                 {
                   "type": "media",
-                  "variant": "图片在上、三条局限在下",
+                  "variant": "Image above, three limitations below",
                   "source": "limitations"
                 }
               ]
@@ -399,7 +399,7 @@
               "children": [
                 {
                   "type": "prose",
-                  "variant": "与并排照片成对",
+                  "variant": "Paired with the photo beside it",
                   "source": "privacy"
                 }
               ]
@@ -437,18 +437,18 @@
           },
           {
             "type": "hero",
-            "variant": "定价页头：h1 + 一行导语，下方是月/年切换（默认月付）与开始免费检查的链接",
+            "variant": "Pricing header: h1 + one-line lede, below it the monthly/yearly toggle (monthly default) and a link to start the free check",
             "emphasis": "lead"
           },
           {
             "type": "cards",
-            "variant": "三档并排：Free / Pro monthly / Pro yearly，年付按折合月价 $8.25 做大字、旁标 sa",
+            "variant": "Three tiers side by side: Free / Pro monthly / Pro yearly; the yearly tier big figure is its $8.25 monthly equivalent, with the saving noted beside",
             "source": "plans",
-            "motion": "切换时价格数字 160ms 交叉淡入"
+            "motion": "Prices cross-fade over 160ms when the toggle switches"
           },
           {
             "type": "table",
-            "variant": "权益对照表：行标题在左，Free 与 Pro 两列",
+            "variant": "Benefits table: row titles on the left, Free and Pro columns",
             "source": "comparison",
             "mobilePresentation": "cards"
           },
@@ -487,7 +487,7 @@
                 "children": [
                   {
                     "type": "form",
-                    "variant": "留言卡：消息、邮箱、发送按钮与状态行，卡内左侧一条琥珀竖标记",
+                    "variant": "Message card: message, email, send button and status line, with an amber rule down the card left edge",
                     "capability": "contact-message",
                     "children": [
                       {
@@ -644,9 +644,9 @@
                 "children": [
                   {
                     "type": "statusStrip",
-                    "variant": "额度条：本月剩余 100 次深检中的 n 次，用实心琥珀段表示已用",
+                    "variant": "Allowance bar: n of this month 100 deep scans remaining, used scans shown as a solid amber segment",
                     "source": "allowance",
-                    "motion": "载入时额度段 300ms 填到当前值"
+                    "motion": "On load the allowance segment fills to its current value over 300ms"
                   }
                 ]
               },
@@ -656,7 +656,7 @@
                 "children": [
                   {
                     "type": "tool",
-                    "variant": "深检卡：粘贴框 + Run cloud deep scan，结果落在同一张卡里（逐段风险 + 解读 + PDF 导出）",
+                    "variant": "Deep-scan card: paste box + Run deep scan; the result lands in the same card (per-paragraph risk + interpretation)",
                     "capability": "pro-cloud-deep-scan"
                   }
                 ]
@@ -683,28 +683,28 @@
         "children": [
           {
             "type": "nav",
-            "variant": "细头：方形品牌标 + 字标在左，Home/Pricing/Contact 靠拢成一组，Your Account 在最右",
-            "motion": "无"
+            "variant": "Thin header: square brand mark + wordmark left, Home/Pricing/Contact grouped close, Your Account far right",
+            "motion": "none"
           },
           {
             "type": "group",
-            "variant": "首屏舞台：主栏 + 桌面页边",
+            "variant": "First-screen stage: main column + desktop margin strip",
             "children": [
               {
                 "type": "hero",
-                "variant": "左对齐 h1 + 一行导语，无眉标、无装饰图",
+                "variant": "Left-aligned h1 + one-line lede, no kicker, no decorative image",
                 "emphasis": "lead",
-                "motion": "结果态时标题降到 34px、导语收起，过渡 240ms"
+                "motion": "In the result state the headline drops to 34px and the lede folds away; 240ms transition"
               },
               {
                 "type": "tool",
-                "variant": "校样卡：粘贴框、计数与提示、Clear 与唯一实心主按钮；跑完后输入折成一行摘要，结果在同一张卡里出现",
+                "variant": "Proof card: paste box, count and hint, Clear and the single solid primary button; after a run the input folds into a one-line summary and the result appears in the same card",
                 "capability": "browser-ai-estimate",
-                "motion": "刻度尺指针 360ms 滑到估计值，高亮句子逐条淡入（prefers-reduced-motion 下直接呈现）"
+                "motion": "Gauge needle slides to the estimate over 360ms; flagged sentences fade in one by one (shown instantly under prefers-reduced-motion)"
               },
               {
                 "type": "media",
-                "variant": "桌面右侧 200px 竖幅页边照片带，整幅高，底部一行 13px 说明；1100px 隐藏",
+                "variant": "Desktop right-edge 200px vertical photo strip, full height, one 13px caption line at the bottom; hidden under 1100px",
                 "emphasis": "quiet"
               }
             ]
@@ -739,7 +739,7 @@
                 "children": [
                   {
                     "type": "media",
-                    "variant": "图片在上、三条局限在下",
+                    "variant": "Image above, three limitations below",
                     "source": "limitations"
                   }
                 ]
@@ -755,7 +755,7 @@
                 "children": [
                   {
                     "type": "prose",
-                    "variant": "与并排照片成对",
+                    "variant": "Paired with the photo beside it",
                     "source": "privacy"
                   }
                 ]
@@ -788,7 +788,7 @@
     {
       "id": "contact-message",
       "title": "Message the owner",
-      "summary": "联系页的留言表单：输入会被整理（去掉首尾空白、合并连续空格）后交给站点的联系表单投递。",
+      "summary": "The contact page message form: input is tidied (trim, collapse repeated spaces) and handed to the site contact form.",
       "operation": "text-transform",
       "params": {
         "pipeline": [
@@ -799,7 +799,7 @@
       },
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "留言只通过本站的联系表单投递，不进入任何检测流程；文本不会被用于训练。",
+      "privacyNote": "Messages are delivered only through this site contact form, never into any detection flow; the text is not used for training.",
       "inputs": [
         {
           "id": "message",
@@ -821,11 +821,11 @@
         }
       ],
       "states": {
-        "idle": "表单就绪，状态行写着回复时间。",
-        "working": "发送中，按钮显示 Sending…。",
-        "success": "状态行显示 Your message was sent — the owner normally replies within a few days.",
-        "error": "状态行显示原因与下一步（例如检查邮箱格式后重试）。",
-        "empty": "消息为空时按钮不可提交，并指向消息框。"
+        "idle": "Form ready; the status line shows the reply time.",
+        "working": "Sending; the button reads Sending…",
+        "success": "The status line reads: Your message was sent — the owner normally replies within a few days.",
+        "error": "The status line shows the reason and the next step (for example: check the email format and try again).",
+        "empty": "With an empty message the button refuses to submit and points at the message box."
       },
       "validation": [
         {
@@ -995,14 +995,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "payment_platform"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1334,5 +1326,13 @@
       ]
     }
   ],
-  "footerNote": "Turnitin AI Detector is an independent site run by its owner. It is not affiliated with, endorsed by or connected to Turnitin, LLC, and every score it shows is an estimate, not proof of AI writing."
+  "footerNote": "Turnitin AI Detector is an independent site run by its owner. It is not affiliated with, endorsed by or connected to Turnitin, LLC, and every score it shows is an estimate, not proof of AI writing.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  }
 }

@@ -12,8 +12,10 @@ export async function contact(env, request) {
   }
   const email = typeof body.email === "string" ? body.email.trim() : "";
   const message = typeof body.message === "string" ? body.message.trim() : "";
+  const name = typeof body.name === "string" ? body.name.trim() : "";
   if (!message) return json({ error: "invalid_message" }, 400);
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: "invalid_email" }, 400);
+  if (!/^[^@\s]+@[^@\s]+$/.test(email)) return json({ error: "invalid_email" }, 400);
+  if (name.length > 200) return json({ error: "invalid_name" }, 400);
   if (message.length > 20000) return json({ error: "message_too_long" }, 400);
   if (await rateLimited(env, request, { table: "shipsite_contact_messages", windowSeconds: 3600, limit: 10 })) {
     return json({ error: "rate_limited" }, 429);
@@ -24,7 +26,7 @@ export async function contact(env, request) {
   try {
     await env.DB.prepare(
       "INSERT INTO shipsite_contact_messages (id, path, payload, visitor, created_at) VALUES (?, ?, ?, ?, ?)",
-    ).bind(id("msg"), path, JSON.stringify({ email, message }), visitorKey(request), nowIso()).run();
+    ).bind(id("msg"), path, JSON.stringify({ name, email, message }), visitorKey(request), nowIso()).run();
   } catch (error) {
     console.error("contact storage failed", error);
     return json({ error: "storage_unavailable" }, 503);

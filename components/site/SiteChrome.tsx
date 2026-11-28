@@ -3,15 +3,16 @@
 import { usePathname } from "next/navigation";
 import type { Route, SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { PageViewBeacon } from "./PageViewBeacon";
 
 // The site's shared chrome: a thin header (square brand mark + wordmark left,
 // the nav links grouped close, a quiet "check your draft" link far right) and
 // a footer band one tone darker than the page. Every top-level page the site
-// publishes is reachable from this header or the footer. The header carries a
-// visible sign-in entry (data-shipsite-google-login) that starts the site's
-// Google sign-in route; until the owner connects the Google client it lands
-// on the readable "sign-in is not set up yet" page — an honest state, never
-// a dead link. Checkout controls still wait for payments to be connected.
+// publishes is reachable from this header or the footer. Free-first launch:
+// no sign-in entry and no checkout control anywhere — the free estimate
+// needs no account. Sign-in and payments return with the platform's own
+// change once the owner connects them; until then the plan cards describe
+// Pro and their only action reads "Coming soon".
 
 type ChromeProps = { route: Route; config: SiteConfig; currentPath?: string };
 
@@ -60,7 +61,6 @@ export function SiteHeader({ route, config, currentPath }: ChromeProps) {
         </nav>
         <div className="who">
           <a className="nav-quiet nav-only" href="/#check">{t.headerCheckCta}</a>
-          <a className="nav-quiet" data-shipsite-google-login href="/api/auth/google/start" rel="nofollow">Sign in</a>
           <details className="menu">
             <summary className="menu-btn" aria-label={t.menuLabel}>
               <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
@@ -111,8 +111,10 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         <div className="smallprint">
           <span>© {year} {config.brandName}</span>
           {config.footerNote ? <span>{config.footerNote}</span> : null}
+          <a href="https://shipsite.ai" rel="nofollow">Made with ShipSite.ai</a>
         </div>
       </div>
+      <PageViewBeacon />
     </footer>
   );
 }
