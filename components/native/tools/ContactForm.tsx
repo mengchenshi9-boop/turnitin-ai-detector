@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { capabilityRunners } from "../../../lib/capabilities";
-import { formatMessage, type UiStrings } from "../../../lib/ui-strings";
+import type { UiStrings } from "../../../lib/ui-strings";
 
 export function ContactForm({ strings }: { strings: UiStrings }) {
   const [email, setEmail] = useState("");
@@ -10,7 +10,7 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
   const [status, setStatus] = useState(strings.contactStatusIdle);
-  const [error, setError] = useState("");
+  const [failed, setFailed] = useState(false);
   const msgRef = useRef<HTMLTextAreaElement>(null);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -30,18 +30,18 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
       // trimmed message is still valid input for the contact endpoint.
     }
     if (!text) {
-      setError(strings.contactEmptyError);
+      setFailed(true);
       setStatus(strings.contactEmptyError);
       msgRef.current?.focus();
       return;
     }
     const mail = email.trim();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) {
-      setError(strings.contactEmailError);
+      setFailed(true);
       setStatus(strings.contactEmailError);
       return;
     }
-    setError("");
+    setFailed(false);
     setSending(true);
     setStatus(strings.contactSending);
     try {
@@ -50,7 +50,7 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: mail, message: text }),
       });
-      if (!res.ok) throw new Error("status " + res.status);
+      if (!res.ok) throw new Error("send failed");
       setDone(true);
       setStatus(strings.contactStatusSuccess);
       void fetch("/api/_site/events", {
@@ -58,12 +58,14 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: "contact-submit", path: "/contact/" }),
       }).catch(() => undefined);
-    } catch (err) {
+    } catch {
       setSending(false);
-      const reason = err instanceof Error ? err.message : "network";
-      setStatus(formatMessage(strings.contactSendError, { reason }));
+      setFailed(true);
+      setStatus(strings.contactSendError);
     }
   }
+
+  const state = done ? "success" : sending ? "working" : failed ? "error" : "idle";
 
   return (
     <form
@@ -71,6 +73,7 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
       data-shipsite-contact
       data-capability="contact-message"
       data-operation="text-transform"
+      data-state={state}
       onSubmit={onSubmit}
       noValidate
     >
@@ -84,7 +87,13 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
           rows={6}
           placeholder={strings.contactMessagePlaceholder}
           value={message}
-          onChange={(e) => setMessage(e.target.value)}
+          onChange={(e) => {
+            setMessage(e.target.value);
+            if (failed) {
+              setFailed(false);
+              setStatus(strings.contactStatusIdle);
+            }
+          }}
           required
         />
       </div>
@@ -97,19 +106,27 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
           className="input-line"
           placeholder={strings.contactEmailPlaceholder}
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            if (failed) {
+              setFailed(false);
+              setStatus(strings.contactStatusIdle);
+            }
+          }}
           required
         />
       </div>
-      <button type="submit" className="btn" aria-disabled={done}>
-        {done ? strings.contactSend : sending ? strings.contactSending : strings.contactSend}
+      <button type="submit" className="btn" data-jtbd-action="contact-message" aria-disabled={done || undefined}>
+        {sending ? (
+          <>
+            <span className="spinner" aria-hidden="true" />
+            {strings.contactSending}
+          </>
+        ) : (
+          strings.contactSend
+        )}
       </button>
-      {error && (
-        <p className="form-error" role="alert">
-          {error}
-        </p>
-      )}
-      <p className="status-line" data-shipsite-status role="status" aria-live="polite">
+      <p className="status-line" data-shipsite-status data-tool-output role="status" aria-live="polite">
         {status}
       </p>
     </form>

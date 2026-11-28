@@ -56,7 +56,7 @@ try {
   await page.goto(`${BASE}/`, { waitUntil: "load" });
   note("home h1 names the job", /AI/i.test((await page.locator("h1").first().textContent()) || ""), await page.title());
   note("tool on first screen", (await page.locator(ROOT).count()) === 1);
-  const notReady = await page.locator(BTN).getAttribute("aria-disabled");
+  const notReady = await page.locator(BTN).getAttribute("data-notready");
   const notReadyLabel = ((await page.locator(BTN).textContent()) || "").trim();
   note("empty: not-ready state", notReady === "true" && notReadyLabel.length > 0, `${notReady} "${notReadyLabel}"`);
   await page.locator(BTN).click({ force: true });

@@ -357,7 +357,7 @@ export function ogLocaleFor(code: string, override?: string): string {
   return OG_LOCALE_BY_LANGUAGE[language] ?? `${language}_${language.toUpperCase()}`;
 }
 
-const LANGUAGE_LABELS: Record<string, string> = { en: "English", zh: "中文", es: "Español", ja: "日本語", de: "Deutsch", pt: "Português" };
+const LANGUAGE_LABELS: Record<string, string> = { en: "English", zh: "Chinese", es: "Español", ja: "Japanese", de: "Deutsch", pt: "Português" };
 
 /** Self-named label for the primary language (locales carry their own). */
 export function languageLabel(code: string): string {

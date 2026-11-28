@@ -132,7 +132,7 @@
     },
     {
       "question": "What does the Pro deep scan add?",
-      "answer": "It re-checks up to 8,000 words on our server with the same detection code the browser estimate runs, and returns per-paragraph risk scores, a written interpretation guide, a stored report you can come back to, and a PDF export — useful when you want to show an advisor how your draft evolved. It is part of the paid Pro plan, which you can compare on [the pricing page](/pricing/)."
+      "answer": "It re-checks up to 8,000 words on our server with the same detection code the browser estimate runs, and returns per-paragraph risk scores and a written interpretation guide. It is part of the paid Pro plan, which you can compare on [the pricing page](/pricing/). The free in-tab result stays in your browser and offers no download."
     },
     {
       "question": "Can my school see that I used this?",
@@ -190,7 +190,7 @@
             "name": "What does the Pro deep scan add?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Per-paragraph risk scores, an interpretation guide, a stored report and a PDF export on up to 8,000 words, part of the paid Pro plan."
+              "text": "It re-checks up to 8,000 words on our server with the same detection code the browser estimate runs, and returns per-paragraph risk scores and a written interpretation guide. It is part of the paid Pro plan, which you can compare on the pricing page. The free in-tab result stays in your browser and offers no download."
             }
           },
           {

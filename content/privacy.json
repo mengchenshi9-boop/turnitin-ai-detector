@@ -13,7 +13,7 @@
     {
       "id": "deep-scans",
       "title": "Deep scans and accounts",
-      "body": "A deep scan is different: it sends the text you paste to this site's server, where the analysis runs, so that per-paragraph risk scores and a PDF report can be produced and stored for you. Deep scans are a paid feature with no free version, so no scan happens without a subscription."
+      "body": "A cloud deep scan is different: it sends the text you paste to this site's server, where the analysis runs, so that per-paragraph risk scores and a stored report can be produced for you. Cloud deep scans are part of the paid Pro plan; the free in-tab deep scan runs entirely in your browser and never sends your text anywhere."
     },
     {
       "id": "what-is-stored",

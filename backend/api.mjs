@@ -43,6 +43,7 @@ export async function handleApi(request, env) {
   else if (route === "POST /api/auth/signout") handler = auth.signout;
   else if (route === "POST /api/_site/contact") handler = engage.contact;
   else if (route === "POST /api/_site/events") handler = engage.events;
+  else if (route === "GET /api/stats/estimates") handler = engage.stats;
 
   let response;
   if (handler) {

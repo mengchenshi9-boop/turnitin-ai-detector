@@ -35,7 +35,12 @@ function decodeIdTokenPayload(jwt) {
 
 export async function me(env, request) {
   const session = await getSession(env, request);
-  if (!session) return json({ error: "not_signed_in" }, 401);
+  if (!session) {
+    // Signed out is a normal state, not an error: the page's single auth
+    // bootstrap must see a 200 here, so a page load makes no failed request,
+    // logs no console error and gives the client nothing to retry.
+    return json({ authenticated: false }, 200);
+  }
   const plan = await planFor(env, session.user_sub);
   const user = await env.DB.prepare("SELECT name FROM shipsite_users WHERE sub = ?")
     .bind(session.user_sub)

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import type { Route, SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -7,9 +8,9 @@ import { uiStringsFor } from "../../lib/ui-strings";
 // The site's shared chrome: a thin header (square brand mark + wordmark left,
 // the nav links grouped close, a quiet "check your draft" link far right) and
 // a footer band one tone darker than the page. Every top-level page the site
-// publishes is reachable from this header or the footer. At the free launch
-// there is no sign-in and nothing to buy, so the chrome carries no account or
-// checkout controls; they come back when payments are connected.
+// publishes is reachable from this header or the footer. The site launches
+// free-first: no sign-in entry and nothing bought from the header; checkout
+// and sign-in controls come back when the owner connects them.
 
 type ChromeProps = { route: Route; config: SiteConfig; currentPath?: string };
 
@@ -37,6 +38,46 @@ export function SiteHeader({ route, config, currentPath }: ChromeProps) {
   const nav = config.nav ?? [];
   const pathname = usePathname();
   const here = normalized(currentPath ?? pathname ?? route.path);
+
+  // The site's own page-view beacon: the first page view of a browser tab (or
+  // a view arriving from another host) is marked as an entrance, so the
+  // owner's visit counts read from the site's own event record.
+  useEffect(() => {
+    try {
+      let entrance = false;
+      try {
+        entrance = !sessionStorage.getItem("pv-entered");
+      } catch {
+        entrance = true;
+      }
+      try {
+        const refHost = document.referrer ? new URL(document.referrer).host : "";
+        if (refHost && refHost !== window.location.host) entrance = true;
+      } catch {
+        // opaque referrer: keep the tab flag
+      }
+      if (!entrance) return;
+      try {
+        sessionStorage.setItem("pv-entered", "1");
+      } catch {
+        // storage blocked: still count this view as an entrance
+      }
+      const path = normalized(window.location.pathname);
+      const w = window as unknown as { __pvSent?: Set<string> };
+      if (!w.__pvSent) w.__pvSent = new Set();
+      if (w.__pvSent.has(path)) return;
+      w.__pvSent.add(path);
+      void fetch("/api/_site/events", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: "page_view", path, props: { entrance: true } }),
+        keepalive: true,
+      }).catch(() => undefined);
+    } catch {
+      // analytics never blocks the page
+    }
+  }, []);
+
   return (
     <header className="site-header">
       <a className="skip-link" href="#main">{t.skipToContent}</a>
@@ -108,6 +149,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         <div className="smallprint">
           <span>© {year} {config.brandName}</span>
           {config.footerNote ? <span>{config.footerNote}</span> : null}
+          <a href="https://shipsite.ai">Made with ShipSite.ai</a>
         </div>
       </div>
     </footer>

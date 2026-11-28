@@ -37,32 +37,36 @@
       "table": {
         "caption": "Free vs Pro",
         "columns": [
+          "",
           "Free",
           "Pro"
         ],
         "rows": [
           {
             "cells": [
-              "Sign-in",
-              "None"
+              "Account",
+              "None — free use needs no account",
+              "Sign-in for Pro"
             ],
             "status": "working",
-            "recordKey": "cmp-signin",
+            "recordKey": "cmp-account",
             "observedAt": "2026-11-28T00:53:19.401Z"
           },
           {
             "cells": [
-              "Estimate, band and sentence highlights",
-              "Yes"
+              "The estimate: score, band and sentence highlights",
+              "Included",
+              "Included"
             ],
             "status": "working",
-            "recordKey": "cmp-core",
+            "recordKey": "cmp-estimate",
             "observedAt": "2026-11-28T00:53:19.401Z"
           },
           {
             "cells": [
-              "Per-paragraph risk scores and interpretation guide",
-              "No"
+              "Per-paragraph risk scores and an interpretation guide",
+              "Not included",
+              "Included with deep scans"
             ],
             "status": "working",
             "recordKey": "cmp-paragraph",
@@ -71,7 +75,8 @@
           {
             "cells": [
               "Stored report and PDF export",
-              "No"
+              "Not included",
+              "Included"
             ],
             "status": "working",
             "recordKey": "cmp-report",
@@ -79,20 +84,22 @@
           },
           {
             "cells": [
-              "Document limit",
-              "8,000 words"
+              "Words per document",
+              "Up to 8,000",
+              "Up to 8,000"
             ],
             "status": "working",
-            "recordKey": "cmp-limit",
+            "recordKey": "cmp-words",
             "observedAt": "2026-11-28T00:53:19.401Z"
           },
           {
             "cells": [
-              "How many checks a month",
-              "As many as you like"
+              "Deep scans a month",
+              "Unlimited in-tab checks",
+              "100"
             ],
             "status": "working",
-            "recordKey": "cmp-count",
+            "recordKey": "cmp-month",
             "observedAt": "2026-11-28T00:53:19.401Z"
           }
         ],

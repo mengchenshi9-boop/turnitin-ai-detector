@@ -66,9 +66,10 @@ const primary = {
   dismissedNote: "{count} highlight(s) dismissed.",
   moreFlagged: "+{count} more flagged sentences — revise these first, then rerun.",
   upsellTitle: "Want paragraph-level detail?",
-  upsellBody: "A Pro deep scan adds per-paragraph risk scores, a written interpretation guide, a stored report and a PDF export.",
+  upsellBody: "A Pro deep scan adds per-paragraph risk scores, a written interpretation guide and a stored report.",
   upsellButton: "Run a deeper cloud scan",
   comparePlans: "Compare Pro plans",
+  deepScanHint: "The free deep scan runs in this tab: same detection code as the estimate, per-paragraph risk scores on the page, nothing uploaded.",
   askAboutPro: "Ask about Pro",
   comingSoonNote: "Pro checkout opens at launch — nothing to buy today.",
   headerCheckCta: "Check your draft",
@@ -89,17 +90,17 @@ const primary = {
 
   // Pro cloud deep scan (pro-cloud-deep-scan)
   deepScanTitle: "Cloud deep scan",
-  deepScanLead: "For signed-in Pro subscribers: per-paragraph risk scores, an interpretation guide, a stored report and a PDF export.",
+  deepScanLead: "For signed-in Pro subscribers: per-paragraph risk scores, an interpretation guide and a stored report.",
   deepScanDraftLabel: "Paste the document to deep scan",
   deepScanPlaceholder: "Paste up to 8,000 words — one document uses one deep scan.",
   deepScanButton: "Run cloud deep scan",
   deepScanFreeTitle: "Deep scan in your browser",
   deepScanFreeButton: "Run deep scan",
   deepScanFreeStage: "Scoring paragraphs in this tab",
-  deepScanFreeNote: "This scan ran entirely in this tab. Pro adds a stored report, a PDF export and 100 cloud scans a month.",
+  deepScanFreeNote: "This scan ran entirely in this tab. Nothing left your device and no download is offered here — the complete result stays on this page. Pro adds a stored report and 100 cloud scans a month.",
   deepScanFreeError: "The scan could not run in this tab and nothing was sent anywhere. Paste the text again and try.",
   deepScanSectionTitle: "Deep scan",
-  deepScanSectionLead: "The same read, paragraph by paragraph: each flagged paragraph is named, scored and explained in plain words. Like the estimate above, it runs entirely in this tab; Pro adds a stored report, a PDF export and a monthly cloud allowance.",
+  deepScanSectionLead: "The same read, paragraph by paragraph: each flagged paragraph is named, scored and explained in plain words. Like the estimate above, it runs entirely in this tab; Pro adds a stored report and a monthly cloud allowance.",
   deepScanPrivacy: "This scan runs on this site's server over an encrypted connection; the text is deleted once your report is saved.",
   scanStageSending: "Encrypting and sending your document",
   scanStageScoring: "Scoring paragraphs on the server",
@@ -192,6 +193,14 @@ const primary = {
   accountSignedOutLead: "Sign in to see your remaining deep scans, reopen stored reports, and manage your Pro subscription.",
   googleSignInLabel: "Sign in with Google",
   errorGeneric: "Something went wrong loading your account. Reload the page to try again.",
+
+  // Honest proof strip (home)
+  proofTitle: "Counted, not claimed",
+  proofEstimates: "Browser estimates completed",
+  proofScans: "Cloud deep scans completed",
+  proofMethod: "The counts above are read from this site's own event record, not rounded up for marketing. The method behind every score is the perplexity-and-burstiness read described above; its known limits are listed on this page, and the updated date further down is the last review.",
+  proofPromise: "We never rewrite your text: the estimate reads what you pasted, scores it and hands the same words back. There is no humanizer here and there never will be.",
+  proofLanguage: "Scope, stated plainly: the estimate is validated on English academic prose. Text in other languages still gets a number, but no validated baseline sits behind it — read that number as a rough signal only.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

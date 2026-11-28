@@ -2,6 +2,7 @@ import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { renderInline } from "../../lib/md-inline";
 import { BrowserAiEstimate, EXAMPLE_CREDITS } from "./tools/BrowserAiEstimate";
 import { DeepScanPanel } from "./tools/DeepScanPanel";
+import { RealCounts } from "./tools/RealCounts";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import type { PageSection } from "../../lib/content";
@@ -52,7 +53,9 @@ function SectionTable({ section }: { section: PageSection }) {
           {table.rows.map((r, i) => (
             <tr key={i}>
               <th scope="row">{r.cells[0]}</th>
-              <td>{r.cells[1]}</td>
+              {r.cells.slice(1).map((c, j) => (
+                <td key={j}>{c}</td>
+              ))}
             </tr>
           ))}
         </tbody>
@@ -175,6 +178,16 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             </div>
           </div>
         ) : null}
+
+        <div className="wrap section" id="proof">
+          <div className="quiet-note proof-strip">
+            <h2>{t.proofTitle}</h2>
+            <RealCounts estimatesLabel={t.proofEstimates} scansLabel={t.proofScans} />
+            <p>{t.proofMethod}</p>
+            <p>{t.proofPromise}</p>
+            <p>{t.proofLanguage}</p>
+          </div>
+        </div>
 
         {notAffiliated ? (
           <div className="wrap section" id="not-affiliated">

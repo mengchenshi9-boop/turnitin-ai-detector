@@ -1,8 +1,8 @@
 {
   "title": "Your Account — Turnitin AI Detector",
-  "description": "Sign in to see your remaining deep scans, reopen stored reports, and manage your Pro subscription.",
+  "description": "See your deep-scan allowance, reopen stored reports, and manage your Pro subscription; the free in-tab deep scan works here with no account.",
   "h1": "Your account",
-  "heroText": "This page is for Pro subscribers: check your scan allowance, reopen stored reports, and manage your subscription in one place.",
+  "heroText": "This page is for Pro subscribers: check your scan allowance, reopen stored reports, and manage your subscription in one place. The free in-tab deep scan below works for every visitor — no account needed.",
   "ctas": [],
   "sections": [
     {
@@ -18,7 +18,7 @@
     {
       "id": "subscription",
       "title": "Manage your subscription",
-      "body": "Change or cancel your plan from here: cancelling opens the payment provider's portal one click away, with no extra confirmation screen, and keeps your access until the end of the paid period. The refund policy covers charges made in the last 14 days."
+      "body": "When Pro checkout is connected you will change or cancel your plan here: cancelling happens in the payment provider's portal one click away, with no extra confirmation screen, and keeps your access until the end of the paid period. The refund policy covers charges made in the last 14 days."
     }
   ],
   "schema": {

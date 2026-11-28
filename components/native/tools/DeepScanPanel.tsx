@@ -3,6 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { countWords, deepScan, splitParagraphBlocks, WORD_LIMIT } from "../../../lib/ai-estimate-core.mjs";
 import { formatMessage, type UiStrings } from "../../../lib/ui-strings";
+import { pressDown, pressUp, pressKey } from "../../../lib/press";
+import {
+  EXAMPLE_CREDITS,
+  SAMPLE_FORMULAIC,
+  SAMPLE_HUMAN,
+  SAMPLE_MIXED,
+} from "../../../lib/sample-texts";
 
 type Plan = {
   tier?: string | null;
@@ -51,12 +58,10 @@ function fmtDate(iso?: string | null): string {
 export function DeepScanPanel({
   strings,
   pricingHref,
-  portalHref,
   heading,
 }: {
   strings: UiStrings;
   pricingHref: string;
-  portalHref: string;
   heading?: boolean;
 }) {
   const [me, setMe] = useState<Me | null>(null);
@@ -67,6 +72,28 @@ export function DeepScanPanel({
   const [reports, setReports] = useState<ReportStub[]>([]);
   const [error, setError] = useState("");
   const fieldRef = useRef<HTMLTextAreaElement>(null);
+
+  // The same three real one-click samples the estimate offers; each runs the
+  // panel's own lane end to end.
+  const samples: Array<[string, string, string]> = [
+    ["formulaic-paragraph", strings.exampleFormulaic, SAMPLE_FORMULAIC],
+    ["human-narrative", strings.exampleHuman, SAMPLE_HUMAN],
+    ["mixed-text", strings.exampleMixed, SAMPLE_MIXED],
+  ];
+
+  function fireBeacon(name: string, props: Record<string, unknown>) {
+    try {
+      const body = JSON.stringify({ name, path: window.location.pathname, props });
+      fetch("/api/_site/events", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body,
+        keepalive: true,
+      }).catch(() => undefined);
+    } catch {
+      /* the scan result never depends on the beacon */
+    }
+  }
 
   const pro = !!(me?.plan?.status === "active" && !!me?.plan?.tier);
   const plan = me?.plan ?? null;
@@ -116,9 +143,10 @@ export function DeepScanPanel({
     void loadMe();
   }, [loadMe]);
 
-  async function runScan() {
-    const words = countWords(draft);
-    if (!draft.trim()) {
+  async function runScan(textArg?: string) {
+    const text = textArg ?? draft;
+    const words = countWords(text);
+    if (!text.trim()) {
       setError(strings.deepScanEmptyError);
       fieldRef.current?.focus();
       return;
@@ -136,7 +164,7 @@ export function DeepScanPanel({
         const res = await fetch("/api/scan/deep", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text: draft }),
+          body: JSON.stringify({ text }),
         });
         if (res.status === 401) {
           setMe(null);
@@ -184,8 +212,8 @@ export function DeepScanPanel({
     setStage(strings.deepScanFreeStage);
     await new Promise((r) => setTimeout(r, 150));
     try {
-      const res = deepScan(draft);
-      const blocks = splitParagraphBlocks(draft);
+      const res = deepScan(text);
+      const blocks = splitParagraphBlocks(text);
       setReport({
         id: "",
         createdAt: new Date().toISOString(),
@@ -199,6 +227,9 @@ export function DeepScanPanel({
         })),
       });
       setScanPhase("result");
+      // The free lane's completed scan joins the site's event record — the
+      // same record the honest-proof strip counts. Integers only, no draft.
+      fireBeacon("tool_use", { tool: "pro-cloud-deep-scan", lane: "in-tab", words: res.words });
     } catch {
       setError(strings.deepScanFreeError);
       setScanPhase("input");
@@ -243,6 +274,14 @@ export function DeepScanPanel({
     } catch {
       /* keep the list as it is; the visitor can retry */
     }
+  }
+
+  function loadSample(id: string) {
+    const found = samples.find(([sampleId]) => sampleId === id);
+    if (!found) return;
+    setError("");
+    setDraft(found[2]);
+    void runScan(found[2]);
   }
 
   function resetScan() {
@@ -294,15 +333,18 @@ export function DeepScanPanel({
       />
       <div className="proof-tools">
         <span className="count">{formatMessage(strings.wordCount, { words: String(countWords(draft)) })}</span>
-        <button type="button" className="link-quiet" onClick={resetScan}>
-          {strings.clearInput}
-        </button>
         <button
           type="button"
           className="btn"
           data-jtbd-action="deep-scan"
-          aria-disabled={!draft.trim() && scanPhase !== "working"}
-          onClick={runScan}
+          aria-describedby="deep-scan-hint"
+          data-notready={!draft.trim() && scanPhase !== "working"}
+          onClick={() => void runScan()}
+          onPointerDown={pressDown}
+          onPointerUp={pressUp}
+          onPointerLeave={pressUp}
+          onKeyDown={(e) => pressKey(e, true)}
+          onKeyUp={(e) => pressKey(e, false)}
         >
           {scanPhase === "working"
             ? stage
@@ -311,9 +353,28 @@ export function DeepScanPanel({
               : pro
                 ? strings.deepScanButton
                 : strings.deepScanFreeButton}
+          <span className="hint-pop" id="deep-scan-hint" role="tooltip">
+            {strings.deepScanHint}
+          </span>
         </button>
       </div>
       <p className="privacy-note">{pro ? strings.deepScanPrivacy : strings.privacyLine}</p>
+      <div className="examples-row">
+        <span className="hint-line">{strings.examplesLabel}</span>
+        {samples.map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            className="example-link"
+            data-tool-sample={id}
+            data-shipsite-example={id}
+            onClick={() => loadSample(id)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <p className="example-credits" data-shipsite-example-credit>{EXAMPLE_CREDITS}</p>
       {error && (
         <p className="form-error" role="alert">
           {error}
@@ -353,7 +414,7 @@ export function DeepScanPanel({
             <p>{strings.guideKeep}</p>
           </div>
           <h3>{strings.paragraphListTitle}</h3>
-          <ul className="paragraph-risk">
+          <ul className="paragraph-risk" tabIndex={0} role="region" aria-label="Per-paragraph risk scores">
             {(report.paragraphs ?? []).map((p) => (
               <li className="para-risk" key={p.index}>
                 <p className="band-line">
@@ -419,9 +480,6 @@ export function DeepScanPanel({
               <i style={{ width: `${Math.max(2, 100 - (scansUsed / scansLimit) * 100)}%` }} />
             </div>
             <div className="actions-row">
-              <a className="link-quiet" href={portalHref}>
-                {strings.manageBilling}
-              </a>
               <button type="button" className="link-quiet" onClick={signOut}>
                 {strings.signOut}
               </button>
