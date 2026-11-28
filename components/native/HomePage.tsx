@@ -1,6 +1,7 @@
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { renderInline } from "../../lib/md-inline";
 import { BrowserAiEstimate, EXAMPLE_CREDITS } from "./tools/BrowserAiEstimate";
+import { DeepScanPanel } from "./tools/DeepScanPanel";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import type { PageSection } from "../../lib/content";
@@ -89,6 +90,8 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
   const notAffiliated = sec(4);
   const faqIntro = sec(5);
 
+  const dateModified = (content.schema as { dateModified?: string } | undefined)?.dateModified ?? "";
+
   return (
     <>
       <SiteHeader route={route} config={config} />
@@ -99,12 +102,14 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               <h1>{content.h1}</h1>
               <p className="lede">{renderInline(content.heroText)}</p>
             </div>
-            <BrowserAiEstimate strings={t} checkoutHref="/api/pay/checkout?plan=pro" pricingHref="/pricing/" />
+            <BrowserAiEstimate strings={t} pricingHref="/pricing/" />
             <p className="example-credits" data-shipsite-example-credit>{EXAMPLE_CREDITS}</p>
           </div>
           {strip ? (
             <aside className="margin-strip">
-              <img src={strip.path} alt={strip.alt ?? ""} />
+              <div className="strip-frame">
+                <img src={strip.path} alt={strip.alt ?? ""} />
+              </div>
               {CREDITS[strip.path] ? <p className="strip-caption">{CREDITS[strip.path]}</p> : null}
             </aside>
           ) : null}
@@ -194,22 +199,32 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                 </details>
               ))}
             </div>
+            {(content.ctas ?? []).length ? (
+              <div className="ctas-row faq-ctas">
+                {content.ctas.map((c) =>
+                  c.primary ? (
+                    <a className="btn" key={c.label} href={c.href}>{c.label}</a>
+                  ) : (
+                    <a className="btn-secondary" key={c.label} href={c.href}>{c.label}</a>
+                  ),
+                )}
+              </div>
+            ) : null}
+            {dateModified ? (
+              <p className="table-note">
+                Updated <time dateTime={dateModified}>{new Date(dateModified + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</time>
+              </p>
+            ) : null}
           </div>
         ) : null}
 
-        {(content.ctas ?? []).length ? (
-          <div className="wrap section">
-            <div className="ctas-row">
-              {content.ctas.map((c) =>
-                c.primary ? (
-                  <a className="btn" key={c.label} href={c.href}>{c.label}</a>
-                ) : (
-                  <a className="btn-secondary" key={c.label} href={c.href}>{c.label}</a>
-                ),
-              )}
-            </div>
+        <div className="wrap section" id="deep-scan">
+          <div className="section-head">
+            <h2>{t.deepScanSectionTitle}</h2>
+            <p>{t.deepScanSectionLead}</p>
           </div>
-        ) : null}
+          <DeepScanPanel strings={t} pricingHref="/pricing/" portalHref="/api/pay/portal" heading={false} />
+        </div>
       </main>
       <SiteFooter config={config} />
     </>

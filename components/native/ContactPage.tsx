@@ -8,6 +8,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
   const t = uiStringsFor(config.language || "en");
   const sections = content.sections ?? [];
   const [whatToWrite, cannotHelp] = sections;
+  const dateModified = (content.schema as { dateModified?: string } | undefined)?.dateModified;
 
   return (
     <>
@@ -16,6 +17,11 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
         <div className="wrap section page-head">
           <h1>{content.h1}</h1>
           <p className="lede">{renderInline(content.heroText)}</p>
+          {dateModified && (
+            <p className="table-note">
+              Updated <time dateTime={dateModified}>{new Date(dateModified + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</time>
+            </p>
+          )}
         </div>
 
         <div className="wrap section">

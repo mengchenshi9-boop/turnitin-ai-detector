@@ -2,7 +2,7 @@
   "title": "Turnitin AI Detector – Free AI Score Before You Submit",
   "description": "Free Turnitin AI detector estimate for students: paste up to 8,000 words, get an AI score and sentence highlights. No signup required, nothing stored.",
   "h1": "Turnitin AI Detector",
-  "heroText": "Paste your draft and see what share of it reads as AI-generated: a free score, a band, your most AI-like sentences. No signup.",
+  "heroText": "Paste your draft and see what share of it reads as AI-generated.",
   "ctas": [
     {
       "label": "Check my essay free",
@@ -108,12 +108,12 @@
     {
       "id": "privacy",
       "title": "Your text stays yours",
-      "body": "We keep no record of what you check: an estimate is produced from your text and nothing is kept afterwards, and it is never used to train anything. A Pro deep scan is the only check that travels to our server, over an encrypted connection; it is processed for your report and then deleted."
+      "body": "We keep no record of what you check: a free check happens entirely on your device — nothing is transmitted, nothing is saved, and nothing here is used to train anything. A Pro deep scan is the only check that travels to our server, over an encrypted connection; it is processed for your report, keeps paragraph-level scores only, and you can delete the stored report yourself at any time."
     },
     {
       "id": "not-affiliated",
       "title": "Who we are",
-      "body": "Turnitin AI Detector is an independent site run by its owner. We are not Turnitin, we are not affiliated with or endorsed by Turnitin, and nothing here comes from Turnitin's systems. We built this for one moment: the hours before you submit, when you want to know what you are walking in with. If a result looks wrong or a feature is missing, tell us through [our contact page](/contact/)."
+      "body": "Turnitin AI Detector is an independent site run by its owner — not Turnitin, not affiliated with or endorsed by Turnitin, and nothing here comes from Turnitin's systems. We built it for one moment: the hours before you submit, when you want to know what you are walking in with. If a result looks wrong or a feature is missing, tell us through [our contact page](/contact/)."
     },
     {
       "id": "faq-intro",
@@ -132,7 +132,7 @@
     },
     {
       "question": "What does the Pro deep scan add?",
-      "answer": "It runs our cloud model on up to 8,000 words and returns per-paragraph risk scores, a written interpretation guide, a stored report you can come back to, and a PDF export — useful when you want to show an advisor how your draft evolved. It is part of the paid Pro plan, which you can compare on [the pricing page](/pricing/)."
+      "answer": "It re-checks up to 8,000 words on our server with the same detection code the browser estimate runs, and returns per-paragraph risk scores, a written interpretation guide, a stored report you can come back to, and a PDF export — useful when you want to show an advisor how your draft evolved. It is part of the paid Pro plan, which you can compare on [the pricing page](/pricing/)."
     },
     {
       "question": "Can my school see that I used this?",
@@ -203,6 +203,7 @@
           }
         ]
       }
-    ]
+    ],
+    "dateModified": "2026-11-28"
   }
 }

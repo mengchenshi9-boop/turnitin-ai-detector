@@ -1,13 +1,18 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import type { Route, SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { EventReporter } from "./EventReporter";
 
 // The site's shared chrome: a thin header (square brand mark + wordmark left,
-// the nav links grouped close, Your Account far right) and a footer band one
-// tone darker than the page. Every top-level page the site publishes is
-// reachable from this header or the footer.
+// the nav links grouped close, a quiet "check your draft" link far right) and
+// a footer band one tone darker than the page. Every top-level page the site
+// publishes is reachable from this header or the footer. At the free launch
+// there is no sign-in and nothing to buy, so the chrome carries no account or
+// checkout controls; they come back when payments are connected.
 
-type ChromeProps = { route: Route; config: SiteConfig };
+type ChromeProps = { route: Route; config: SiteConfig; currentPath?: string };
 
 function normalized(path: string): string {
   const clean = (path || "/").split("#")[0].split("?")[0];
@@ -15,9 +20,8 @@ function normalized(path: string): string {
   return clean.endsWith("/") ? clean : `${clean}/`;
 }
 
-function isCurrent(href: string, route: Route): boolean {
+function isCurrent(href: string, here: string): boolean {
   const target = normalized(href);
-  const here = normalized(route.path);
   if (target === "/") return here === "/";
   return here === target;
 }
@@ -28,10 +32,12 @@ function navHref(href: string): string {
   return normalized(href) === "/" ? "/#check" : href;
 }
 
-/** Header: brand left, nav grouped close, sign-in and account far right. */
-export function SiteHeader({ route, config }: ChromeProps) {
+/** Header: brand left, nav grouped close, a quiet tool link far right. */
+export function SiteHeader({ route, config, currentPath }: ChromeProps) {
   const t = uiStringsFor(config.language || "en");
   const nav = config.nav ?? [];
+  const pathname = usePathname();
+  const here = normalized(currentPath ?? pathname ?? route.path);
   return (
     <header className="site-header">
       <a className="skip-link" href="#main">{t.skipToContent}</a>
@@ -45,16 +51,14 @@ export function SiteHeader({ route, config }: ChromeProps) {
             <a
               key={item.href}
               href={navHref(item.href)}
-              aria-current={isCurrent(item.href, route) ? "page" : undefined}
+              aria-current={isCurrent(item.href, here) ? "page" : undefined}
             >
               {item.label}
             </a>
           ))}
         </nav>
         <div className="who">
-          <a className="nav-quiet nav-only" href="/api/auth/google/start" data-shipsite-google-login>
-            {t.signIn}
-          </a>
+          <a className="nav-quiet nav-only" href="/#check">{t.headerCheckCta}</a>
           <details className="menu">
             <summary className="menu-btn" aria-label={t.menuLabel}>
               <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
@@ -68,12 +72,11 @@ export function SiteHeader({ route, config }: ChromeProps) {
                 <a
                   key={item.href}
                   href={navHref(item.href)}
-                  aria-current={isCurrent(item.href, route) ? "page" : undefined}
+                  aria-current={isCurrent(item.href, here) ? "page" : undefined}
                 >
                   {item.label}
                 </a>
               ))}
-              <a href="/api/auth/google/start" data-shipsite-google-login>{t.signIn}</a>
             </div>
           </details>
         </div>

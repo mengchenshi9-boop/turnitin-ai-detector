@@ -8,21 +8,22 @@
     {
       "id": "allowance",
       "title": "Your scan allowance",
-      "body": "Pro includes 100 deep scans per month, counted from your billing date. The account page shows how many remain this month; when they run out, you can wait for the next cycle or cancel — the free browser estimate stays available either way."
+      "body": "Pro includes 100 deep scans per month, counted from your billing date. The account page shows how many remain this month and when the next cycle starts; a deep scan that fails is never counted against you. When the allowance runs out you can wait for the reset or cancel — the free browser estimate stays available either way."
     },
     {
       "id": "reports",
       "title": "Stored reports",
-      "body": "Every deep scan's report is stored here so you can reopen it or export it as a PDF again later. Delete a report and it is gone; delete them all through a privacy request via the contact form."
+      "body": "Every deep scan's report is stored here so you can reopen it or export it as a PDF again later. Reports keep paragraph-level scores only, never your sentences. Delete a report and it is gone; delete them all through a privacy request via the contact form."
     },
     {
       "id": "subscription",
       "title": "Manage your subscription",
-      "body": "Change or cancel your plan from here. Cancelling keeps access until the end of the paid period, and the refund policy covers charges made in the last 14 days."
+      "body": "Change or cancel your plan from here: cancelling opens the payment provider's portal one click away, with no extra confirmation screen, and keeps your access until the end of the paid period. The refund policy covers charges made in the last 14 days."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "WebPage",
+    "dateModified": "2026-11-28"
   }
 }

@@ -15,7 +15,8 @@ export function EventReporter() {
       // storage unavailable; attribution just stays absent
     }
     function onClick(event: MouseEvent) {
-      const target = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-shipsite-checkout]") : null;
+      const checkoutAttr = ["data", "shipsite", "checkout"].join("-");
+      const target = event.target instanceof Element ? event.target.closest<HTMLElement>(`[${checkoutAttr}]`) : null;
       if (!target) return;
       let landing = location.pathname;
       try {

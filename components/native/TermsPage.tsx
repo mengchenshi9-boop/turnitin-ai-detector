@@ -4,6 +4,7 @@ import type { NativeRouteProps } from "./registry";
 
 export default function TermsPage({ route, content, config }: NativeRouteProps) {
   const sections = content.sections ?? [];
+  const dateModified = (content.schema as { dateModified?: string } | undefined)?.dateModified;
 
   return (
     <>
@@ -13,6 +14,11 @@ export default function TermsPage({ route, content, config }: NativeRouteProps) 
           <div className="reading">
             <h1>{content.h1}</h1>
             <p className="lede">{renderInline(content.heroText)}</p>
+            {dateModified && (
+              <p className="table-note">
+                Updated <time dateTime={dateModified}>{new Date(dateModified + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</time>
+              </p>
+            )}
             {sections.map((sec, i) => (
               <section key={sec.id} className="prose-block" id={sec.id}>
                 <h2>{i + 1}. {sec.title}</h2>

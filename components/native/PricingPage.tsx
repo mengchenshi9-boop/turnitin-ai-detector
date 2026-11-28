@@ -14,6 +14,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
   const annual: PlanItem = { label: items[2]?.title ?? "Pro yearly", price: "$8.25", body: items[2]?.body ?? "" };
   const primaryCta = (content.ctas ?? []).find((c) => c.primary) ?? (content.ctas ?? [])[0];
   const secondaryCta = (content.ctas ?? []).find((c) => !c.primary);
+  const dateModified = (content.schema as { dateModified?: string } | undefined)?.dateModified;
 
   return (
     <>
@@ -22,6 +23,11 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
         <div className="wrap section page-head">
           <h1 className="measure-720">{content.h1}</h1>
           <p className="lede">{renderInline(content.heroText)}</p>
+          {dateModified && (
+            <p className="table-note">
+              Updated <time dateTime={dateModified}>{new Date(dateModified + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</time>
+            </p>
+          )}
           {primaryCta && (
             <p className="head-link">
               <a className="link-quiet" href={primaryCta.href}>{primaryCta.label}</a>
@@ -38,8 +44,6 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
             free={free}
             monthly={monthly}
             annual={annual}
-            checkoutMonthly="/api/pay/checkout?plan=pro"
-            checkoutAnnual="/api/pay/checkout?plan=pro-annual"
             planHref="/"
           />
         </div>

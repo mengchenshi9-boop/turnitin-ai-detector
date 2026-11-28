@@ -27,11 +27,9 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export function BrowserAiEstimate({
   strings,
-  checkoutHref,
   pricingHref,
 }: {
   strings: UiStrings;
-  checkoutHref: string;
   pricingHref: string;
 }) {
   const [draft, setDraft] = useState("");
@@ -224,13 +222,11 @@ export function BrowserAiEstimate({
           {formatMessage(strings.wordCount, { words: String(words) })}
         </span>
         <span className="hint-line">{strings.reliabilityHint}</span>
-        <button type="button" className="link-quiet" onClick={clearAll}>
-          {strings.clearInput}
-        </button>
         <button
           type="button"
           className="btn"
           data-jtbd-action="estimate"
+          aria-disabled={!ready && phase !== "working"}
           
           aria-busy={phase === "working"}
           onClick={onPrimary}
@@ -371,10 +367,7 @@ export function BrowserAiEstimate({
                 <p className="hint-line">{strings.upsellBody}</p>
               </div>
               <div className="upsell-actions">
-                <a className="btn" href={checkoutHref} data-shipsite-checkout data-product="pro">
-                  {strings.upsellButton}
-                </a>
-                <a className="link-quiet" href={pricingHref}>
+                <a className="btn" href={pricingHref}>
                   {strings.comparePlans}
                 </a>
               </div>
@@ -392,7 +385,7 @@ export function BrowserAiEstimate({
         </div>
       )}
 
-      {phase === "input" && (
+      {(
         <div className="examples-row">
           <span className="hint-line">{strings.examplesLabel}</span>
           {samples.map(([id, label]) => (

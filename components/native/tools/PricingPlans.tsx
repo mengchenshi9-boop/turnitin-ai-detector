@@ -15,16 +15,12 @@ type Props = {
   free: PlanItem;
   monthly: PlanItem;
   annual: PlanItem;
-  checkoutMonthly: string;
-  checkoutAnnual: string;
   planHref: string;
 };
 
-export function PricingPlans({ strings, free, monthly, annual, checkoutMonthly, checkoutAnnual, planHref }: Props) {
+export function PricingPlans({ strings, free, monthly, annual, planHref }: Props) {
   const [annualOn, setAnnualOn] = useState(false);
   const pro = annualOn ? annual : monthly;
-  const checkoutHref = annualOn ? checkoutAnnual : checkoutMonthly;
-  const product = annualOn ? "pro-annual" : "pro";
 
   return (
     <div id="plans">
@@ -83,20 +79,10 @@ export function PricingPlans({ strings, free, monthly, annual, checkoutMonthly, 
           <div className="tier-body">
             <p>{renderInline(pro.body)}</p>
           </div>
-          <a className="btn" href={checkoutHref} data-shipsite-checkout data-product={product}>
-            {annualOn ? strings.proCtaAnnual : strings.proCtaMonthly}
+          <a className="btn" href="/contact/">
+            {strings.askAboutPro}
           </a>
-          <a
-            className="btn"
-            href={annualOn ? checkoutMonthly : checkoutAnnual}
-            data-shipsite-checkout
-            data-product={annualOn ? "pro" : "pro-annual"}
-            hidden={!annualOn}
-            aria-hidden={true}
-            tabIndex={-1}
-          >
-            {annualOn ? strings.proCtaMonthly : strings.proCtaAnnual}
-          </a>
+          <p className="price-sub">{strings.comingSoonNote}</p>
         </div>
       </div>
     </div>
