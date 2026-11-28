@@ -8,22 +8,6 @@
       "label": "Start a free check",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "Get Pro monthly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-annual",
-      "provider": "stripe"
     }
   ],
   "sections": [

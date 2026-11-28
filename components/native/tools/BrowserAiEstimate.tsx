@@ -226,7 +226,6 @@ export function BrowserAiEstimate({
           type="button"
           className="btn"
           data-jtbd-action="estimate"
-          aria-disabled={!ready && phase !== "working"}
           
           aria-busy={phase === "working"}
           onClick={onPrimary}
