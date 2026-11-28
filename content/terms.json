@@ -1,0 +1,38 @@
+{
+  "title": "Terms of Service — Turnitin AI Detector",
+  "description": "Turnitin AI Detector terms of service: estimates are not proof of ai writing, subscriptions renew monthly or yearly, and the site is independent of Turnitin.",
+  "h1": "Terms of service",
+  "heroText": "These terms cover the free estimate, the Pro subscription, and what this service is and is not. Plain language, because the points matter more than the legalese.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "What the service is",
+      "body": "Turnitin AI Detector offers a statistical ai writing detection estimate of pasted academic prose, run in your browser for free, plus a paid cloud deep scan for signed-in subscribers. It is an independent site run by its owner and is not affiliated with, endorsed by, or connected to Turnitin, LLC; the name describes the tool people search for."
+    },
+    {
+      "id": "estimates",
+      "title": "Estimates, not verdicts",
+      "body": "Every result is an ai detection estimate — a probability-style reading of how much of a text patterns as ai generated text. No detector is a verdict. Results can flag human writing (a false positive) and can miss ai writing. The tool must not be treated as proof in an academic integrity decision, and the site accepts no liability for a decision made on its output."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Paste only text you have the right to submit here. Do not use the service to harass anyone, to automate bulk submissions, or to attempt to evade detection in a way your institution's rules forbid."
+    },
+    {
+      "id": "subscriptions",
+      "title": "Subscriptions and allowances",
+      "body": "Pro costs $9.99 a month, or $99 a year, and includes 100 deep scans per month. You can cancel at any time and keep access until the end of the paid period; the refund policy on this site states when a refund applies."
+    },
+    {
+      "id": "liability",
+      "title": "Availability and liability",
+      "body": "The service is provided as is. Downtime, changes to the detection model, and discontinued features are possible; the monthly price buys the scans available in that month."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

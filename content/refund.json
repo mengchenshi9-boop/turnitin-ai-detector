@@ -1,0 +1,29 @@
+{
+  "title": "Refund Policy — Turnitin AI Detector",
+  "description": "Cancel a Turnitin AI Detector Pro subscription anytime. Within 14 days of a charge you can request a refund through the contact form.",
+  "h1": "Refund policy",
+  "heroText": "Subscriptions cancel anytime, and a charge made in the last 14 days can be refunded on request. Here is how both work.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling",
+      "body": "Cancel from your account page. You keep full access, including your remaining deep scans, until the end of the period you already paid for; after that, nothing renews."
+    },
+    {
+      "id": "refunds",
+      "title": "When a refund applies",
+      "body": "Ask within 14 days of a charge and it is refunded, no questions asked — first subscription or a renewal alike. After 14 days a refund is considered only for a clear billing error, such as a double charge.",
+      "items": [
+        {
+          "title": "How to ask",
+          "body": "Use the contact form with the email address you paid under and the date of the charge. Refunds go back to the original payment method."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

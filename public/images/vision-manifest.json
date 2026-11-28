@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-28T03:38:59.189Z",
+  "assets": {
+    "/images/how-it-works-paste.jpg": {
+      "path": "/images/how-it-works-paste.jpg",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A student in a white shirt writes in a notebook with sticky notes while a silver laptop keyboard sits on a wooden desk in the foreground.",
+      "subjectTags": [
+        "student",
+        "laptop",
+        "notebook",
+        "desk",
+        "writing"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "section-media",
+        "hero-subject",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T03:38:59.189Z",
+      "sourceEtag": "63de54b96b7590974d85d37a82889b39"
+    },
+    "/images/limits-false-positive.jpg": {
+      "path": "/images/limits-false-positive.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A lined sheet with handwritten blue text reading 'I can do anything not everything' surrounded by crumpled blue paper balls on a white surface.",
+      "subjectTags": [
+        "handwriting",
+        "paper",
+        "notes",
+        "crumpled-paper",
+        "text"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "hero-subject",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T03:38:59.189Z",
+      "sourceEtag": "bc315d2cbf39e63eb0b7bc1b245abbc0"
+    },
+    "/images/page-margin-marked-proof.png": {
+      "path": "/images/page-margin-marked-proof.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A hand holds a teal highlighter over an open printed textbook page with dense text and formulas; a yellow sticky tab marks the page and eyeglasses rest nearby.",
+      "subjectTags": [
+        "highlighter",
+        "textbook",
+        "study",
+        "desk",
+        "notes"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T03:38:59.189Z",
+      "sourceEtag": "2c2ebae42cdf3261911a526b1469c835"
+    },
+    "/images/privacy-device-at-night.jpg": {
+      "path": "/images/privacy-device-at-night.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A laptop keyboard and trackpad lit from the screen glow in a dark room, with the screen itself blacked out in shadow.",
+      "subjectTags": [
+        "laptop",
+        "night",
+        "dark",
+        "keyboard",
+        "privacy"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "atmospheric-background",
+        "hero-subject",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T03:38:59.189Z",
+      "sourceEtag": "fbf0acb02798de6eaed1851648d605a1"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-11-28T03:38:59.189Z"
+  }
+}
