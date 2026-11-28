@@ -228,8 +228,6 @@ export function BrowserAiEstimate({
           type="button"
           className="btn"
           data-jtbd-action="estimate"
-          aria-disabled={!draft.trim() || undefined}
-          
           aria-busy={phase === "working"}
           onClick={onPrimary}
         >

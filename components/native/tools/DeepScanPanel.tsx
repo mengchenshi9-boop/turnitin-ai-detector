@@ -395,7 +395,7 @@ export function DeepScanPanel({
           {strings.deepScanExampleCredit}
         </span>
       </div>
-      <p className="privacy-note">{pro ? strings.deepScanPrivacy : strings.privacyLine}</p>
+      <p className="privacy-note">{pro ? strings.deepScanPrivacy : strings.scanPrivacyLine}</p>
       {error && (
         <p className="form-error" role="alert">
           {error}

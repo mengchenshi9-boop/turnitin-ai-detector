@@ -21,6 +21,8 @@ _(none yet)_
 - 2026-11-28 · 服务器契约（2026-11-28 起）：/api/auth/me 对未登录访客一律返回 200 {authenticated:false}，绝不返回裸 401；前端启动只发一次认证请求、不重试。另设公开聚合端点 /api/stats/estimates 只返回真实完成计数（整数、无个人数据），供首页诚实证明区（T8）使用。不要把这两条改回 401/隐藏。 — why: 未登录时 auth/me 反复 401 造成每次页面加载 3 次失败请求、6 条控制台报错，QA 的 30–45 秒导航等待被它拖挂（这是 / 与 /account/ 加载挂起的根因证据）；T8 的"真实完成计数"必须有数据源端点，前端不能编造。 (from run_08ec307b-cc4-infra-qa)
 
 ## Open issues
+- 2026-11-28 · QA keeps finding [tool.pro-cloud-deep-scan.download]: qa-agent:/: [launch tool] [done D02] Deep-scan result copy describes a PDF but a signed-out visitor is offered no PDF download: the only export route is /api/scan/rep — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_ec5c8c5c-816-infra-qa)
+- 2026-11-28 · QA keeps finding: real-use-download:pro-cloud-deep-scan:pdf: the result is described as PDF but no PDF download was offered, in Chromium — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_ec5c8c5c-816-infra-qa)
 - 2026-11-28 · 深扫面板连续 2 轮被阻断的两处，上轮修复未命中：(a) DeepScanPanel.tsx 内缺 data-shipsite-example 与 data-shipsite-example-credit 示例控件（D16）；(b) lib/ui-strings.ts:99,102 结果文案仍提 PDF、DeepScanPanel.tsx:404 的 {pro && report.id} 是承诺却给不出的死分支，且 verify-liv — why: 上轮修复只加了 BrowserAiEstimate.tsx:397 的标记并放宽自家门，QA 判『unchanged by the repair』；同层重试必须点名具体文件与要断言的不变量（本条并入取代 m5pop0、m4h8hy、mkezi5）。 (from run_1a8a4c0a-a2c-infra-qa)
 - 2026-11-28 · 首页首屏的草稿已通过 self_check_draft（无缺陷、无提示），但 render_draft 连续多轮返回 site_browser_busy:no_free_browser，至今没有真实渲染图。 — why: 站长的 Cloudflare 浏览器并发额度被占满，属于平台资源拥堵、不是设计或草稿缺陷；下一轮浏览器空闲时用空 edits 重发即可补画，不要重写草稿。 (from run_d7bf8ec4-0ef-design)
 

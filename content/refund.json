@@ -8,7 +8,29 @@
     {
       "id": "billing-cycle-and-renewal",
       "title": "Billing Cycle And Renewal",
-      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout.",
+      "items": [
+        {
+          "title": "Billed in advance",
+          "body": "A subscription is billed in advance for the period you choose and renews until you cancel."
+        },
+        {
+          "title": "Cancel anytime",
+          "body": "You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid."
+        },
+        {
+          "title": "Refunds",
+          "body": "Within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it."
+        },
+        {
+          "title": "If the fault is ours",
+          "body": "A fault of ours that keeps a paid feature from working is refunded in proportion."
+        },
+        {
+          "title": "Your rights",
+          "body": "Nothing here limits the rights you have under the consumer law of where you live."
+        }
+      ]
     },
     {
       "id": "cancellation-method",
@@ -18,7 +40,21 @@
     {
       "id": "refund-window-and-eligibility",
       "title": "Refund Window And Eligibility",
-      "body": "A charge is refunded in full within 14 days of the payment when the allowance it covers has not been used — no deep scan has been run against it. Ask through the contact form: give the email the purchase was made with and the date of the charge, and the refund is issued through the payment provider to the original payment method. A charge is not refunded when its allowance has been used, when more than 14 days have passed, or for time already billed on a subscription cancelled at the end of its period, except where the law of where you live requires it. A fault of ours that keeps a paid feature from working is refunded in proportion at any point in the paid period."
+      "body": "A charge is refunded in full within 14 days of the payment when the allowance it covers has not been used — no deep scan has been run against it. Ask through the contact form: give the email the purchase was made with and the date of the charge.",
+      "items": [
+        {
+          "title": "Where the refund goes",
+          "body": "The refund is issued through the payment provider, back to the original payment method."
+        },
+        {
+          "title": "When a charge is not refunded",
+          "body": "Its allowance has been used, more than 14 days have passed, or it covers time already billed on a subscription cancelled at the end of its period — except where the law of where you live requires it."
+        },
+        {
+          "title": "If the fault is ours",
+          "body": "A fault of ours that keeps a paid feature from working is refunded in proportion at any point in the paid period."
+        }
+      ]
     },
     {
       "id": "non-affiliation",

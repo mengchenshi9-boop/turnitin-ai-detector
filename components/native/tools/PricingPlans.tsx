@@ -85,10 +85,8 @@ export function PricingPlans({ strings, free, monthly, annual, planHref }: Props
 
   return (
     <div id="plan-cards">
-      {/* The three-up grid is declared here so the pricing contract's first
-          screen holds at 1440 regardless of the recipe's grid default; the
-          cards stack below 900px. */}
-      <style>{`.tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--space-4,24px)}@media (max-width:899px){.tier-grid{grid-template-columns:1fr}}`}</style>
+      {/* The three-up grid lives in the recipe stylesheet now (cacheable
+          file, not inline style); the cards stack below 900px. */}
       <div className="tier-grid">
         <div className="tier">
           <h3>{freePlan.label}</h3>
@@ -104,10 +102,7 @@ export function PricingPlans({ strings, free, monthly, annual, planHref }: Props
         </div>
 
         <div className="tier tier-pro">
-          <h3>
-            {monthlyPlan.label}
-            <span className="tier-badge">{strings.mostPopular}</span>
-          </h3>
+          <h3>{monthlyPlan.label}</h3>
           <p className="price-line">
             <span className="price">{monthlyPlan.price}</span>
             <span className="price-unit">{monthlyPlan.unit ?? strings.perMonth}</span>

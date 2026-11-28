@@ -19,11 +19,11 @@
     {
       "id": "how-it-works",
       "title": "How the estimate works",
-      "body": "Three steps, and no account needed. You can rerun the check as often as you like.",
+      "body": "Three steps, no account. Rerun as often as you like.",
       "steps": [
         {
           "title": "Paste your draft",
-          "body": "Copy your essay, research paper or literature review into the box — up to 8,000 words of academic prose."
+          "body": "Copy your essay, research paper or literature review straight into the box — the counter under it tracks the words as you paste."
         },
         {
           "title": "It reads how the text moves",
@@ -89,7 +89,7 @@
     {
       "id": "limitations",
       "title": "What an estimate can and cannot tell you",
-      "body": "Take the score seriously and take it with a grain of salt. Detectors of ai generated text, including the one Turnitin sells to institutions, estimate rather than prove.",
+      "body": "Take the score seriously and take it with a grain of salt. Every AI detector, the Turnitin AI detector included, estimates rather than proves — independent studies keep finding honest writing flagged.",
       "items": [
         {
           "title": "It is not an official score",
@@ -97,7 +97,7 @@
         },
         {
           "title": "False positives happen",
-          "body": "Fully human writing can still be flagged as AI generated text. Reporting on detectors in classrooms, including [the Washington Post's look at Turnitin](https://www.washingtonpost.com/technology/2023/06/02/turnitin-ai-cheating-detector-accuracy/), documents how real this problem is for honest students."
+          "body": "Fully human writing can still be flagged as AI generated text. In one study, common GPT detectors misclassified more than half of TOEFL essays written by non-native English speakers ([Liang et al., 2023](https://arxiv.org/abs/2306.15666)). Reporting on detectors in classrooms, including [the Washington Post's look at Turnitin](https://www.washingtonpost.com/technology/2023/06/02/turnitin-ai-cheating-detector-accuracy/), documents how real this problem is for honest students."
         },
         {
           "title": "Normal academic writing can trip it",

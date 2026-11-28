@@ -14,15 +14,15 @@
     {
       "id": "plans",
       "title": "Choose your plan",
-      "body": "One free plan and one Pro subscription, monthly or yearly. Most students only ever need the free estimate.",
+      "body": "One free plan and one Pro plan, billed monthly or yearly. Most students only ever need the free estimate.",
       "items": [
         {
           "title": "Free",
-          "body": "$0. The full estimate on up to 8,000 words: ai score, band and sentence highlights. No signup required, no daily limit. [Start checking](/)"
+          "body": "$0. The full estimate on your draft: ai score, band and sentence highlights. No signup required, no daily limit. [Start checking](/)"
         },
         {
           "title": "Pro monthly",
-          "body": "$9.99 per month. 100 deep scans a month on up to 8,000 words, each with per-paragraph risk scores, an interpretation guide, a stored report and a PDF export."
+          "body": "Our most popular plan: $9.99 per month for 100 deep scans, each with per-paragraph risk scores, an interpretation guide, a stored report and a PDF export."
         },
         {
           "title": "Pro yearly",
@@ -133,7 +133,7 @@
     },
     {
       "question": "One document, one scan — what does that mean?",
-      "answer": "A deep scan covers one document of up to 8,000 words, however short it is."
+      "answer": "One deep scan covers one document, at any length up to the shared document limit — it costs one scan whether the draft is 200 or 2,000 words."
     }
   ],
   "schema": {

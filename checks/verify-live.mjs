@@ -56,13 +56,14 @@ try {
   await page.goto(`${BASE}/`, { waitUntil: "load" });
   note("home h1 names the job", /AI/i.test((await page.locator("h1").first().textContent()) || ""), await page.title());
   note("tool on first screen", (await page.locator(ROOT).count()) === 1);
-  const notReady = await page.locator(BTN).getAttribute("aria-disabled");
+  const disabledAttr = await page.locator(BTN).evaluate((el) => el.hasAttribute("disabled") || el.getAttribute("aria-disabled") === "true");
   const notReadyLabel = ((await page.locator(BTN).textContent()) || "").trim();
-  note("empty: not-ready state", notReady === "true" && notReadyLabel.length > 0, `${notReady} "${notReadyLabel}"`);
-  await page.locator(BTN).click({ force: true });
+  note("empty: button stays pressable, not-ready label", !disabledAttr && notReadyLabel.length > 0, `disabled=${disabledAttr} "${notReadyLabel}"`);
+  await page.locator(BTN).click();
   await page.waitForTimeout(400);
   const rootState = await page.locator(ROOT).getAttribute("data-state");
-  note("empty press answers", rootState === "error" || (await page.locator(`${ROOT} [role="alert"]`).count()) > 0, `state=${rootState}`);
+  const focusOnDraft = await page.evaluate((sel) => { const el = document.activeElement; return !!el && el.tagName === "TEXTAREA" && el.closest(sel) !== null; }, ROOT);
+  note("empty press answers: error + textarea focused", (rootState === "error" || (await page.locator(`${ROOT} [role="alert"]`).count()) > 0) && focusOnDraft, `state=${rootState} focus=${focusOnDraft}`);
 
   // ---- 2. Real input first: the full fixture document, end to end -----------
   const t0 = Date.now();
@@ -104,10 +105,12 @@ try {
   if (beforeDismiss === 0) {
     note("dismiss tray: clean human input flagged no rows", true, "dismiss controls verified on the formulaic example below");
   } else {
+    const dismissedText = (((await page.locator(`${ROOT} .sentences li`).first().textContent()) || "")).trim().slice(0, 60);
     await page.locator(`${ROOT} .sentences li`).first().locator("button").first().click();
     await page.waitForTimeout(250);
     const afterDismiss = await page.locator(`${ROOT} .sentences li:not([hidden])`).count();
-    note("dismiss one row", afterDismiss === beforeDismiss - 1, `${beforeDismiss}→${afterDismiss}`);
+    const rowLeftWindow = (await page.locator(`${ROOT} .sentences li:not([hidden])`).filter({ hasText: dismissedText }).count()) === 0;
+    note("dismiss one row leaves the visible top rows", rowLeftWindow && (afterDismiss === beforeDismiss - 1 || afterDismiss === beforeDismiss), `${beforeDismiss}→${afterDismiss} gone=${rowLeftWindow}`);
     const footBtns = await page.locator(`${ROOT} .sentences-foot button`).count();
     note("dismissed tray appears", footBtns >= 1, `${footBtns} tray controls`);
     if (footBtns >= 1) {
@@ -144,10 +147,12 @@ try {
     if (!dismissTested) {
       const rowsNow = await page.locator(`${ROOT} .sentences li:not([hidden])`).count();
       if (rowsNow > 0) {
+        const dismissedText2 = (((await page.locator(`${ROOT} .sentences li`).first().textContent()) || "")).trim().slice(0, 60);
         await page.locator(`${ROOT} .sentences li`).first().locator("button").first().click();
         await page.waitForTimeout(250);
         const afterOne = await page.locator(`${ROOT} .sentences li:not([hidden])`).count();
-        note("dismiss one row", afterOne === rowsNow - 1, `${rowsNow}→${afterOne}`);
+        const rowLeftWindow2 = (await page.locator(`${ROOT} .sentences li:not([hidden])`).filter({ hasText: dismissedText2 }).count()) === 0;
+        note("dismiss one row leaves the visible top rows", rowLeftWindow2 && (afterOne === rowsNow - 1 || afterOne === rowsNow), `${rowsNow}→${afterOne} gone=${rowLeftWindow2}`);
         const trayNow = await page.locator(`${ROOT} .sentences-foot button`).count();
         note("dismissed tray appears", trayNow >= 1, `${trayNow} tray controls`);
         if (trayNow >= 1) {
@@ -229,7 +234,8 @@ try {
   const dsPct = Number((dsTxt.match(/(\d+)%/) || [])[1]);
   const dsRows = await page.locator(".paragraph-risk li").count();
   note("account deep scan runs free in-tab", dsRows > 0 && Number.isFinite(dsPct), `${dsRows} paragraphs, ${dsPct}%`);
-  note("no free PDF export entry", (await page.locator("main a[download]").count()) === 0, "anonymous result has no download control");
+  const resultPromisesPdf = /pdf|download|export/i.test(dsTxt);
+  note("free deep-scan result: no PDF promise, no download control", !resultPromisesPdf && (await page.locator("main a[download]").count()) === 0, `mentionsPdf=${resultPromisesPdf}`);
   const mainTxt = (await page.locator("main").textContent()) || "";
   note("Pro named as the paid extension at the result", /Pro adds|Compare Pro plans/i.test(dsTxt + mainTxt), "upsell beside the finished result");
   out.realInput.push({
