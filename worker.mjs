@@ -19,6 +19,8 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
+import { handleApi } from "./backend/api.mjs";
+
 const cspManifestCache = new WeakMap();
 
 function loadCspManifest(env, requestUrl) {
@@ -113,7 +115,32 @@ export function cacheControlFor(pathname, status) {
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
-    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    if (secureUrl) {
+      const redirectHeaders = new Headers({ Location: secureUrl, "Cache-Control": "public, max-age=3600" });
+      if (env.SHIPSITE_ENVIRONMENT === "preview") redirectHeaders.set("X-Robots-Tag", "noindex, nofollow");
+      return new Response(null, { status: httpsRedirectStatus(request.method), headers: redirectHeaders });
+    }
+    // The Worker's own /api routes answer here, before the asset layer, so an
+    // API path never gets a page redirect, a static fallback or page caching.
+    const requestUrl = new URL(request.url);
+    if (requestUrl.pathname === "/api" || requestUrl.pathname.startsWith("/api/")) {
+      return handleApi(request, env);
+    }
+    // Production moves a workers.dev request to the site's own address
+    // (NEXT_PUBLIC_SITE_URL) so linking a domain later keeps visitors and
+    // search ranking on the canonical host. The preview never redirects.
+    if (env.SHIPSITE_ENVIRONMENT === "production" && env.NEXT_PUBLIC_SITE_URL) {
+      let canonical = null;
+      try { canonical = new URL(env.NEXT_PUBLIC_SITE_URL); } catch { canonical = null; }
+      const host = requestUrl.hostname.toLowerCase();
+      if (canonical && host.endsWith(".workers.dev") && host !== canonical.hostname.toLowerCase()) {
+        const moved = new URL(request.url);
+        moved.protocol = canonical.protocol;
+        moved.hostname = canonical.hostname;
+        moved.port = canonical.port || "";
+        return new Response(null, { status: 301, headers: { Location: moved.toString(), "Cache-Control": "public, max-age=3600" } });
+      }
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -131,7 +158,12 @@ export default {
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");
     if (!preview) headers.set("X-Frame-Options", "DENY");
-    else headers.delete("X-Frame-Options");
+    else {
+      headers.delete("X-Frame-Options");
+      // A preview keeps every page out of search (X-Robots-Tag wins over any
+      // robots meta the page itself carries).
+      headers.set("X-Robots-Tag", "noindex, nofollow");
+    }
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));
     headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
     if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);

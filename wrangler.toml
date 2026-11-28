@@ -61,3 +61,13 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-7572d722-24e-turnitin-ai-det.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "turnitin-ai-detector-preview"
+database_id = "bc386788-3f6e-4866-a7de-2a4f91f4ac19"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "turnitin-ai-detector-production"
+database_id = "62466998-9eb4-4c30-90ee-35a96a1ace9f"
