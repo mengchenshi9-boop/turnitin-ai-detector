@@ -23,6 +23,19 @@ export default function RefundPage({ route, content, config }: NativeRouteProps)
               <section key={sec.id} className="prose-block" id={sec.id}>
                 <h2>{sec.title}</h2>
                 {sec.body && <p>{renderInline(sec.body)}</p>}
+                {sec.steps && sec.steps.length > 0 && (
+                  <ol className="steps">
+                    {sec.steps.map((st, i) => (
+                      <li className="step" key={st.title}>
+                        <span className="step-num" aria-hidden="true">{i + 1}</span>
+                        <div>
+                          <h3>{st.title}</h3>
+                          <p>{renderInline(st.body)}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                )}
                 {sec.items && (
                   <ul className="item-list">
                     {sec.items.map((it, j) => (

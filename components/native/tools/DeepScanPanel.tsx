@@ -77,6 +77,29 @@ export function DeepScanPanel({
   const [reports, setReports] = useState<ReportStub[]>([]);
   const [error, setError] = useState("");
   const [collapsed, setCollapsed] = useState(false);
+  const [copied, setCopied] = useState("");
+
+  async function copyReport() {
+    if (!report) return;
+    const paragraphs = (report.paragraphs ?? [])
+      .map((p) => `Paragraph ${p.index}: ${p.pct}% (${p.band.name})`)
+      .join("; ");
+    const lines = [
+      "Turnitin AI Detector — deep scan summary",
+      `Overall: ${report.pct}% (${report.band.name})`,
+      `${report.words} words`,
+      paragraphs,
+      `Scanned ${new Date(report.createdAt).toLocaleString()} in this browser tab.`,
+    ];
+    try {
+      await navigator.clipboard.writeText(lines.join("\n"));
+      setCopied(strings.copied);
+      fireBeacon("report_export", { tool: "pro-cloud-deep-scan", lane: "free", format: "clipboard" });
+      window.setTimeout(() => setCopied(""), 2000);
+    } catch {
+      setError(strings.copyFail);
+    }
+  }
   const fieldRef = useRef<HTMLTextAreaElement>(null);
 
   // Completion beacons feed the site's own event record — the honest-proof
@@ -168,6 +191,9 @@ export function DeepScanPanel({
     }
     setError("");
     setReport(null);
+    // The run's start joins the same event record its completion feeds, so a
+    // real run leaves a start, a completion and (Pro) an export behind.
+    fireBeacon("tool_start", { tool: "pro-cloud-deep-scan", lane: pro ? "server" : "free" });
     setScanPhase("working");
     if (pro) {
       setStage(strings.scanStageSending);
@@ -356,11 +382,16 @@ export function DeepScanPanel({
           spellCheck={false}
           placeholder={strings.deepScanPlaceholder}
           value={draft}
-          onChange={(e) => setDraft(e.target.value)}
+          onChange={(e) => {
+            setDraft(e.target.value);
+            // A stale refusal clears the moment the visitor types: the same
+            // rejection never lingers into a state it no longer describes.
+            if (error) setError("");
+          }}
         />
       </div>
       <div className="proof-tools">
-        <span className="count">{formatMessage(strings.wordCount, { words: String(countWords(draft)) })}</span>
+        <span className="count">{formatMessage(strings.deepScanWordCount, { words: String(countWords(draft)) })}</span>
         <button type="button" className="link-quiet" onClick={resetScan}>
           {strings.clearInput}
         </button>
@@ -369,7 +400,17 @@ export function DeepScanPanel({
           className="btn"
           data-jtbd-action="deep-scan"
           aria-disabled={!draft.trim() && scanPhase !== "working"}
-          onClick={() => void runScan()}
+          onClick={() => {
+            // Refuse an empty draft synchronously, in the handler: the
+            // "Paste your document above" error lands in the same tick on
+            // every click, so the rejection state never flickers.
+            if (!draft.trim() && scanPhase !== "working") {
+              setError(strings.deepScanEmptyError);
+              fieldRef.current?.focus();
+              return;
+            }
+            void runScan();
+          }}
         >
           {scanPhase === "working"
             ? stage
@@ -458,6 +499,9 @@ export function DeepScanPanel({
             <p className="hint-line">{formatMessage(strings.moreParagraphs, { count: String(extraParagraphs) })}</p>
           )}
           <div className="actions-row">
+            <button type="button" className="btn-secondary" data-copy-summary onClick={copyReport}>
+              {copied || strings.copyReport}
+            </button>
             <button type="button" className="link-quiet" onClick={resetScan}>
               {strings.resetAction}
             </button>

@@ -102,18 +102,22 @@
         {
           "title": "Normal academic writing can trip it",
           "body": "Heavy quotes, citations and template phrasing push the estimate up. Academic integrity rules at your school, not any detector score, decide what counts as academic misconduct."
+        },
+        {
+          "title": "Validated on English only",
+          "body": "The estimate's validation draws on English academic writing, and the published evaluations it leans on tested English texts. Paste text in another language and you still get a score, but treat it as a rough guess until the same checks exist for that language. [OpenAI retired its own AI-text classifier over low accuracy](https://openai.com/blog/new-ai-classifier) — a useful reminder that every estimate needs calibration."
         }
       ]
     },
     {
       "id": "privacy",
       "title": "Your text stays yours",
-      "body": "We keep no record of what you check: a free check happens entirely on your device — nothing is transmitted, nothing is saved, and nothing here is used to train anything. A Pro deep scan is the only check that travels to our server, over an encrypted connection; it is processed for your report, keeps paragraph-level scores only, and you can delete the stored report yourself at any time."
+      "body": "Turnitin AI Detector keeps no record of what you check: a free check happens entirely on your device — nothing is transmitted, nothing is saved, and nothing here is used to train anything. A Pro deep scan is the only check that travels to our server, over an encrypted connection; it is processed for your report, keeps paragraph-level scores only, and you can delete the stored report yourself at any time."
     },
     {
       "id": "not-affiliated",
       "title": "Who we are",
-      "body": "Turnitin AI Detector is an independent site run by its owner — not Turnitin, not affiliated with or endorsed by Turnitin, and nothing here comes from Turnitin's systems. We built it for one moment: the hours before you submit, when you want to know what you are walking in with. If a result looks wrong or a feature is missing, tell us through [our contact page](/contact/)."
+      "body": "Turnitin AI Detector is an independent site run by its owner — not Turnitin, not affiliated with or endorsed by Turnitin, and nothing here comes from Turnitin's systems. We built it for one moment: the hours before you submit, when you want to know what you are walking in with. One promise comes with it: we never rewrite your text — the site only estimates and explains, and the writing stays yours. If a result looks wrong or a feature is missing, tell us through [our contact page](/contact/)."
     },
     {
       "id": "faq-intro",

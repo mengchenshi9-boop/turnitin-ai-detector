@@ -942,7 +942,7 @@
     {
       "id": "pro-cloud-deep-scan",
       "title": "Pro cloud deep scan",
-      "jtbd": "For signed-in Pro subscribers, run a cloud deep scan of up to 8,000 words and return per-paragraph risk scores, an interpretation guide, a stored report and a PDF export, after the server verifies subscription and remaining allowance.",
+      "jtbd": "For signed-in Pro subscribers, run a cloud deep scan of up to 8,000 words and return per-paragraph risk scores, an interpretation guide, a stored report, after the server verifies subscription and remaining allowance.",
       "inputs": [
         {
           "id": "draft",
@@ -959,7 +959,7 @@
       ],
       "output": {
         "label": "Deep scan report",
-        "description": "Per-paragraph risk scores with a written interpretation guide, saved to the account and exportable as a PDF; the panel states how many of the month's 100 deep scans remain and never recites the price.",
+        "description": "Per-paragraph risk scores with a written interpretation guide; a signed-in Pro subscriber's report is saved to the account. The panel states how many of the month's 100 deep scans remain and never recites the price.",
         "formats": []
       },
       "acceptance": [
@@ -989,7 +989,7 @@
     "requiredCapabilityOperations": [],
     "toolPromises": [
       "Estimate, entirely in the visitor's browser, what share of pasted academic prose (up to 8,000 words) reads as AI-generated: return an estimated percentage, a low/medium/high band, and per-sentence highlights of the most AI-like sentences.",
-      "For signed-in Pro subscribers, run a cloud deep scan of up to 8,000 words and return per-paragraph risk scores, an interpretation guide, a stored report and a PDF export, after the server verifies subscription and remaining allowance."
+      "For signed-in Pro subscribers, run a cloud deep scan of up to 8,000 words and return per-paragraph risk scores, an interpretation guide, a stored report, after the server verifies subscription and remaining allowance."
     ],
     "requiresAuth": true,
     "requiresBilling": false
@@ -1210,9 +1210,9 @@
     },
     {
       "path": "/images/entities/cmp-report.svg",
-      "subject": "Stored report and PDF export",
+      "subject": "Stored report for a Pro subscriber",
       "purpose": "",
-      "alt": "Stored report and PDF export",
+      "alt": "Stored report for a Pro subscriber",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",

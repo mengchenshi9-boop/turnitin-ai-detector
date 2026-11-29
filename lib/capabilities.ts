@@ -6,7 +6,7 @@ export const capabilityContracts: CapabilityContract[] = [
   {
     "id": "contact-message",
     "title": "Message the owner",
-    "summary": "联系页的留言表单：输入会被整理（去掉首尾空白、合并连续空格）后交给站点的联系表单投递。",
+    "summary": "The contact page's message form: the message is tidied (trimmed, repeated spaces collapsed) and handed to the site's contact form for delivery.",
     "operation": "text-transform",
     "params": {
       "pipeline": [
@@ -17,7 +17,7 @@ export const capabilityContracts: CapabilityContract[] = [
     },
     "execution": "client",
     "privacy": "in-browser",
-    "privacyNote": "留言只通过本站的联系表单投递，不进入任何检测流程；文本不会被用于训练。",
+    "privacyNote": "Messages go through this site's contact form only; they never enter any detection process, and the text is never used for training.",
     "inputs": [
       {
         "id": "message",
@@ -39,11 +39,11 @@ export const capabilityContracts: CapabilityContract[] = [
       }
     ],
     "states": {
-      "idle": "表单就绪，状态行写着回复时间。",
-      "working": "发送中，按钮显示 Sending…。",
-      "success": "状态行显示 Your message was sent — the owner normally replies within a few days.",
-      "error": "状态行显示原因与下一步（例如检查邮箱格式后重试）。",
-      "empty": "消息为空时按钮不可提交，并指向消息框。"
+      "idle": "The form is ready; the status line states the reply time.",
+      "working": "Sending: the button shows 'Sending…'.",
+      "success": "The status line shows Your message was sent — the owner normally replies within a few days.",
+      "error": "The status line shows the reason and the next step (for example: check the email format and retry).",
+      "empty": "With an empty message the form cannot submit and points back to the message box."
     },
     "validation": [
       {

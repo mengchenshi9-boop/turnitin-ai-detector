@@ -40,19 +40,19 @@
     {
       "id": "refund-window-and-eligibility",
       "title": "Refund Window And Eligibility",
-      "body": "A charge is refunded in full within 14 days of the payment when the allowance it covers has not been used — no deep scan has been run against it. Ask through the contact form: give the email the purchase was made with and the date of the charge.",
-      "items": [
+      "body": "A charge is refunded in full within 14 days of the payment when the allowance it covers has not been used — no deep scan has been run against it.",
+      "steps": [
         {
-          "title": "Where the refund goes",
-          "body": "The refund is issued through the payment provider, back to the original payment method."
+          "title": "Ask through the contact form",
+          "body": "Give the email the purchase was made with and the date of the charge."
         },
         {
-          "title": "When a charge is not refunded",
-          "body": "Its allowance has been used, more than 14 days have passed, or it covers time already billed on a subscription cancelled at the end of its period — except where the law of where you live requires it."
+          "title": "We check the record",
+          "body": "The refund is due unless the allowance has been used, more than 14 days have passed, or the charge covers time already billed on a subscription cancelled at the end of its period — except where the law of where you live requires it."
         },
         {
-          "title": "If the fault is ours",
-          "body": "A fault of ours that keeps a paid feature from working is refunded in proportion at any point in the paid period."
+          "title": "The refund goes back the same way",
+          "body": "Issued through the payment provider, to the original payment method. A fault of ours that keeps a paid feature from working is refunded in proportion at any point in the paid period."
         }
       ]
     },

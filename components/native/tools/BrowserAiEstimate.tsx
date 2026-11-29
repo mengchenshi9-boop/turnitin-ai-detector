@@ -17,7 +17,7 @@ const SAMPLE_FORMULAIC_CREDIT = "Formulaic specimen: stock academic prose writte
 const SAMPLE_HUMAN = "I failed my first driving test. The instructor said nothing for the whole drive back, which was worse than any list of mistakes. I sat in the car park for twenty minutes afterwards, watching a boy on a bike circle a puddle. When I tried again in June, I passed, and I cried in the car before I even started the engine.";
 const SAMPLE_HUMAN_CREDIT = "Human narrative: a first-person draft written for this site.";
 const SAMPLE_MIXED = "One dollar and eighty-seven cents. That was all. And sixty cents of it was in pennies. Pennies saved one and two at a time by bulldozing the grocer and the vegetable man and the butcher until one's cheeks burned with the silent imputation of parsimony that such close dealing implied. Three times Della counted it. One dollar and eighty-seven cents. And the next day would be Christmas. In today's rapidly evolving digital landscape, it is important to note that artificial intelligence plays a pivotal role in shaping modern education. Furthermore, leveraging adaptive learning platforms streamlines assessment and fosters holistic development across diverse classrooms. In conclusion, educators must delve into the intricate tapestry of technology if they hope to unlock unprecedented potential for all stakeholders.";
-const SAMPLE_MIXED_CREDIT = "Mixed draft: opens with O. Henry\u2019s \u201cThe Gift of the Magi\u201d (public domain).";
+const SAMPLE_MIXED_CREDIT = "Mixed draft: opens with a public-domain classic; closes with the formulaic specimen written for this site.";
 
 // Licences for the three one-click samples, printed by the page just below the
 // tool card (inside the card they would crowd the first screen).
@@ -87,6 +87,8 @@ export function BrowserAiEstimate({
     setCopied("");
     setDismissed([]);
     setShowDismissed(false);
+    // The run's start joins the same event record its completion feeds.
+    fireBeacon("tool_start", { tool: "browser-ai-estimate", words: n });
     setPhase("working");
     setProgress({ done: 0, total: 1, loading: true });
     await sleep(320);
@@ -162,6 +164,8 @@ export function BrowserAiEstimate({
     try {
       await navigator.clipboard.writeText(lines.join("\n"));
       setCopied("ok");
+      // The copy is the estimate's export; it joins the same event record.
+      fireBeacon("report_export", { tool: "browser-ai-estimate", format: "clipboard" });
     } catch {
       setCopied("fail");
     }
@@ -229,6 +233,7 @@ export function BrowserAiEstimate({
           className="btn"
           data-jtbd-action="estimate"
           aria-busy={phase === "working"}
+          aria-disabled={!ready && phase !== "working" ? true : undefined}
           onClick={onPrimary}
         >
           {phase === "working" ? stageLabel : !ready ? strings.estimateNotReady : strings.estimateButton}

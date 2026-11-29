@@ -24,15 +24,13 @@ import { staticAssetHref } from "@/lib/static-assets";
 
 type NotFoundCopy = { title: string; heading: string; body: string; home: string; skip: string };
 
-// The primary language is en or zh; the secondary locales the platform mounts
-// under /{code}/ (shared/site-locales.ts) are covered too so a visitor who
+// This site ships English only; the copy map keeps the languages the platform
+// can mount under /{code}/ (shared/site-locales.ts) so a visitor who
 // mistypes a localized URL is not answered in a language the site never uses.
 // Anything else falls back to English rather than shipping a wrong-language page.
 const NOT_FOUND_COPY: Record<string, NotFoundCopy> = {
   en: { title: "Page not found", heading: "Page not found", body: "The page you asked for does not exist or has moved.", home: "Back to home", skip: "Skip to content" },
-  zh: { title: "页面不存在", heading: "页面不存在", body: "你访问的页面不存在，或者已经移动到别处。", home: "返回首页", skip: "跳到主要内容" },
   es: { title: "Página no encontrada", heading: "Página no encontrada", body: "La página que buscas no existe o se ha movido.", home: "Volver al inicio", skip: "Saltar al contenido" },
-  ja: { title: "ページが見つかりません", heading: "ページが見つかりません", body: "お探しのページは存在しないか、移動しました。", home: "ホームに戻る", skip: "本文へスキップ" },
   de: { title: "Seite nicht gefunden", heading: "Seite nicht gefunden", body: "Die gesuchte Seite existiert nicht oder wurde verschoben.", home: "Zurück zur Startseite", skip: "Zum Inhalt springen" },
   pt: { title: "Página não encontrada", heading: "Página não encontrada", body: "A página que você procura não existe ou foi movida.", home: "Voltar ao início", skip: "Ir para o conteúdo" },
   fr: { title: "Page introuvable", heading: "Page introuvable", body: "La page demandée n'existe pas ou a été déplacée.", home: "Retour à l'accueil", skip: "Aller au contenu" },

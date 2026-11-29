@@ -235,7 +235,12 @@ try {
   const dsRows = await page.locator(".paragraph-risk li").count();
   note("account deep scan runs free in-tab", dsRows > 0 && Number.isFinite(dsPct), `${dsRows} paragraphs, ${dsPct}%`);
   const resultPromisesPdf = /pdf|download|export/i.test(dsTxt);
-  note("free deep-scan result: no PDF promise, no download control", !resultPromisesPdf && (await page.locator("main a[download]").count()) === 0, `mentionsPdf=${resultPromisesPdf}`);
+  const downloadControls = await page.locator("main a[download]").count();
+  // Both halves of the visitor-visible invariant, as the owner ordered
+  // (orq_r1gp0ndke4): a result whose copy promises a download must offer one,
+  // and a result whose copy promises none must offer none. The old version
+  // asserted only the second half and blessed a missing download as a pass.
+  note("deep-scan result: promised download ⇔ offered control", (!resultPromisesPdf || downloadControls > 0) && (resultPromisesPdf || downloadControls === 0), `mentionsPdf=${resultPromisesPdf} controls=${downloadControls}`);
   const mainTxt = (await page.locator("main").textContent()) || "";
   note("Pro named as the paid extension at the result", /Pro adds|Compare Pro plans/i.test(dsTxt + mainTxt), "upsell beside the finished result");
   out.realInput.push({

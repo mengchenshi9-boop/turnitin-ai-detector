@@ -5,17 +5,20 @@ import { capabilityRunners } from "../../../lib/capabilities";
 import { formatMessage, type UiStrings } from "../../../lib/ui-strings";
 
 // The contact form: one form, one honest terminal state. data-state walks
-// idle → working → success or error and stays there (error and empty return
-// to idle as soon as the visitor edits the field that caused it), and the
-// status line is the form's single message — data-tool-output so a test
-// (or a visitor with a screen reader) can see the state change. Empty or
-// invalid input is refused locally and again by POST /api/contact, whose
-// machine-readable error lands here as data-state="error".
+// idle → working → success or error and stays there (error returns to idle
+// as soon as the visitor edits the field that caused it), and the status
+// line is the form's single message — data-tool-output so a test (or a
+// visitor with a screen reader) can see the state change. Empty or invalid
+// input is refused locally as data-state="error" at once (its own visible
+// message, never the sending state), and again by POST /api/contact, whose
+// machine-readable error lands here as data-state="error" too. The pressed/
+// sending state is set synchronously on submit — before any await — so the
+// button reads "Sending…" (disabled, aria-busy) the moment it is pressed.
 export function ContactForm({ strings }: { strings: UiStrings }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-  const [phase, setPhase] = useState<"idle" | "working" | "success" | "error" | "empty">("idle");
+  const [phase, setPhase] = useState<"idle" | "working" | "success" | "error">("idle");
   const [status, setStatus] = useState(strings.contactStatusIdle);
   const [emailInvalid, setEmailInvalid] = useState(false);
   const [messageInvalid, setMessageInvalid] = useState(false);
@@ -23,7 +26,7 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
   const emailRef = useRef<HTMLInputElement>(null);
 
   function clearRefusal() {
-    if (phase === "error" || phase === "empty") {
+    if (phase === "error") {
       setPhase("idle");
       setStatus(strings.contactStatusIdle);
     }
@@ -32,22 +35,11 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (phase === "working" || phase === "success") return;
-    let text = message.trim();
-    try {
-      const runner = capabilityRunners["contact-message"];
-      const cleaned = await runner(
-        { message, email },
-        { params: { pipeline: "trim, collapse-whitespace", sourceInput: "message" } },
-      );
-      if (cleaned.status === "success" && typeof cleaned.text === "string" && cleaned.text.trim()) {
-        text = cleaned.text;
-      }
-    } catch {
-      // The capability runner is a local text cleanup; on any failure the raw
-      // trimmed message is still valid input for the contact endpoint.
-    }
+    const text = message.trim();
+    // Refuse locally, synchronously: an empty message or a bad address is an
+    // error state the instant the button is pressed — never a sending state.
     if (!text) {
-      setPhase("empty");
+      setPhase("error");
       setStatus(strings.contactEmptyError);
       setMessageInvalid(true);
       msgRef.current?.focus();
@@ -61,13 +53,29 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
       emailRef.current?.focus();
       return;
     }
+    // Pressed/processing at once, before any await: the button shows
+    // "Sending…" disabled with aria-busy from this synchronous tick on.
     setPhase("working");
     setStatus(strings.contactSending);
     try {
+      let cleaned = text;
+      try {
+        const runner = capabilityRunners["contact-message"];
+        const run = await runner(
+          { message, email },
+          { params: { pipeline: "trim, collapse-whitespace", sourceInput: "message" } },
+        );
+        if (run.status === "success" && typeof run.text === "string" && run.text.trim()) {
+          cleaned = run.text;
+        }
+      } catch {
+        // The capability runner is a local text cleanup; on any failure the raw
+        // trimmed message is still valid input for the contact endpoint.
+      }
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: name.trim(), email: mail, message: text, path: "/contact/" }),
+        body: JSON.stringify({ name: name.trim(), email: mail, message: cleaned, path: "/contact/" }),
       });
       if (!res.ok) {
         setPhase("error");
@@ -153,6 +161,7 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
         className="btn"
         data-jtbd-action="contact-message"
         aria-busy={phase === "working"}
+        disabled={phase === "working"}
         aria-disabled={phase === "success" || undefined}
       >
         {phase === "success" ? strings.contactSent : phase === "working" ? strings.contactSending : strings.contactSend}
