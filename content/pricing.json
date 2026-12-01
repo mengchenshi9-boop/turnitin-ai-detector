@@ -22,7 +22,7 @@
         },
         {
           "title": "Pro monthly",
-          "body": "Our most popular plan: 100 deep scans a month, each with per-paragraph risk scores, an interpretation guide, a stored report and a PDF export."
+          "body": "Our most popular plan: 100 cloud deep scans a month, each with paragraph-level risk scores and an interpretation guide. Stored reports and PDF exports come with the paid launch."
         },
         {
           "title": "Pro yearly",
@@ -44,7 +44,8 @@
           {
             "cells": [
               "Sign-in",
-              "None"
+              "None",
+              "Sign-in"
             ],
             "status": "working",
             "recordKey": "cmp-signin",
@@ -53,6 +54,7 @@
           {
             "cells": [
               "Estimate, band and sentence highlights",
+              "Yes",
               "Yes"
             ],
             "status": "working",
@@ -62,7 +64,8 @@
           {
             "cells": [
               "Per-paragraph risk scores and interpretation guide",
-              "No"
+              "No",
+              "Yes"
             ],
             "status": "working",
             "recordKey": "cmp-paragraph",
@@ -71,7 +74,8 @@
           {
             "cells": [
               "Stored report and PDF export",
-              "No"
+              "No",
+              "Yes"
             ],
             "status": "working",
             "recordKey": "cmp-report",
@@ -80,6 +84,7 @@
           {
             "cells": [
               "Document limit",
+              "8,000 words",
               "8,000 words"
             ],
             "status": "working",
@@ -89,7 +94,8 @@
           {
             "cells": [
               "How many checks a month",
-              "As many as you like"
+              "As many as you like",
+              "100 deep scans a month"
             ],
             "status": "working",
             "recordKey": "cmp-count",

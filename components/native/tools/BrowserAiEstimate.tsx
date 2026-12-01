@@ -13,11 +13,11 @@ type EstimateResult = ReturnType<typeof estimateText>;
 /* The three one-click samples. Every one is real prose of the kind a
    visitor brings, credited where it is not ours. */
 const SAMPLE_FORMULAIC = "In today's rapidly evolving digital landscape, it is important to note that artificial intelligence plays a pivotal role in shaping modern education. Furthermore, leveraging adaptive learning platforms streamlines assessment and fosters holistic development across diverse classrooms. Moreover, the multifaceted nature of these tools underscores the need for a comprehensive framework guiding their implementation. In conclusion, educators must delve into the intricate tapestry of technology if they hope to unlock unprecedented potential for all stakeholders.";
-const SAMPLE_FORMULAIC_CREDIT = "Formulaic specimen: stock academic prose written for this site.";
+const SAMPLE_FORMULAIC_CREDIT = "Formulaic specimen: stock academic prose written for this site (CC0).";
 const SAMPLE_HUMAN = "I failed my first driving test. The instructor said nothing for the whole drive back, which was worse than any list of mistakes. I sat in the car park for twenty minutes afterwards, watching a boy on a bike circle a puddle. When I tried again in June, I passed, and I cried in the car before I even started the engine.";
-const SAMPLE_HUMAN_CREDIT = "Human narrative: a first-person draft written for this site.";
+const SAMPLE_HUMAN_CREDIT = "Human narrative: a first-person draft written for this site (CC0).";
 const SAMPLE_MIXED = "One dollar and eighty-seven cents. That was all. And sixty cents of it was in pennies. Pennies saved one and two at a time by bulldozing the grocer and the vegetable man and the butcher until one's cheeks burned with the silent imputation of parsimony that such close dealing implied. Three times Della counted it. One dollar and eighty-seven cents. And the next day would be Christmas. In today's rapidly evolving digital landscape, it is important to note that artificial intelligence plays a pivotal role in shaping modern education. Furthermore, leveraging adaptive learning platforms streamlines assessment and fosters holistic development across diverse classrooms. In conclusion, educators must delve into the intricate tapestry of technology if they hope to unlock unprecedented potential for all stakeholders.";
-const SAMPLE_MIXED_CREDIT = "Mixed draft: opens with an O. Henry excerpt (1910); closes with the formulaic specimen written for this site.";
+const SAMPLE_MIXED_CREDIT = "Mixed draft: opens with an O. Henry excerpt (1910, public domain); closes with a formulaic specimen written for this site (CC0).";
 
 // Licences for the three one-click samples, printed by the page just below the
 // tool card (inside the card they would crowd the first screen).
@@ -102,6 +102,8 @@ export function BrowserAiEstimate({
         ? crypto.randomUUID()
         : `est-${Date.now()}`;
     startedAt.current = Date.now();
+    jobRef.current?.();
+    jobRef.current = null;
     fireBeacon("task_start", {
       tool: "browser-ai-estimate",
       lane: "browser_estimate",
@@ -118,6 +120,7 @@ export function BrowserAiEstimate({
       setPhase("input");
       setError(strings.runtimeError);
       fireBeacon("task_error", { tool: "browser-ai-estimate", attempt_id: attemptRef.current, reason: "estimate_failed" });
+      armJob("failure", { words: n }, "estimate_failed");
       return;
     }
     const total = Math.max(1, est.sentenceCount);
@@ -129,6 +132,7 @@ export function BrowserAiEstimate({
       await sleep(40);
     }
     setResult(est);
+    armJob("result", { words: est.words, score: est.pct, highlights: est.flagged.length });
     fireBeacon("task_complete", {
       tool: "browser-ai-estimate",
       lane: "browser_estimate",
@@ -163,6 +167,8 @@ export function BrowserAiEstimate({
   }
 
   function clearAll() {
+    jobRef.current?.();
+    jobRef.current = null;
     setDraft("");
     setResult(null);
     setError(null);
@@ -177,8 +183,35 @@ export function BrowserAiEstimate({
     setTimeout(() => draftRef.current?.focus(), 30);
   }
 
+  const jobRef = useRef<(() => void) | null>(null);
+  // Analytics contract: one tool_job row per run, fired at the visitor's
+  // first action after the result or failure (copy, adjust, retry, another
+  // draft) or on leave — pagehide included.
+  function armJob(outcome: "result" | "failure", traits: Record<string, number>, reason?: string) {
+    const started = startedAt.current;
+    let done = false;
+    const once = () => {
+      if (done) return;
+      done = true;
+      fireBeacon("tool_job", {
+        tool: "browser-ai-estimate",
+        attempt_id: attemptRef.current,
+        outcome,
+        ...(reason ? { reason } : {}),
+        ms: Math.max(0, Date.now() - started),
+        lane: "browser_estimate",
+        dur_s: Math.round((Date.now() - started) / 100) / 10,
+        fmt: "clipboard",
+        ...Object.fromEntries(Object.entries(traits).slice(0, 4)),
+      });
+    };
+    jobRef.current = once;
+    if (typeof window !== "undefined") window.addEventListener("pagehide", once, { once: true });
+  }
+
   async function copyReport() {
     if (!result) return;
+    jobRef.current?.();
     const lines = [
       `${strings.scoreLabel}: ${result.pct}% (${result.band.name})`,
       `${result.words} words, ${result.sentenceCount} sentences — checked in the browser, nothing stored`,
@@ -242,6 +275,7 @@ export function BrowserAiEstimate({
             value={draft}
             onChange={(e) => {
               setDraft(e.target.value);
+              jobRef.current?.();
               if (error) setError(null);
             }}
             placeholder={strings.draftPlaceholder}

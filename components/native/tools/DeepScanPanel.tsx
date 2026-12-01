@@ -83,8 +83,35 @@ export function DeepScanPanel({
   const attemptRef = useRef("");
   const startedAt = useRef(0);
 
+  const jobRef = useRef<(() => void) | null>(null);
+  // Analytics contract: one tool_job row per run, fired at the visitor's
+  // first action after the result (copy, adjust, retry) or on leave —
+  // pagehide included.
+  function armJob(outcome: "result" | "failure", traits: Record<string, number>, reason?: string) {
+    const started = startedAt.current;
+    let done = false;
+    const once = () => {
+      if (done) return;
+      done = true;
+      fireBeacon("tool_job", {
+        tool: "pro-cloud-deep-scan",
+        attempt_id: attemptRef.current,
+        outcome,
+        ...(reason ? { reason } : {}),
+        ms: Math.max(0, Date.now() - started),
+        lane: "deep_scan",
+        dur_s: Math.round((Date.now() - started) / 100) / 10,
+        fmt: "clipboard",
+        ...Object.fromEntries(Object.entries(traits).slice(0, 4)),
+      });
+    };
+    jobRef.current = once;
+    if (typeof window !== "undefined") window.addEventListener("pagehide", once, { once: true });
+  }
+
   async function copyReport() {
     if (!report) return;
+    jobRef.current?.();
     const paragraphs = (report.paragraphs ?? [])
       .map((p) => `Paragraph ${p.index}: ${p.pct}% (${p.band.name})`)
       .join("; ");
@@ -202,6 +229,8 @@ export function DeepScanPanel({
         ? crypto.randomUUID()
         : `scan-${Date.now()}`;
     startedAt.current = Date.now();
+    jobRef.current?.();
+    jobRef.current = null;
     fireBeacon("task_start", {
       tool: "pro-cloud-deep-scan",
       lane: "deep_scan",
@@ -251,6 +280,11 @@ export function DeepScanPanel({
         if (!data.report) throw new Error("no report");
         setStage(strings.scanStageSaving);
         setReport(data.report);
+        armJob("result", {
+          words: data.report.words,
+          score: data.report.pct,
+          paragraphs: data.report.paragraphCount,
+        });
         setCollapsed(true);
         setScanPhase("result");
         fireBeacon("task_complete", {
@@ -296,6 +330,7 @@ export function DeepScanPanel({
           preview: (blocks[i] ?? "").slice(0, 220),
         })),
       });
+      armJob("result", { words: res.words, score: res.pct, paragraphs: res.paragraphCount });
       fireBeacon("task_complete", {
         tool: "pro-cloud-deep-scan",
         lane: "deep_scan",
@@ -337,6 +372,11 @@ export function DeepScanPanel({
       const data = (await res.json()) as { report?: Report };
       if (data.report) {
         setReport(data.report);
+        armJob("result", {
+          words: data.report.words,
+          score: data.report.pct,
+          paragraphs: data.report.paragraphCount,
+        });
         setScanPhase("result");
       }
     } catch {

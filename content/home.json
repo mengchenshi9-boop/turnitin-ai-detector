@@ -112,7 +112,7 @@
     {
       "id": "privacy",
       "title": "Your text stays yours",
-      "body": "Turnitin AI Detector keeps no record of what you check. Nothing here is used to train anything, and a Pro deep scan is the only check that will ever travel to our server, over an encrypted connection; it is processed for your report, keeps paragraph-level scores only, and you can delete the stored report yourself at any time."
+      "body": "Turnitin AI Detector keeps no record of what you check. Nothing here is used to train anything, and a Pro deep scan is the only check that will ever travel to our server, over an encrypted connection; it is processed for your report and keeps paragraph-level scores only."
     },
     {
       "id": "not-affiliated",

@@ -88,7 +88,16 @@ export async function start(env, request) {
     }
     // 409 (not 200): a script probing /api/auth/google/start before the
     // owner's client exists must read the refusal from the status, not from
-    // a body that looks like success.
+    // a body that looks like success. A visitor following a sign-in link
+    // (a browser navigation) instead gets a 302 to the account page, which
+    // explains that sign-in opens later — never a raw JSON refusal.
+    const accept = request.headers.get("accept") || "";
+    if (accept.includes("text/html")) {
+      return new Response(null, {
+        status: 302,
+        headers: { Location: `${new URL(request.url).origin}/account/` },
+      });
+    }
     return json({ error: "google_auth_not_configured" }, 409);
   }
   const url = new URL(request.url);
