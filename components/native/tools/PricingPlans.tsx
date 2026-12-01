@@ -60,7 +60,6 @@ export function PricingPlans({ strings, free, monthly, annual, planHref }: Props
         const m = byId.get("pro");
         const a = byId.get("pro-annual");
         if (!f || !m || !a) return;
-        const equivalent = usd(a.monthlyEquivalentUsd);
         setPlans([
           { ...free, label: f.name ?? free.label, price: usd(f.priceUsd) ?? free.price ?? "$0" },
           { ...monthly, label: m.name ?? monthly.label, price: usd(m.priceUsd) ?? monthly.price },
@@ -68,7 +67,8 @@ export function PricingPlans({ strings, free, monthly, annual, planHref }: Props
             ...annual,
             label: a.name ?? annual.label,
             price: usd(a.priceUsd) ?? annual.price,
-            unit: equivalent ? `≈${equivalent}/mo` : annual.unit,
+            // Unit and note stay as the page wrote them ("a year" plus the
+            // ≈$8.25/mo saving note), so the card states each figure once.
           },
         ]);
       })
@@ -123,7 +123,7 @@ export function PricingPlans({ strings, free, monthly, annual, planHref }: Props
             <span className="price">{annualPlan.price}</span>
             <span className="price-unit">{annualPlan.unit ?? strings.perMonth}</span>
           </p>
-          <p className="price-sub">{annualPlan.note ?? `${strings.billedYearly} · ${strings.saveNote}`}</p>
+          <p className="price-sub">{annualPlan.note ?? strings.annualPriceNote}</p>
           {annualCompare ? (
             <p className="price-sub compare-note">{annualCompare}</p>
           ) : null}

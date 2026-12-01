@@ -26,9 +26,9 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
   const annual: PlanItem = {
     label: items[2]?.title ?? "Pro yearly",
     price: "$99",
-    unit: "≈$8.25/mo",
+    unit: "a year",
     body: items[2]?.body ?? "",
-    note: `${t.billedYearly} · ${t.saveNote}`,
+    note: t.annualPriceNote,
     compareNote: t.monthlyComparison,
     href: "/contact/",
     primary: true,

@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "Free",
-          "body": "$0. The full estimate on your draft: ai score, band and sentence highlights. No signup required, no daily limit. [Start checking](/)"
+          "body": "The full estimate on your draft: ai score, band and sentence highlights. No signup required, no daily limit. [Start checking](/)"
         },
         {
           "title": "Pro monthly",
@@ -26,7 +26,7 @@
         },
         {
           "title": "Pro yearly",
-          "body": "$8.25 per month, billed $99 yearly. The same 100 deep scans a month and every Pro feature, for students who check through the whole term."
+          "body": "The same 100 deep scans a month and every Pro feature, for students who check through the whole term."
         }
       ]
     },
@@ -113,7 +113,7 @@
   "faq": [
     {
       "question": "How does billing work?",
-      "answer": "Pro bills through Stripe, by the month or by the year, starting the day you subscribe. Your 100 deep scans a month reset each month from that date, and the yearly plan takes the full $99 once a year."
+      "answer": "Pro bills through Stripe, by the month or by the year, starting the day you subscribe. Your 100 deep scans a month reset each month from that date, and the yearly plan takes one payment a year."
     },
     {
       "question": "Can I switch between monthly and yearly?",

@@ -39,6 +39,11 @@ export async function handleApi(request, env) {
   else if (route === "POST /api/pay/webhook") handler = pay.webhook;
   else if (route === "GET /api/pay/portal") handler = pay.portal;
   else if (route === "GET /api/auth/me") handler = auth.me;
+  // Sign-in readiness probe: exactly {"sign_in_ready": true|false} and
+  // nothing else — false while the owner's Google client is not connected.
+  else if (route === "GET /api/auth/config") {
+    handler = (env) => json({ sign_in_ready: !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) });
+  }
   else if (route === "GET /api/auth/google/start") handler = auth.start;
   else if (route === "GET /api/auth/google/callback") handler = auth.callback;
   else if (route === "POST /api/auth/signout") handler = auth.signout;

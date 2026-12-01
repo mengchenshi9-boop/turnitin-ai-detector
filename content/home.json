@@ -89,7 +89,7 @@
     {
       "id": "limitations",
       "title": "What an estimate can and cannot tell you",
-      "body": "Take the score seriously and take it with a grain of salt. Every AI detector, the Turnitin AI detector included, estimates rather than proves — independent studies keep finding honest writing flagged.",
+      "body": "Take the score seriously and take it with a grain of salt. Every AI detector, the Turnitin AI detector included, estimates rather than proves — independent studies keep finding honest writing flagged, and [Stanford HAI's review of the bias evidence](https://hai.stanford.edu/news/ai-detectors-are-biased-against-non-native-english-writers) sums up what that means for non-native writers.",
       "items": [
         {
           "title": "It is not an official score",
@@ -112,7 +112,7 @@
     {
       "id": "privacy",
       "title": "Your text stays yours",
-      "body": "Turnitin AI Detector keeps no record of what you check: a free check happens entirely on your device — nothing is transmitted, nothing is saved, and nothing here is used to train anything. A Pro deep scan is the only check that travels to our server, over an encrypted connection; it is processed for your report, keeps paragraph-level scores only, and you can delete the stored report yourself at any time."
+      "body": "Turnitin AI Detector keeps no record of what you check. Nothing here is used to train anything, and a Pro deep scan is the only check that will ever travel to our server, over an encrypted connection; it is processed for your report, keeps paragraph-level scores only, and you can delete the stored report yourself at any time."
     },
     {
       "id": "not-affiliated",

@@ -17,13 +17,15 @@ const SAMPLE_FORMULAIC_CREDIT = "Formulaic specimen: stock academic prose writte
 const SAMPLE_HUMAN = "I failed my first driving test. The instructor said nothing for the whole drive back, which was worse than any list of mistakes. I sat in the car park for twenty minutes afterwards, watching a boy on a bike circle a puddle. When I tried again in June, I passed, and I cried in the car before I even started the engine.";
 const SAMPLE_HUMAN_CREDIT = "Human narrative: a first-person draft written for this site.";
 const SAMPLE_MIXED = "One dollar and eighty-seven cents. That was all. And sixty cents of it was in pennies. Pennies saved one and two at a time by bulldozing the grocer and the vegetable man and the butcher until one's cheeks burned with the silent imputation of parsimony that such close dealing implied. Three times Della counted it. One dollar and eighty-seven cents. And the next day would be Christmas. In today's rapidly evolving digital landscape, it is important to note that artificial intelligence plays a pivotal role in shaping modern education. Furthermore, leveraging adaptive learning platforms streamlines assessment and fosters holistic development across diverse classrooms. In conclusion, educators must delve into the intricate tapestry of technology if they hope to unlock unprecedented potential for all stakeholders.";
-const SAMPLE_MIXED_CREDIT = "Mixed draft: opens with a public-domain classic; closes with the formulaic specimen written for this site.";
+const SAMPLE_MIXED_CREDIT = "Mixed draft: opens with an O. Henry excerpt (1910); closes with the formulaic specimen written for this site.";
 
 // Licences for the three one-click samples, printed by the page just below the
 // tool card (inside the card they would crowd the first screen).
 export const EXAMPLE_CREDITS = `${SAMPLE_FORMULAIC_CREDIT} ${SAMPLE_HUMAN_CREDIT} ${SAMPLE_MIXED_CREDIT}`;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const wordsBucket = (n: number) => (n < 500 ? "under500" : n <= 2000 ? "500to2000" : "2001to8000");
+const durationBucket = (ms: number) => (ms < 10000 ? "under10s" : ms <= 60000 ? "10to60s" : "over60s");
 
 export function BrowserAiEstimate({
   strings,
@@ -42,6 +44,10 @@ export function BrowserAiEstimate({
   const [copied, setCopied] = useState<"ok" | "fail" | "">("");
   const [collapsed, setCollapsed] = useState(false);
   const draftRef = useRef<HTMLTextAreaElement | null>(null);
+  // One id per run ties the task_start / task_complete / export rows together
+  // in the site's event record.
+  const attemptRef = useRef("");
+  const startedAt = useRef(0);
 
   const words = useMemo(() => countWords(draft), [draft]);
   const overLimit = words > WORD_LIMIT;
@@ -81,14 +87,27 @@ export function BrowserAiEstimate({
     }
     if (n > WORD_LIMIT) {
       setError(formatMessage(strings.overLimit, { words: String(n) }));
+      fireBeacon("task_error", { tool: "browser-ai-estimate", attempt_id: attemptRef.current, reason: "too_long" });
       return;
     }
     setError(null);
     setCopied("");
     setDismissed([]);
     setShowDismissed(false);
-    // The run's start joins the same event record its completion feeds.
-    fireBeacon("tool_start", { tool: "browser-ai-estimate", words: n });
+    // The run's start joins the same event record its completion feeds, under
+    // the event names the analytics contract reads: task_start, then
+    // task_complete (or task_error) carrying the same attempt_id.
+    attemptRef.current =
+      typeof crypto !== "undefined" && "randomUUID" in crypto
+        ? crypto.randomUUID()
+        : `est-${Date.now()}`;
+    startedAt.current = Date.now();
+    fireBeacon("task_start", {
+      tool: "browser-ai-estimate",
+      lane: "browser_estimate",
+      attempt_id: attemptRef.current,
+      words_bucket: wordsBucket(n),
+    });
     setPhase("working");
     setProgress({ done: 0, total: 1, loading: true });
     await sleep(320);
@@ -98,6 +117,7 @@ export function BrowserAiEstimate({
     } catch {
       setPhase("input");
       setError(strings.runtimeError);
+      fireBeacon("task_error", { tool: "browser-ai-estimate", attempt_id: attemptRef.current, reason: "estimate_failed" });
       return;
     }
     const total = Math.max(1, est.sentenceCount);
@@ -109,7 +129,14 @@ export function BrowserAiEstimate({
       await sleep(40);
     }
     setResult(est);
-    fireBeacon("tool_use", { tool: "browser-ai-estimate", words: n });
+    fireBeacon("task_complete", {
+      tool: "browser-ai-estimate",
+      lane: "browser_estimate",
+      attempt_id: attemptRef.current,
+      words_bucket: wordsBucket(n),
+      score_band: String(est.band.key ?? est.band.name).toLowerCase(),
+      duration_bucket: durationBucket(Date.now() - startedAt.current),
+    });
     setPhase("result");
     setCollapsed(true);
   }
@@ -165,7 +192,7 @@ export function BrowserAiEstimate({
       await navigator.clipboard.writeText(lines.join("\n"));
       setCopied("ok");
       // The copy is the estimate's export; it joins the same event record.
-      fireBeacon("report_export", { tool: "browser-ai-estimate", format: "clipboard" });
+      fireBeacon("export", { tool: "browser-ai-estimate", attempt_id: attemptRef.current, format: "clipboard" });
     } catch {
       setCopied("fail");
     }
@@ -228,12 +255,13 @@ export function BrowserAiEstimate({
           {formatMessage(strings.wordCount, { words: String(words) })}
         </span>
         <span className="hint-line">{strings.reliabilityHint}</span>
+        <span className="hint-line">{strings.englishOnlyNote}</span>
         <button
           type="button"
           className="btn"
           data-jtbd-action="estimate"
           aria-busy={phase === "working"}
-          aria-disabled={!ready && phase !== "working" ? true : undefined}
+          data-ready={(!ready && phase !== "working") ? "false" : "true"}
           onClick={onPrimary}
         >
           {phase === "working" ? stageLabel : !ready ? strings.estimateNotReady : strings.estimateButton}

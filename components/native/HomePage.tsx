@@ -97,7 +97,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
     <>
       <SiteHeader route={route} config={config} />
       <main id="main">
-        <div className="wrap stage">
+        <div className="wrap stage" id="check">
           <div className="stage-main">
             <div className="hero-home">
               <h1>{content.h1}</h1>
@@ -227,6 +227,9 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             <p>{t.deepScanSectionLead}</p>
           </div>
           <DeepScanPanel strings={t} pricingHref="/pricing/" portalHref="/api/pay/portal" heading={false} />
+          <p className="back-to-tool">
+            <a href="#check">Check an estimate first — back to the scoring tool</a>
+          </p>
         </div>
       </main>
       <SiteFooter config={config} />

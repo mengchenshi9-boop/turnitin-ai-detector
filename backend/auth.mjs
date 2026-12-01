@@ -1,5 +1,5 @@
 // Sign-in (Google), /api/auth/me and sign-out. With no Google client saved on
-// the Worker, the start route answers {"error": "google_auth_not_configured"}
+// the Worker, the start route answers 409 {"error": "google_auth_not_configured"}
 // to program callers (the owner's step to add GOOGLE_CLIENT_ID /
 // GOOGLE_CLIENT_SECRET) and a readable page to a visitor who clicks.
 
@@ -86,7 +86,10 @@ export async function start(env, request) {
         links: [{ label: "Back to the home page", href: "/" }],
       });
     }
-    return json({ error: "google_auth_not_configured" }, 200);
+    // 409 (not 200): a script probing /api/auth/google/start before the
+    // owner's client exists must read the refusal from the status, not from
+    // a body that looks like success.
+    return json({ error: "google_auth_not_configured" }, 409);
   }
   const url = new URL(request.url);
   const next = sanitizeNext(url.searchParams.get("next"));

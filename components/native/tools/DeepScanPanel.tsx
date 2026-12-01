@@ -78,6 +78,10 @@ export function DeepScanPanel({
   const [error, setError] = useState("");
   const [collapsed, setCollapsed] = useState(false);
   const [copied, setCopied] = useState("");
+  // One id per run ties the task_start / task_complete / export rows together
+  // in the site's event record.
+  const attemptRef = useRef("");
+  const startedAt = useRef(0);
 
   async function copyReport() {
     if (!report) return;
@@ -94,7 +98,7 @@ export function DeepScanPanel({
     try {
       await navigator.clipboard.writeText(lines.join("\n"));
       setCopied(strings.copied);
-      fireBeacon("report_export", { tool: "pro-cloud-deep-scan", lane: "free", format: "clipboard" });
+      fireBeacon("export", { tool: "pro-cloud-deep-scan", lane: "deep_scan", attempt_id: attemptRef.current, format: "clipboard" });
       window.setTimeout(() => setCopied(""), 2000);
     } catch {
       setError(strings.copyFail);
@@ -193,7 +197,18 @@ export function DeepScanPanel({
     setReport(null);
     // The run's start joins the same event record its completion feeds, so a
     // real run leaves a start, a completion and (Pro) an export behind.
-    fireBeacon("tool_start", { tool: "pro-cloud-deep-scan", lane: pro ? "server" : "free" });
+    attemptRef.current =
+      typeof crypto !== "undefined" && "randomUUID" in crypto
+        ? crypto.randomUUID()
+        : `scan-${Date.now()}`;
+    startedAt.current = Date.now();
+    fireBeacon("task_start", {
+      tool: "pro-cloud-deep-scan",
+      lane: "deep_scan",
+      attempt_id: attemptRef.current,
+      mode: pro ? "server" : "free",
+      words_bucket: words < 500 ? "under500" : words <= 2000 ? "500to2000" : "2001to8000",
+    });
     setScanPhase("working");
     if (pro) {
       setStage(strings.scanStageSending);
@@ -238,7 +253,23 @@ export function DeepScanPanel({
         setReport(data.report);
         setCollapsed(true);
         setScanPhase("result");
-        fireBeacon("tool_use", { tool: "pro-cloud-deep-scan", lane: "server" });
+        fireBeacon("task_complete", {
+          tool: "pro-cloud-deep-scan",
+          lane: "deep_scan",
+          attempt_id: attemptRef.current,
+          mode: "server",
+          score_band: String(
+            (data.report.band as unknown as { key?: string; name?: string } | undefined)?.key ??
+              (data.report.band as unknown as { key?: string; name?: string } | undefined)?.name ??
+              "",
+          ).toLowerCase(),
+          duration_bucket:
+            Date.now() - startedAt.current < 10000
+              ? "under10s"
+              : Date.now() - startedAt.current <= 60000
+                ? "10to60s"
+                : "over60s",
+        });
         setMe((m) => (m ? { ...m, plan: { ...(m.plan ?? {}), scansUsed: (m.plan?.scansUsed ?? 0) + 1 } } : m));
         void loadReports();
       } catch {
@@ -265,7 +296,23 @@ export function DeepScanPanel({
           preview: (blocks[i] ?? "").slice(0, 220),
         })),
       });
-      fireBeacon("tool_use", { tool: "pro-cloud-deep-scan", lane: "free", words });
+      fireBeacon("task_complete", {
+        tool: "pro-cloud-deep-scan",
+        lane: "deep_scan",
+        attempt_id: attemptRef.current,
+        mode: "free",
+        score_band: String(
+          (res.band as unknown as { key?: string; name?: string } | undefined)?.key ??
+            (res.band as unknown as { key?: string; name?: string } | undefined)?.name ??
+            "",
+        ).toLowerCase(),
+        duration_bucket:
+          Date.now() - startedAt.current < 10000
+            ? "under10s"
+            : Date.now() - startedAt.current <= 60000
+              ? "10to60s"
+              : "over60s",
+      });
       setCollapsed(true);
       setScanPhase("result");
     } catch {

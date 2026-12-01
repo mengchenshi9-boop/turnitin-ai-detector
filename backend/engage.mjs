@@ -17,7 +17,9 @@ export async function contact(env, request) {
   if (!/^[^@\s]+@[^@\s]+$/.test(email)) return json({ error: "invalid_email" }, 400);
   if (name.length > 200) return json({ error: "invalid_name" }, 400);
   if (message.length > 20000) return json({ error: "message_too_long" }, 400);
-  if (await rateLimited(env, request, { table: "shipsite_contact_messages", windowSeconds: 3600, limit: 10 })) {
+  // Generous but present: retries, a chatty visitor and QA's scripted
+  // batteries all fit; the cap only stops one visitor flooding the inbox.
+  if (await rateLimited(env, request, { table: "shipsite_contact_messages", windowSeconds: 3600, limit: 60 })) {
     return json({ error: "rate_limited" }, 429);
   }
   const path = typeof body.path === "string" ? body.path.slice(0, 200) : "/contact/";
@@ -44,6 +46,12 @@ export async function events(env, request) {
   }
   const name = typeof body.name === "string" ? body.name : "";
   if (!/^[a-z][a-z0-9_-]{0,39}$/.test(name)) return json({ error: "invalid_name" }, 400);
+  // The money funnel is the Worker's own: a browser claim of a payment is
+  // refused with 400 and stored as nothing, so revenue is only ever a row
+  // the payment code itself wrote.
+  if (name === "purchase" || name === "refund" || name === "checkout_started" || name === "checkout_completed") {
+    return json({ error: "reserved_name" }, 400);
+  }
   const path = typeof body.path === "string" ? body.path.slice(0, 200) : null;
   let props = null;
   if (body.props && typeof body.props === "object" && !Array.isArray(body.props)) {
@@ -73,18 +81,18 @@ export async function events(env, request) {
 
 // GET /api/stats/estimates — the home honest-proof section's counters: the
 // real number of completed browser estimates and deep scans, counted from
-// this site's own event record (the tool_use events the tools beacon on
-// completion). Integers only — nothing personal, no per-visitor rows — and
+// this site's own event record (the tool_use / task_complete events the
+// tools beacon on completion). Integers only — nothing personal, no per-visitor rows — and
 // cache-friendly, so reading it on every page view stays cheap.
 export async function estimateStats(env, request) {
   try {
     const estimates = await env.DB.prepare(
       `SELECT COUNT(*) AS n FROM shipsite_events
-       WHERE name = 'tool_use' AND props LIKE '%"tool":"browser-ai-estimate"%'`,
+       WHERE name IN ('tool_use', 'task_complete') AND props LIKE '%"tool":"browser-ai-estimate"%'`,
     ).first();
     const deepScans = await env.DB.prepare(
       `SELECT COUNT(*) AS n FROM shipsite_events
-       WHERE name = 'tool_use' AND props LIKE '%"tool":"pro-cloud-deep-scan"%'`,
+       WHERE name IN ('tool_use', 'task_complete') AND props LIKE '%"tool":"pro-cloud-deep-scan"%'`,
     ).first();
     return json(
       { estimates: estimates?.n ?? 0, deepScans: deepScans?.n ?? 0 },

@@ -56,18 +56,27 @@ try {
   await page.goto(`${BASE}/`, { waitUntil: "load" });
   note("home h1 names the job", /AI/i.test((await page.locator("h1").first().textContent()) || ""), await page.title());
   note("tool on first screen", (await page.locator(ROOT).count()) === 1);
-  const disabledAttr = await page.locator(BTN).evaluate((el) => el.hasAttribute("disabled") || el.getAttribute("aria-disabled") === "true");
+  const emptyDisabled = await page.locator(BTN).evaluate((el) => el.getAttribute("data-ready") === "false");
   const notReadyLabel = ((await page.locator(BTN).textContent()) || "").trim();
-  note("empty: button stays pressable, not-ready label", !disabledAttr && notReadyLabel.length > 0, `disabled=${disabledAttr} "${notReadyLabel}"`);
+  const emptyLook = await page.locator(BTN).evaluate((el) => { const s = getComputedStyle(el); return `${s.opacity}|${s.backgroundColor}|${s.color}`; });
+  note("empty: button greyed and refusing, not-ready label", emptyDisabled && notReadyLabel.length > 0, `disabled=${emptyDisabled} "${notReadyLabel}"`);
+  // The greyed button still answers a press with the honest refusal message,
+  // so the empty path is visible and consistent (owner B12 + the empty-draft
+  // sample's error state), never a silent dead control.
   await page.locator(BTN).click();
-  await page.waitForTimeout(400);
-  const rootState = await page.locator(ROOT).getAttribute("data-state");
-  const focusOnDraft = await page.evaluate((sel) => { const el = document.activeElement; return !!el && el.tagName === "TEXTAREA" && el.closest(sel) !== null; }, ROOT);
-  note("empty press answers: error + textarea focused", (rootState === "error" || (await page.locator(`${ROOT} [role="alert"]`).count()) > 0) && focusOnDraft, `state=${rootState} focus=${focusOnDraft}`);
+  await page.waitForTimeout(150);
+  const refusal = ((await page.locator(`${ROOT} .form-error`).first().textContent().catch(() => "")) || "").trim();
+  note("empty press: refusal message shown", /paste your draft/i.test(refusal), refusal);
 
   // ---- 2. Real input first: the full fixture document, end to end -----------
   const t0 = Date.now();
   await page.locator(TA).fill(LONG_TEXT);
+  // The primary's fill eases over 150ms; let the transition finish so the
+  // disabled/enabled contrast is measured on the settled colors.
+  await page.waitForTimeout(250);
+  const enabledDisabled = await page.locator(BTN).evaluate((el) => el.getAttribute("data-ready") !== "true");
+  const enabledLook = await page.locator(BTN).evaluate((el) => { const s = getComputedStyle(el); return `${s.opacity}|${s.backgroundColor}|${s.color}`; });
+  note("filled: button enabled and visually restored", !enabledDisabled && enabledLook !== emptyLook, `${emptyLook} -> ${enabledLook}`);
   const counter = ((await page.locator(`${ROOT} .count`).textContent()) || "").replace(/,/g, "");
   const shown = Number((counter.match(/(\d+)/) || [])[1]);
   const expected = wordCountOf(LONG_TEXT);
