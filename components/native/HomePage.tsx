@@ -216,7 +216,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             pricingHref="/pricing/"
             portalHref="/api/pay/portal"
             heading={false}
-            exampleCredit="The same three sample texts as the estimate above, combined into one document."
+            exampleCredit="One combined sample document: an excerpt from O. Henry’s “The Gift of the Magi” (1910, public domain), plus a formulaic AI-style specimen and a first-person draft written for this site (CC0)."
           />
           <p className="back-to-tool">
             <a href="#check">Check an estimate first — back to the scoring tool</a>

@@ -35,6 +35,32 @@
       }
     ]
   },
+  "/images/hands-typing-keyboard.jpg": {
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "src": "/images/derived/hands-typing-keyboard.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/hands-typing-keyboard.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/hands-typing-keyboard.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/hands-typing-keyboard.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/how-it-works-paste.jpg": {
     "width": 867,
     "height": 1300,
@@ -47,6 +73,68 @@
       {
         "src": "/images/derived/how-it-works-paste.w480.webp",
         "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/lecture-hall-seats.jpg": {
+    "width": 1024,
+    "height": 768,
+    "variants": [
+      {
+        "src": "/images/derived/lecture-hall-seats.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/lecture-hall-seats.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/lecture-hall-seats.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/lecture-hall-seats.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/library-reading-room.jpg": {
+    "width": 1880,
+    "height": 1311,
+    "variants": [
+      {
+        "src": "/images/derived/library-reading-room.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/library-reading-room.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/library-reading-room.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/library-reading-room.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/library-reading-room.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/library-reading-room.w1440.webp",
+        "width": 1440,
         "format": "webp"
       }
     ]

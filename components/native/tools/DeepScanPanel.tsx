@@ -491,7 +491,6 @@ export function DeepScanPanel({
           type="button"
           className="btn"
           data-jtbd-action="deep-scan"
-          aria-disabled={!draft.trim() && scanPhase !== "working"}
           onClick={() => {
             // Refuse an empty draft synchronously, in the handler: the
             // "Paste your document above" error lands in the same tick on

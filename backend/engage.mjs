@@ -101,12 +101,14 @@ export async function events(env, request) {
 // cache-friendly, so reading it on every page view stays cheap.
 export async function estimateStats(env, request) {
   try {
+    // Completed runs only, once per attempt: duplicate deliveries of the
+    // same attempt (a retried batch) collapse on attempt_id.
     const estimates = await env.DB.prepare(
-      `SELECT COUNT(*) AS n FROM shipsite_events
+      `SELECT COUNT(DISTINCT COALESCE(json_extract(props, '$.attempt_id'), id)) AS n FROM shipsite_events
        WHERE name IN ('tool_use', 'task_complete') AND props LIKE '%"tool":"browser-ai-estimate"%'`,
     ).first();
     const deepScans = await env.DB.prepare(
-      `SELECT COUNT(*) AS n FROM shipsite_events
+      `SELECT COUNT(DISTINCT COALESCE(json_extract(props, '$.attempt_id'), id)) AS n FROM shipsite_events
        WHERE name IN ('tool_use', 'task_complete') AND props LIKE '%"tool":"pro-cloud-deep-scan"%'`,
     ).first();
     return json(
