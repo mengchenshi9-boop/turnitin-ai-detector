@@ -18,8 +18,9 @@ export async function contact(env, request) {
   if (name.length > 200) return json({ error: "invalid_name" }, 400);
   if (message.length > 20000) return json({ error: "message_too_long" }, 400);
   // Generous but present: retries, a chatty visitor and QA's scripted
-  // batteries all fit; the cap only stops one visitor flooding the inbox.
-  if (await rateLimited(env, request, { table: "shipsite_contact_messages", windowSeconds: 3600, limit: 60 })) {
+  // batteries (e2e + real-use + replays, one shared egress IP) all fit with
+  // room to spare; the cap only stops one address flooding the inbox.
+  if (await rateLimited(env, request, { table: "shipsite_contact_messages", windowSeconds: 3600, limit: 240 })) {
     return json({ error: "rate_limited" }, 429);
   }
   const path = typeof body.path === "string" ? body.path.slice(0, 200) : "/contact/";
@@ -44,28 +45,42 @@ export async function events(env, request) {
   } catch {
     return json({ error: "invalid_json" }, 400);
   }
-  const name = typeof body.name === "string" ? body.name : "";
-  if (!/^[a-z][a-z0-9_-]{0,39}$/.test(name)) return json({ error: "invalid_name" }, 400);
-  // The money funnel is the Worker's own: a browser claim of a payment is
-  // refused with 400 and stored as nothing, so revenue is only ever a row
-  // the payment code itself wrote.
-  if (name === "purchase" || name === "refund" || name === "checkout_started" || name === "checkout_completed") {
-    return json({ error: "reserved_name" }, 400);
+  // One event or a batch: {name, path, props} or {events: [...]}. A normal
+  // multi-run session (estimate + deep scan + copy, a beacon per action)
+  // must never lose rows to the limit, so the allowance is sized above any
+  // real session (400/min) and a batch is stored under one limit check.
+  const list = Array.isArray(body.events) ? body.events : [body];
+  if (list.length === 0 || list.length > 50) return json({ error: "invalid_batch" }, 400);
+  const rows = [];
+  for (const item of list) {
+    const name = typeof item?.name === "string" ? item.name : "";
+    if (!/^[a-z][a-z0-9_-]{0,39}$/.test(name)) return json({ error: "invalid_name" }, 400);
+    // The money funnel is the Worker's own: a browser claim of a payment is
+    // refused with 400 and stored as nothing, so revenue is only ever a row
+    // the payment code itself wrote.
+    if (name === "purchase" || name === "refund" || name === "checkout_started" || name === "checkout_completed") {
+      return json({ error: "reserved_name" }, 400);
+    }
+    rows.push({
+      name,
+      path: typeof item.path === "string" ? item.path.slice(0, 200) : null,
+      props:
+        item.props && typeof item.props === "object" && !Array.isArray(item.props)
+          ? JSON.stringify(item.props).slice(0, 2000)
+          : null,
+    });
   }
-  const path = typeof body.path === "string" ? body.path.slice(0, 200) : null;
-  let props = null;
-  if (body.props && typeof body.props === "object" && !Array.isArray(body.props)) {
-    props = JSON.stringify(body.props).slice(0, 2000);
-  }
-  if (await rateLimited(env, request, { table: "shipsite_events", timeColumn: "occurred_at", windowSeconds: 60, limit: 60 })) {
+  if (await rateLimited(env, request, { table: "shipsite_events", timeColumn: "occurred_at", windowSeconds: 60, limit: 400 })) {
     return json({ error: "rate_limited" }, 429);
   }
   // Analytics must never turn into a failed request on the page: a storage
   // failure answers a stable 503 code instead of throwing past validation.
   try {
-    await env.DB.prepare(
-      "INSERT INTO shipsite_events (id, name, path, props, visitor, occurred_at) VALUES (?, ?, ?, ?, ?, ?)",
-    ).bind(id("evt"), name, path, props, visitorKey(request), nowIso()).run();
+    for (const row of rows) {
+      await env.DB.prepare(
+        "INSERT INTO shipsite_events (id, name, path, props, visitor, occurred_at) VALUES (?, ?, ?, ?, ?, ?)",
+      ).bind(id("evt"), row.name, row.path, row.props, visitorKey(request), nowIso()).run();
+    }
     // Housekeeping: the event log keeps 90 days.
     if (Math.random() < 0.05) {
       await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?")

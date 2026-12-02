@@ -102,7 +102,6 @@ export function PricingPlans({ strings, free, monthly, annual, planHref }: Props
         </div>
 
         <div className="tier tier-pro">
-          <p className="tier-badge" data-plan-badge>{strings.mostPopular}</p>
           <h3>{monthlyPlan.label}</h3>
           <p className="price-line">
             <span className="price">{monthlyPlan.price}</span>

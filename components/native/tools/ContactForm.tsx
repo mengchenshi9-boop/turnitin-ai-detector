@@ -156,25 +156,27 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
           required
         />
       </div>
-      <button
-        type="submit"
-        className="btn"
-        data-jtbd-action="contact-message"
-        aria-busy={phase === "working"}
-        disabled={phase === "working"}
-        aria-disabled={phase === "success" || undefined}
-      >
-        {phase === "success" ? strings.contactSent : phase === "working" ? strings.contactSending : strings.contactSend}
-      </button>
-      <p
-        className={phase === "error" ? "form-error" : "status-line"}
-        data-shipsite-status
-        data-tool-output="contact-status"
-        role="status"
-        aria-live="polite"
-      >
-        {status}
-      </p>
+      <div className="form-actions">
+        <button
+          type="submit"
+          className="btn"
+          data-jtbd-action="contact-message"
+          aria-busy={phase === "working"}
+          disabled={phase === "working"}
+          aria-disabled={phase === "success" || undefined}
+        >
+          {phase === "success" ? strings.contactSent : phase === "working" ? strings.contactSending : strings.contactSend}
+        </button>
+        <p
+          className={phase === "error" ? "form-error" : "status-line"}
+          data-shipsite-status
+          data-tool-output="contact-status"
+          role="status"
+          aria-live="polite"
+        >
+          {status}
+        </p>
+      </div>
     </form>
   );
 }

@@ -50,7 +50,7 @@ try {
   const ROOT = 'section[data-capability="browser-ai-estimate"]';
   const TA = `${ROOT} [data-tool-input="draft"]`;
   const BTN = `${ROOT} [data-jtbd-action="estimate"]`;
-  const waitSuccess = () => page.locator(`${ROOT}[data-state="success"] .result`).waitFor({ timeout: 60000 });
+  const waitSuccess = () => page.locator(`${ROOT}[data-state="result"] .result`).waitFor({ timeout: 60000 });
 
   // ---- 1. Home, empty state -------------------------------------------------
   await page.goto(`${BASE}/`, { waitUntil: "load" });
@@ -60,13 +60,14 @@ try {
   const notReadyLabel = ((await page.locator(BTN).textContent()) || "").trim();
   const emptyLook = await page.locator(BTN).evaluate((el) => { const s = getComputedStyle(el); return `${s.opacity}|${s.backgroundColor}|${s.color}`; });
   note("empty: button greyed and refusing, not-ready label", emptyDisabled && notReadyLabel.length > 0, `disabled=${emptyDisabled} "${notReadyLabel}"`);
-  // The greyed button still answers a press with the honest refusal message,
-  // so the empty path is visible and consistent (owner B12 + the empty-draft
-  // sample's error state), never a silent dead control.
-  await page.locator(BTN).click();
-  await page.waitForTimeout(150);
-  const refusal = ((await page.locator(`${ROOT} .form-error`).first().textContent().catch(() => "")) || "").trim();
-  note("empty press: refusal message shown", /paste your draft/i.test(refusal), refusal);
+  // Owner B6 (orq_r14755pz40) + principle P26: an empty draft makes the
+  // primary a HARD-disabled button — the disabled attribute itself, so
+  // keyboard and assistive-tech visitors get the same refusal a mouse user
+  // sees. The not-ready label stays as the visible refusal; the over-limit
+  // step below still exercises a click-explained refusal, so no refusal
+  // path went dark when this one became inert.
+  const emptyHardDisabled = await page.locator(BTN).evaluate((el) => el.disabled === true);
+  note("empty: button hard-disabled", emptyHardDisabled, `disabled attr=${emptyHardDisabled}`);
 
   // ---- 2. Real input first: the full fixture document, end to end -----------
   const t0 = Date.now();
@@ -74,7 +75,7 @@ try {
   // The primary's fill eases over 150ms; let the transition finish so the
   // disabled/enabled contrast is measured on the settled colors.
   await page.waitForTimeout(250);
-  const enabledDisabled = await page.locator(BTN).evaluate((el) => el.getAttribute("data-ready") !== "true");
+  const enabledDisabled = await page.locator(BTN).evaluate((el) => el.getAttribute("data-ready") !== "true" || el.disabled === true);
   const enabledLook = await page.locator(BTN).evaluate((el) => { const s = getComputedStyle(el); return `${s.opacity}|${s.backgroundColor}|${s.color}`; });
   note("filled: button enabled and visually restored", !enabledDisabled && enabledLook !== emptyLook, `${emptyLook} -> ${enabledLook}`);
   const counter = ((await page.locator(`${ROOT} .count`).textContent()) || "").replace(/,/g, "");
@@ -199,7 +200,7 @@ try {
   await page.waitForTimeout(300);
   const overShown = ((await page.locator(ROOT).textContent()) || "").match(/8,000|8000/);
   const bigState = await page.locator(ROOT).getAttribute("data-state");
-  note("over-limit: message, no result", !!overShown && bigState !== "success", `state=${bigState}`);
+  note("over-limit: message, no result", !!overShown && bigState !== "result", `state=${bigState}`);
   await page.locator(TA).fill("");
 
   // ---- 8. Contact form posts and is stored ----------------------------------
@@ -238,7 +239,7 @@ try {
   note("home deep-scan panel present", (await page.locator(DS).count()) === 1);
   await page.locator(`${DS} [data-tool-input="draft"]`).fill(LONG_TEXT);
   await page.locator(`${DS} [data-jtbd-action="deep-scan"]`).click();
-  await page.locator(`${DS}[data-state="success"] [data-tool-output="deep-scan-report"]`).waitFor({ timeout: 60000 });
+  await page.locator(`${DS}[data-state="result"] [data-tool-output="deep-scan-report"]`).waitFor({ timeout: 60000 });
   const dsTxt = (await page.locator('[data-tool-output="deep-scan-report"]').textContent()) || "";
   const dsPct = Number((dsTxt.match(/(\d+)%/) || [])[1]);
   const dsRows = await page.locator(".paragraph-risk li").count();
@@ -285,7 +286,7 @@ try {
     note("phone: tool in upper half", pos.taTop !== null && pos.taTop < pos.vh / 2, `ta-top=${pos.taTop} vh=${pos.vh}`);
     note("phone: start button on first screen", pos.btnBottom !== null && pos.btnBottom <= pos.vh, `btn-bottom=${pos.btnBottom}`);
     await pp.locator(`${ROOT} [data-tool-sample="${sampleIds[0]}"]`).tap();
-    await pp.locator(`${ROOT}[data-state="success"] .result`).waitFor({ timeout: 60000 });
+    await pp.locator(`${ROOT}[data-state="result"] .result`).waitFor({ timeout: 60000 });
     note("phone: sample runs to result", (await pp.locator(`${ROOT} .result`).count()) > 0, sampleIds[0]);
     // overflow on every route at 390
     for (const route of ["/", "/pricing/", "/contact/", "/privacy/", "/terms/", "/refund/", "/account/"]) {

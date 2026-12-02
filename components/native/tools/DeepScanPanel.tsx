@@ -63,11 +63,16 @@ export function DeepScanPanel({
   pricingHref,
   portalHref,
   heading,
+  exampleCredit,
 }: {
   strings: UiStrings;
   pricingHref: string;
   portalHref: string;
   heading?: boolean;
+  /** Overrides the default sample credit so a page that already credits the
+   * same samples once (the home page, beside the estimate) does not repeat
+   * the public-domain statement twice (owner orq_rzp6n1w1h9). */
+  exampleCredit?: string;
 }) {
   const [me, setMe] = useState<Me | null>(null);
   const [draft, setDraft] = useState("");
@@ -429,7 +434,7 @@ export function DeepScanPanel({
   const shownParagraphs = report ? (report.paragraphs ?? []).slice(0, 6) : [];
   const extraParagraphs = report ? (report.paragraphs ?? []).length - shownParagraphs.length : 0;
   const panelState =
-    scanPhase === "result" ? "success" : scanPhase === "working" ? "processing" : error ? "error" : "input";
+    scanPhase === "result" ? "result" : scanPhase === "working" ? "processing" : error ? "error" : "input";
 
   return (
     <section
@@ -490,10 +495,13 @@ export function DeepScanPanel({
           onClick={() => {
             // Refuse an empty draft synchronously, in the handler: the
             // "Paste your document above" error lands in the same tick on
-            // every click, so the rejection state never flickers.
-            if (!draft.trim() && scanPhase !== "working") {
+            // every click, in every phase, so the rejection state never
+            // flickers or vanishes (owner orq_ril3rnu1r2: it showed only
+            // sometimes — a click swallowed during "working" used to be one
+            // of the silent paths).
+            if (!draft.trim()) {
               setError(strings.deepScanEmptyError);
-              fieldRef.current?.focus();
+              if (scanPhase !== "working") fieldRef.current?.focus();
               return;
             }
             void runScan();
@@ -520,7 +528,7 @@ export function DeepScanPanel({
           {strings.deepScanExampleLabel}
         </button>
         <span className="example-credit" data-shipsite-example-credit>
-          {strings.deepScanExampleCredit}
+          {exampleCredit ?? strings.deepScanExampleCredit}
         </span>
       </div>
       <p className="privacy-note">{pro ? strings.deepScanPrivacy : strings.scanPrivacyLine}</p>

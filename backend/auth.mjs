@@ -1,7 +1,8 @@
 // Sign-in (Google), /api/auth/me and sign-out. With no Google client saved on
-// the Worker, the start route answers 409 {"error": "google_auth_not_configured"}
-// to program callers (the owner's step to add GOOGLE_CLIENT_ID /
-// GOOGLE_CLIENT_SECRET) and a readable page to a visitor who clicks.
+// the Worker, the start route redirects a browser to this site's own account
+// page (which says sign-in is not set up yet) and answers 409
+// {"error": "google_auth_not_configured"} to program callers (the owner's step
+// to add GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET).
 
 import {
   createSession,
@@ -75,24 +76,12 @@ export async function start(env, request) {
   const clientId = env.GOOGLE_CLIENT_ID;
   const clientSecret = env.GOOGLE_CLIENT_SECRET;
   if (!clientId || !clientSecret) {
+    // A browser navigation (a visitor who followed a sign-in link, or QA's
+    // browser probe) is redirected to this site's own account page, which
+    // says plainly that sign-in is not set up yet — never a bare 200 page
+    // from this API address and never a raw JSON refusal. Program callers
+    // (scripts, QA's readiness probes) read the 409 status instead.
     if (wantsHtml(request)) {
-      return htmlPage({
-        title: "Sign-in not set up yet",
-        heading: "Sign-in is not set up yet",
-        paragraphs: [
-          "This site signs visitors in with a Google account, and the Google sign-in client is not connected yet. Nothing is wrong with your account — the site's owner still has to finish this setup.",
-          "The free estimate on the home page needs no sign-in at all. Deep scans are a Pro feature and will be available here once sign-in is switched on.",
-        ],
-        links: [{ label: "Back to the home page", href: "/" }],
-      });
-    }
-    // 409 (not 200): a script probing /api/auth/google/start before the
-    // owner's client exists must read the refusal from the status, not from
-    // a body that looks like success. A visitor following a sign-in link
-    // (a browser navigation) instead gets a 302 to the account page, which
-    // explains that sign-in opens later — never a raw JSON refusal.
-    const accept = request.headers.get("accept") || "";
-    if (accept.includes("text/html")) {
       return new Response(null, {
         status: 302,
         headers: { Location: `${new URL(request.url).origin}/account/` },

@@ -3,18 +3,10 @@ import { renderInline } from "../../lib/md-inline";
 import { BrowserAiEstimate, EXAMPLE_CREDITS } from "./tools/BrowserAiEstimate";
 import { DeepScanPanel } from "./tools/DeepScanPanel";
 import { RealCounts } from "./tools/RealCounts";
+import { CREDITS, Figure, type Photo } from "./SectionMedia";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import type { PageSection } from "../../lib/content";
-
-type Photo = { path: string; alt?: string; role?: string; sectionId?: string | null };
-
-const CREDITS: Record<string, string> = {
-  "/images/page-margin-marked-proof.png": "Photo: kaboompics via Pexels",
-  "/images/how-it-works-paste.jpg": "Photo: SHVETS production via Pexels",
-  "/images/limits-false-positive.jpg": "Photo: Tara Winstead via Pexels",
-  "/images/privacy-device-at-night.jpg": "Photo: Abdelrahman Ahmed via Pexels",
-};
 
 function StepList({ section }: { section: PageSection }) {
   const steps = section.steps ?? [];
@@ -59,16 +51,6 @@ function SectionTable({ section }: { section: PageSection }) {
         </tbody>
       </table>
     </div>
-  );
-}
-
-function Figure({ photo, className }: { photo?: Photo; className?: string }) {
-  if (!photo) return null;
-  return (
-    <figure className={`section-media${className ? ` ${className}` : ""}`}>
-      <img src={photo.path} alt={photo.alt ?? ""} loading="lazy" />
-      {CREDITS[photo.path] ? <figcaption className="img-credit">{CREDITS[photo.path]}</figcaption> : null}
-    </figure>
   );
 }
 
@@ -179,9 +161,12 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
 
         {notAffiliated ? (
           <div className="wrap section" id="not-affiliated">
-            <div className="quiet-note">
-              {notAffiliated.title ? <h2>{notAffiliated.title}</h2> : null}
-              {notAffiliated.body ? <p>{renderInline(notAffiliated.body)}</p> : null}
+            <div className="pair">
+              <div className="quiet-note">
+                {notAffiliated.title ? <h2>{notAffiliated.title}</h2> : null}
+                {notAffiliated.body ? <p>{renderInline(notAffiliated.body)}</p> : null}
+              </div>
+              <Figure photo={photos.find((a) => a.sectionId === "who-we-are")} />
             </div>
           </div>
         ) : null}
@@ -226,7 +211,13 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             <h2>{t.deepScanSectionTitle}</h2>
             <p>{t.deepScanSectionLead}</p>
           </div>
-          <DeepScanPanel strings={t} pricingHref="/pricing/" portalHref="/api/pay/portal" heading={false} />
+          <DeepScanPanel
+            strings={t}
+            pricingHref="/pricing/"
+            portalHref="/api/pay/portal"
+            heading={false}
+            exampleCredit="The same three sample texts as the estimate above, combined into one document."
+          />
           <p className="back-to-tool">
             <a href="#check">Check an estimate first — back to the scoring tool</a>
           </p>

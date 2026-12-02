@@ -141,6 +141,8 @@ const primary = {
   signInWithGoogle: "Sign in with Google",
   accountOutTitle: "Pro accounts open at launch",
   accountOutBody: "Your deep-scan allowance, stored reports and subscription will live here once sign-in and payments are connected. The free browser estimate needs no account — the estimate on the home page runs without one.",
+  signinNotReadyTitle: "Sign-in is not set up yet",
+  signinNotReadyBody: "This site signs visitors in with a Google account, and that client is not connected yet — nothing is wrong with your account; the owner still has to finish this setup. Nothing here needs signing in today: the estimate and the deep scan both run free on this page.",
   deepScanEmptyError: "Paste your document above, then run the deep scan.",
   deepScanNotReady: "Paste your document to begin",
   exportPdf: "Download PDF",

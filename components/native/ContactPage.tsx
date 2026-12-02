@@ -2,6 +2,7 @@ import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { renderInline } from "../../lib/md-inline";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { ContactForm } from "./tools/ContactForm";
+import { Figure, type Photo } from "./SectionMedia";
 import type { NativeRouteProps } from "./registry";
 
 export default function ContactPage({ route, content, config }: NativeRouteProps) {
@@ -9,6 +10,10 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
   const sections = content.sections ?? [];
   const [whatToWrite, cannotHelp] = sections;
   const dateModified = (content.schema as { dateModified?: string } | undefined)?.dateModified;
+  const photos: Photo[] = ((config as { assetPlan?: Photo[] }).assetPlan ?? []).filter(
+    (a) => /\.(png|jpe?g)$/i.test(a.path ?? ""),
+  );
+  const cannotImg = photos.find((a) => a.sectionId === "cannot-help");
 
   return (
     <>
@@ -42,9 +47,14 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
           </div>
         </div>
 
-        <div className="wrap section reading" id={cannotHelp?.id}>
-          {cannotHelp?.title ? <h2>{cannotHelp.title}</h2> : null}
-          {cannotHelp?.body ? <p>{renderInline(cannotHelp.body)}</p> : null}
+        <div className="wrap section" id={cannotHelp?.id}>
+          <div className="pair flip">
+            <Figure photo={cannotImg} />
+            <div className="reading">
+              {cannotHelp?.title ? <h2>{cannotHelp.title}</h2> : null}
+              {cannotHelp?.body ? <p>{renderInline(cannotHelp.body)}</p> : null}
+            </div>
+          </div>
         </div>
       </main>
       <SiteFooter config={config} />

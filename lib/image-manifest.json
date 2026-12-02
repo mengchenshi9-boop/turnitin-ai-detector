@@ -1,4 +1,40 @@
 {
+  "/images/desk-laptop-and-books.jpg": {
+    "width": 1880,
+    "height": 1253,
+    "variants": [
+      {
+        "src": "/images/derived/desk-laptop-and-books.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/desk-laptop-and-books.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/desk-laptop-and-books.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/desk-laptop-and-books.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/desk-laptop-and-books.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/desk-laptop-and-books.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/how-it-works-paste.jpg": {
     "width": 867,
     "height": 1300,
@@ -118,6 +154,78 @@
       },
       {
         "src": "/images/derived/privacy-device-at-night.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/student-behind-book-stack.jpg": {
+    "width": 1820,
+    "height": 1300,
+    "variants": [
+      {
+        "src": "/images/derived/student-behind-book-stack.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/student-behind-book-stack.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/student-behind-book-stack.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/student-behind-book-stack.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/student-behind-book-stack.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/student-behind-book-stack.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/study-together-homework.jpg": {
+    "width": 1880,
+    "height": 1266,
+    "variants": [
+      {
+        "src": "/images/derived/study-together-homework.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/study-together-homework.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/study-together-homework.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/study-together-homework.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/study-together-homework.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/study-together-homework.w1440.webp",
         "width": 1440,
         "format": "webp"
       }

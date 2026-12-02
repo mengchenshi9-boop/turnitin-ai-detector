@@ -253,7 +253,7 @@ export function BrowserAiEstimate({
       className="proof tool-card"
       id="check"
       data-capability="browser-ai-estimate" data-operation="estimate"
-      data-state={phase === "result" ? "success" : phase === "working" ? "processing" : error || overLimit ? "error" : "input"}
+      data-state={phase === "result" ? "result" : phase === "working" ? "processing" : error || overLimit ? "error" : "input"}
     >
       <div className={result ? "tool-cols" : ""}>
         <div className="tool-col">
@@ -290,12 +290,17 @@ export function BrowserAiEstimate({
         </span>
         <span className="hint-line">{strings.reliabilityHint}</span>
         <span className="hint-line">{strings.englishOnlyNote}</span>
+        {/* Owner B6 / P26: a truly empty draft (0 characters) hard-disables
+            the primary. A whitespace-only draft stays clickable so the run
+            still answers with the honest "no words yet" refusal — an invalid
+            input is refused, never blocked silently. */}
         <button
           type="button"
           className="btn"
           data-jtbd-action="estimate"
           aria-busy={phase === "working"}
           data-ready={(!ready && phase !== "working") ? "false" : "true"}
+          disabled={draft.length === 0 && phase !== "working"}
           onClick={onPrimary}
         >
           {phase === "working" ? stageLabel : !ready ? strings.estimateNotReady : strings.estimateButton}

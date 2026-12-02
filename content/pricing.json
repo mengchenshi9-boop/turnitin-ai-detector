@@ -37,6 +37,7 @@
       "table": {
         "caption": "Free vs Pro",
         "columns": [
+          "What you get",
           "Free",
           "Pro"
         ],
@@ -85,7 +86,7 @@
             "cells": [
               "Document limit",
               "8,000 words",
-              "8,000 words"
+              "Same limit"
             ],
             "status": "working",
             "recordKey": "cmp-limit",
