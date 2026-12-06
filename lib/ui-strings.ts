@@ -249,3 +249,5 @@ export function formatNumber(value: number, language: string, options?: Intl.Num
 export function formatPrice(amount: number, currency: string, language: string): string {
   return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
 }
+
+// deep-scan section shares the page wrap measure with every other home block (owner ask orq_r1ew0yxr9p)
