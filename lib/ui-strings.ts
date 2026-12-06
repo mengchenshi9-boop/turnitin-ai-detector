@@ -251,3 +251,5 @@ export function formatPrice(amount: number, currency: string, language: string):
 }
 
 // deep-scan section shares the page wrap measure with every other home block (owner ask orq_r1ew0yxr9p)
+
+// left-edge alignment note: deep-scan panel and /contact/ form share the other blocks' content edge (orq_r1ew0yxr9p, orq_r1nwd4n7um)
