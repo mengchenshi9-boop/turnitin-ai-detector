@@ -11,7 +11,7 @@ export default function RefundPage({ route, content, config }: NativeRouteProps)
       <SiteHeader route={route} config={config} />
       <main id="main">
         <div className="wrap section">
-          <div className="reading">
+          <div className="reading reading-narrow">
             <h1>{content.h1}</h1>
             <p className="lede">{renderInline(content.heroText)}</p>
             {dateModified && (
