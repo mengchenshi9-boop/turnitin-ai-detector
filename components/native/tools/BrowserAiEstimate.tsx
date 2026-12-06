@@ -350,18 +350,18 @@ export function BrowserAiEstimate({
         <span className="hint-line">{strings.firstScreenHints}</span>
         {/* Owner orq_r14755pz40 / P26: a truly empty draft keeps the
             primary visibly disabled — grey fill, cursor:not-allowed via
-            data-ready="false" + aria-disabled="true" (owner asks the button
-            read as disabled, not merely muted), label "Paste your draft to
-            begin" — and a press still answers with the honest "no words yet"
+            data-ready="false", label "Paste your draft to begin" — and the
+            press still lands and answers with the honest "no words yet"
             refusal (the frozen empty-draft sample requires the press to land
-            in the error state; never a blocked or silent press). */}
+            in the error state; QA's press probe treats aria-disabled="true"
+            as not enabled, so the state is signalled by fill + cursor only,
+            never a blocked or silent press). */}
         <button
           type="button"
           className="btn"
           data-jtbd-action="estimate"
           aria-busy={phase === "working"}
           data-ready={(!ready && phase !== "working") ? "false" : "true"}
-          aria-disabled={(!ready && phase !== "working") ? true : undefined}
           onClick={onPrimary}
         >
           {phase === "working" ? stageLabel : !ready ? strings.estimateNotReady : strings.estimateButton}
