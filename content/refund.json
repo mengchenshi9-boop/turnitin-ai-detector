@@ -1,0 +1,85 @@
+{
+  "title": "Refund Policy — Turnitin AI Detector",
+  "description": "Refund Policy for Turnitin AI Detector: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for Turnitin AI Detector. Practices change only after this page is updated.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "billing-cycle-and-renewal",
+      "title": "Billing Cycle And Renewal",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout.",
+      "items": [
+        {
+          "title": "Billed in advance",
+          "body": "A subscription is billed in advance for the period you choose and renews until you cancel."
+        },
+        {
+          "title": "Cancel anytime",
+          "body": "You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid."
+        },
+        {
+          "title": "Refunds",
+          "body": "Within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it."
+        },
+        {
+          "title": "If the fault is ours",
+          "body": "A fault of ours that keeps a paid feature from working is refunded in proportion."
+        },
+        {
+          "title": "Your rights",
+          "body": "Nothing here limits the rights you have under the consumer law of where you live."
+        }
+      ]
+    },
+    {
+      "id": "cancellation-method",
+      "title": "Cancellation Method",
+      "body": "Cancelling is one step: open the payment provider's portal from your account page, confirm the cancellation there, and it is done — no extra confirmation screens and no support ticket.",
+      "items": [
+        {
+          "title": "When your access ends",
+          "body": "The portal shows the date your access ends: you keep the rest of the period you have paid for, including any deep scans left in your allowance, and no further charge is made."
+        },
+        {
+          "title": "If it takes effect immediately",
+          "body": "If the portal reports that the cancellation takes effect immediately, no time already billed is refunded."
+        },
+        {
+          "title": "If the portal will not let you cancel",
+          "body": "If the portal will not let you cancel for any reason, ask through the contact form and the operator cancels it for you and confirms by email."
+        }
+      ]
+    },
+    {
+      "id": "refund-window-and-eligibility",
+      "title": "Refund Window And Eligibility",
+      "body": "A charge is refunded in full within 14 days of the payment when the allowance it covers has not been used — no deep scan has been run against it.",
+      "steps": [
+        {
+          "title": "Ask through the contact form",
+          "body": "Give the email the purchase was made with and the date of the charge."
+        },
+        {
+          "title": "We check the record",
+          "body": "The refund is due unless the allowance has been used, more than 14 days have passed, or the charge covers time already billed on a subscription cancelled at the end of its period — except where the law of where you live requires it."
+        },
+        {
+          "title": "The refund goes back the same way",
+          "body": "Issued through the payment provider, to the original payment method. A fault of ours that keeps a paid feature from working is refunded in proportion at any point in the paid period."
+        }
+      ]
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "dateModified": "2026-11-28"
+  }
+}
