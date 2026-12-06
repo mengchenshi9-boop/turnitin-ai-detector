@@ -13,13 +13,6 @@ export const CREDITS: Record<string, string> = {
   "/images/study-together-homework.jpg": "Photo via Pexels (pexels.com/photo/3769981)",
   "/images/desk-laptop-and-books.jpg": "Photo via Pexels (pexels.com/photo/4050315)",
   "/images/student-behind-book-stack.jpg": "Photo via Pexels (pexels.com/photo/261909)",
-  "/images/graduation-caps-celebration.jpg": "Photo via Pexels (pexels.com/photo/267885)",
-  "/images/library-shelves-books.jpg": "Photo via Pexels (pexels.com/photo/256541)",
-  "/images/student-laptop-notes.jpg": "Photo via Pexels (pexels.com/photo/3769021)",
-  "/images/remote-lesson-desk.jpg": "Photo via Pexels (pexels.com/photo/4145153)",
-  "/images/overhead-study-desk.jpg": "Photo via Pexels (pexels.com/photo/4050320)",
-  "/images/students-group-books.jpg": "Photo via Pexels (pexels.com/photo/6238120)",
-  "/images/document-handover-pen.jpg": "Photo via Pexels (pexels.com/photo/3760067)",
 };
 
 export function Figure({ photo, className }: { photo?: Photo; className?: string }) {
