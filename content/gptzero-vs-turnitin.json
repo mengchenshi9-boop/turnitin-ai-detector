@@ -2,6 +2,7 @@
   "title": "GPTZero vs Turnitin: Which AI Detector Fits Your Task?",
   "description": "An honest GPTZero vs Turnitin comparison, tested with our own real outputs: where each detector is stronger, and which one fits your pre-submission check.",
   "h1": "GPTZero vs Turnitin: Which AI Detector Fits Your Task?",
+  "schema": { "dateModified": "2026-12-06" },
   "heroText": "The short answer: GPTZero wins before you submit, because you can run it yourself in seconds; Turnitin's AI score is the one your institution sees, but you can only get it after handing the work in. For a deadline-week self-check, use our free browser estimate — paste your draft, get a score and sentence highlights, no signup, nothing stored.",
   "ctas": [
     {

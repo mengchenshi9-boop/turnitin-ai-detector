@@ -11,6 +11,7 @@ export default function ComparePage({ route, content, config }: NativeRouteProps
   const t = uiStringsFor(config.language || "en");
   const sections = content.sections ?? [];
   const primaryCta = (content.ctas ?? []).find((c) => c.primary) ?? (content.ctas ?? [])[0];
+  const dateModified = (content.schema as { dateModified?: string } | undefined)?.dateModified;
 
   return (
     <>
@@ -19,6 +20,11 @@ export default function ComparePage({ route, content, config }: NativeRouteProps
         <div className="wrap section page-head">
           <h1 className="measure-720">{content.h1}</h1>
           <p className="lede">{renderInline(content.heroText)}</p>
+          {dateModified && (
+            <p className="table-note">
+              Updated <time dateTime={dateModified}>{new Date(dateModified + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</time>
+            </p>
+          )}
           {primaryCta && (
             <p className="head-link">
               <a className="link-quiet" href={primaryCta.href}>{primaryCta.label}</a>
