@@ -1,0 +1,120 @@
+{
+  "title": "GPTZero vs Turnitin: Which AI Detector Fits Your Task?",
+  "description": "An honest GPTZero vs Turnitin comparison, tested with our own real outputs: where each detector is stronger, and which one fits your pre-submission check.",
+  "h1": "GPTZero vs Turnitin: Which AI Detector Fits Your Task?",
+  "schema": { "dateModified": "2026-12-06" },
+  "heroText": "The short answer: GPTZero wins before you submit, because you can run it yourself in seconds; Turnitin's AI score is the one your institution sees, but you can only get it after handing the work in. For a deadline-week self-check, use our free browser estimate — paste your draft, get a score and sentence highlights, no signup, nothing stored.",
+  "ctas": [
+    {
+      "label": "Run a free check now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-they-are",
+      "title": "Two detectors built for two different people",
+      "body": "GPTZero and Turnitin both estimate how much of a text reads as AI-written, but they are not built for the same user, and that difference decides this whole comparison.",
+      "items": [
+        {
+          "title": "GPTZero: self-serve",
+          "body": "A standalone tool any student can open in a browser. Paste text, get a result. No institution, permission or submission needed."
+        },
+        {
+          "title": "Turnitin AI writing detection",
+          "body": "A module inside Turnitin's platform, which is sold to educators and institutions. Students cannot self-check with it: you only ever see a Turnitin AI score if your school runs the submission and chooses to show it to you."
+        }
+      ]
+    },
+    {
+      "id": "gptzero-stronger",
+      "title": "Where GPTZero is stronger",
+      "body": "If your job is checking your own draft before submission, GPTZero's advantages are structural, not cosmetic.",
+      "items": [
+        {
+          "title": "Free self-serve access",
+          "body": "You can use it today, on your own text, without asking anyone. Turnitin simply has no student-facing door to walk through."
+        },
+        {
+          "title": "Sentence-level highlighting",
+          "body": "It points at specific sentences, so a high estimate tells you where to look, not just that something looks off."
+        },
+        {
+          "title": "Instant results, no institutional account",
+          "body": "No enrollment, course code or instructor setup stands between you and a result — which is exactly what a deadline-week check needs."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "GPTZero vs Turnitin, dimension by dimension",
+      "body": "Every row below is judged for one purpose: a student checking a draft before handing it in. Where Turnitin wins, we say so plainly.",
+      "items": [
+        {
+          "title": "Access",
+          "body": "GPTZero: open a website and paste. Turnitin: exists only inside institutional systems your university licenses — you cannot reach it directly at all."
+        },
+        {
+          "title": "Who can run it",
+          "body": "GPTZero: any student, on any draft, before submission. Turnitin: instructors and institutions, on submitted work — the student is the subject of the check, not the one running it."
+        },
+        {
+          "title": "Output format",
+          "body": "Both give a headline score plus sentence-level flags: GPTZero highlights sentences in its own interface, and our free tool works the same way. Turnitin's AI percentage is reported to the instructor alongside its flagged text, and you see it only if your institution shares it."
+        },
+        {
+          "title": "False-positive stance",
+          "body": "[Turnitin's own guidance](https://www.turnitin.com/products/features/ai-writing-detection) tells educators that its AI score is an indicator, not a misconduct verdict, and should not be acted on alone — an honest and important caveat. GPTZero carries the same kind of caveat; we carry it too: every estimate here can misread fully human writing, especially formal or non-native prose."
+        },
+        {
+          "title": "Cost framing",
+          "body": "GPTZero: a [free tier](https://gptzero.me/) with paid upgrades on top. Turnitin: licensed and paid for by institutions, so from a student's view it costs nothing but is also not yours to switch on. Our own tool: the browser estimate is free with no daily limit, and Pro on [our pricing page](/pricing/) adds cloud deep scans for the whole term."
+        }
+      ]
+    },
+    {
+      "id": "when-to-use",
+      "title": "When to use which",
+      "body": "The two detectors answer different questions at different moments, so they are not really rivals for the same slot in your week.",
+      "items": [
+        {
+          "title": "Before submission: self-serve checking",
+          "body": "This is GPTZero's territory — and ours. Our free browser tool does the same job without signup and without storing your text: paste the draft, read the estimate and the sentence highlights, and decide what to rewrite in your own voice."
+        },
+        {
+          "title": "After submission: the official score",
+          "body": "A Turnitin AI score only exists via your institution, after your instructor runs the submission. You cannot request it, and no third-party site can produce it for you."
+        },
+        {
+          "title": "The official caveat, either way",
+          "body": "Turnitin's own position is that AI scores are not misconduct verdicts — a high percentage alone proves nothing and should be read alongside the writing itself. Keep that in mind whatever number you are looking at."
+        }
+      ]
+    },
+    {
+      "id": "our-own-evidence",
+      "title": "Our evidence is our own tool, not claims about theirs",
+      "body": "Most comparison pages restate marketing claims about both detectors. We do something more useful: we run real sample essays — fully human writing, fully AI-drafted text, and mixed drafts — through this site's own tool and show you the actual results. You see the estimate band each sample lands in and exactly which sentences get highlighted, with the raw text alongside so you can judge the calls yourself. And because the tool on the home page is the same one, you can paste the same samples or your own draft and check our evidence firsthand in under a minute. What we will never do is quote a match rate between our estimates and Turnitin's official scores: we have no way to verify one, and any site claiming a figure is asking you to take it on faith."
+    },
+    {
+      "id": "start",
+      "title": "Do the check now",
+      "body": "Here is the whole path, start to finish. Open the free tool on the home page, paste your draft, and read the result: an ai estimate, a band, and the sentences driving it. If you want more than a quick pass — paragraph-level risk scores, a stored report and a PDF you can bring to an advisor — that is the Pro deep scan, offered right after your result. The plan details, including what each tier costs, are on [our pricing page](/pricing/). Either way, nothing is stored and no account is needed to start."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does this site match Turnitin's official score?",
+      "answer": "No, and we will not pretend otherwise. Our tool produces an independent estimate of how much of your draft reads as AI-written; it is not affiliated with Turnitin, it does not run Turnitin's models, and we make no claim that our number matches theirs. Treat our result as an honest early warning with sentence-level pointers — useful for deciding what to look at before you submit — rather than a preview of an official score."
+    },
+    {
+      "question": "Is GPTZero free to use?",
+      "answer": "GPTZero has a [free tier](https://gptzero.me/) that lets you paste text and see a result without paying, with paid plans on top for heavier use. The catch that matters for students is not price but access: it is yours to run whenever you like, which no institutional system like Turnitin can offer. Our own free browser estimate works the same way — free, no signup, no daily limit — so you can compare both against your draft without spending anything."
+    },
+    {
+      "question": "Which one should I run before submitting?",
+      "answer": "The one you can actually run yourself — and since Turnitin only scores a submission after your institution processes it, a self-serve check is the only pre-submission option that exists. Use our free tool on the home page for the estimate and sentence highlights, rewrite anything you want to stand as your own voice, and accept that the official number, if your school shares it, may differ. That gap is why we frame our result as an estimate and tell you how to read it, not as a guarantee."
+    }
+  ]
+}

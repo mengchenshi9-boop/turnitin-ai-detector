@@ -1,0 +1,311 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-02T02:23:54Z",
+  "assets": {
+    "/images/how-it-works-paste.jpg": {
+      "path": "/images/how-it-works-paste.jpg",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A student in a white shirt writes in a notebook with sticky notes while a silver laptop keyboard sits on a wooden desk in the foreground.",
+      "subjectTags": [
+        "student",
+        "laptop",
+        "notebook",
+        "desk",
+        "writing"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "section-media",
+        "hero-subject",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T03:38:59.189Z",
+      "sourceEtag": "63de54b96b7590974d85d37a82889b39"
+    },
+    "/images/limits-false-positive.jpg": {
+      "path": "/images/limits-false-positive.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A lined sheet with handwritten blue text reading 'I can do anything not everything' surrounded by crumpled blue paper balls on a white surface.",
+      "subjectTags": [
+        "handwriting",
+        "paper",
+        "notes",
+        "crumpled-paper",
+        "text"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "hero-subject",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T03:38:59.189Z",
+      "sourceEtag": "bc315d2cbf39e63eb0b7bc1b245abbc0"
+    },
+    "/images/page-margin-marked-proof.png": {
+      "path": "/images/page-margin-marked-proof.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A hand holds a teal highlighter over an open printed textbook page with dense text and formulas; a yellow sticky tab marks the page and eyeglasses rest nearby.",
+      "subjectTags": [
+        "highlighter",
+        "textbook",
+        "study",
+        "desk",
+        "notes"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T03:38:59.189Z",
+      "sourceEtag": "2c2ebae42cdf3261911a526b1469c835"
+    },
+    "/images/privacy-device-at-night.jpg": {
+      "path": "/images/privacy-device-at-night.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A laptop keyboard and trackpad lit from the screen glow in a dark room, with the screen itself blacked out in shadow.",
+      "subjectTags": [
+        "laptop",
+        "night",
+        "dark",
+        "keyboard",
+        "privacy"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "atmospheric-background",
+        "hero-subject",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T03:38:59.189Z",
+      "sourceEtag": "fbf0acb02798de6eaed1851648d605a1"
+    },
+    "/images/library-reading-room.jpg": {
+      "path": "/images/library-reading-room.jpg",
+      "width": 1880,
+      "height": 1311,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A grand university library reading room with towering wooden book stacks, green-shaded lamps and long shared study desks under warm light.",
+      "subjectTags": [
+        "library",
+        "reading-room",
+        "bookshelves",
+        "study-desks",
+        "university"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "section-media",
+        "hero-subject",
+        "gallery-media"
+      ],
+      "usage": "library",
+      "licence": {
+        "spdx": "CC0-1.0",
+        "creator": "Alecrr",
+        "source": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/w/index.php?curid=188161895"
+      },
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T02:23:54Z",
+      "sourceEtag": "c9ec434c4b69f04284c76723f8b2538c"
+    },
+    "/images/hands-typing-keyboard.jpg": {
+      "path": "/images/hands-typing-keyboard.jpg",
+      "width": 960,
+      "height": 640,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Close-up of hands typing on a laptop keyboard in low light, screen glow falling across the keys, the writer's face out of frame.",
+      "subjectTags": [
+        "typing",
+        "hands",
+        "keyboard",
+        "laptop",
+        "close-up"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "library",
+      "licence": {
+        "spdx": "CC0-1.0",
+        "creator": "Thomas Lefebvre",
+        "source": "StockSnap",
+        "url": "https://stocksnap.io/photo/typing-working-940CB5B9CD"
+      },
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T02:23:54Z",
+      "sourceEtag": "0a458a13f72af883d0a7efb2062ee1e3"
+    },
+    "/images/lecture-hall-seats.jpg": {
+      "path": "/images/lecture-hall-seats.jpg",
+      "width": 1024,
+      "height": 768,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Empty university lecture hall with rows of wooden seats facing two green chalkboards washed by daylight.",
+      "subjectTags": [
+        "lecture-hall",
+        "classroom",
+        "university",
+        "seats",
+        "chalkboard"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 76,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "library",
+      "licence": {
+        "spdx": "CC0-1.0",
+        "creator": "cogdogblog (Alan Levine)",
+        "source": "Flickr",
+        "url": "https://www.flickr.com/photos/37996646802@N01/6288971"
+      },
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T02:23:54Z",
+      "sourceEtag": "c7789475ec0ae5093999f982320e8b71"
+    },
+    "/images/desk-laptop-and-books.jpg": {
+      "path": "/images/desk-laptop-and-books.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Top-down view of a woman typing on a laptop at a white desk with an open book, notebooks and a phone laid out beside her.",
+      "subjectTags": [
+        "desk",
+        "laptop",
+        "typing",
+        "books",
+        "overhead"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 84,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "licence": {
+        "spdx": "Pexels licence",
+        "creator": "Tara Winstead",
+        "source": "Pexels",
+        "url": "https://www.pexels.com"
+      },
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T02:23:54Z",
+      "sourceEtag": "b7e842a38281f47a5b5a4010a21f5e8d"
+    },
+    "/images/student-behind-book-stack.jpg": {
+      "path": "/images/student-behind-book-stack.jpg",
+      "width": 1820,
+      "height": 1300,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A student peeks over a tall stack of open books spread across a desk, face hidden behind the pages.",
+      "subjectTags": [
+        "student",
+        "books",
+        "stack",
+        "studying",
+        "overwhelmed"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 83,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "licence": {
+        "spdx": "Pexels licence",
+        "creator": "Pexels contributor",
+        "source": "Pexels",
+        "url": "https://www.pexels.com"
+      },
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T02:23:54Z",
+      "sourceEtag": "16b8422375296154c4b8a31fb32a4438"
+    },
+    "/images/study-together-homework.jpg": {
+      "path": "/images/study-together-homework.jpg",
+      "width": 1880,
+      "height": 1266,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "An adult helps a teenager with homework at a kitchen table, both leaning over exercise books and a laptop.",
+      "subjectTags": [
+        "homework",
+        "tutoring",
+        "family",
+        "kitchen-table",
+        "study"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 84,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "licence": {
+        "spdx": "Pexels licence",
+        "creator": "Pexels contributor",
+        "source": "Pexels",
+        "url": "https://www.pexels.com"
+      },
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T02:23:54Z",
+      "sourceEtag": "41e353508134ddf5b2b87a981d3ea181"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-11-28T03:38:59.189Z"
+  }
+}
