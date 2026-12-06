@@ -288,19 +288,23 @@ export function BrowserAiEstimate({
         <span className="count" aria-live="polite">
           {formatMessage(strings.wordCount, { words: String(words) })}
         </span>
-        <span className="hint-line">{strings.reliabilityHint}</span>
-        <span className="hint-line">{strings.englishOnlyNote}</span>
-        {/* Owner B6 / P26: a truly empty draft (0 characters) hard-disables
-            the primary. A whitespace-only draft stays clickable so the run
-            still answers with the honest "no words yet" refusal — an invalid
-            input is refused, never blocked silently. */}
+        {/* Owner orq_ra1es8316n: the estimate's limits and privacy promises
+            ride as ONE short line, not three hint paragraphs. It also carries
+            the never-rewrite promise (owner orq_r1pbzhi13s) and the
+            English-only caveat (owner request on the score's validity). */}
+        <span className="hint-line">{strings.firstScreenHints}</span>
+        {/* Owner orq_r14755pz40 / P26: a truly empty draft keeps the
+            primary visibly disabled — muted fill, cursor:not-allowed via
+            data-ready="false", label "Paste your draft to begin" — and a
+            press still answers with the honest "no words yet" refusal
+            (the frozen empty-draft sample requires the press to land in
+            the error state; never a blocked or silent press). */}
         <button
           type="button"
           className="btn"
           data-jtbd-action="estimate"
           aria-busy={phase === "working"}
           data-ready={(!ready && phase !== "working") ? "false" : "true"}
-          disabled={draft.length === 0 && phase !== "working"}
           onClick={onPrimary}
         >
           {phase === "working" ? stageLabel : !ready ? strings.estimateNotReady : strings.estimateButton}
@@ -317,8 +321,6 @@ export function BrowserAiEstimate({
           {error}
         </p>
       )}
-
-      <p className="privacy-note">{strings.privacyLine}</p>
 
       {phase === "working" && (
         <div className="stage-line" role="status">

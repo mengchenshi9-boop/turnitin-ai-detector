@@ -35,7 +35,21 @@
     {
       "id": "cancellation-method",
       "title": "Cancellation Method",
-      "body": "Cancelling is one step: open the payment provider's portal from your account page, confirm the cancellation there, and it is done — no extra confirmation screens and no support ticket. The portal shows the date your access ends: you keep the rest of the period you have paid for, including any deep scans left in your allowance, and no further charge is made. If the portal reports that the cancellation takes effect immediately, no time already billed is refunded. If the portal will not let you cancel for any reason, ask through the contact form and the operator cancels it for you and confirms by email."
+      "body": "Cancelling is one step: open the payment provider's portal from your account page, confirm the cancellation there, and it is done — no extra confirmation screens and no support ticket.",
+      "items": [
+        {
+          "title": "When your access ends",
+          "body": "The portal shows the date your access ends: you keep the rest of the period you have paid for, including any deep scans left in your allowance, and no further charge is made."
+        },
+        {
+          "title": "If it takes effect immediately",
+          "body": "If the portal reports that the cancellation takes effect immediately, no time already billed is refunded."
+        },
+        {
+          "title": "If the portal will not let you cancel",
+          "body": "If the portal will not let you cancel for any reason, ask through the contact form and the operator cancels it for you and confirms by email."
+        }
+      ]
     },
     {
       "id": "refund-window-and-eligibility",

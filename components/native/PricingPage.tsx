@@ -67,6 +67,10 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
             annual={annual}
             planHref="/"
           />
+          <p className="head-link">
+            {t.compareTeaser}{" "}
+            <a className="link-quiet" href="/gptzero-vs-turnitin/">{t.compareLinkLabel}</a>
+          </p>
         </div>
 
         <div className="wrap section" id={comparisonSec?.id}>

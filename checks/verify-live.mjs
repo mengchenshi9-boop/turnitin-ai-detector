@@ -232,7 +232,7 @@ try {
   }
   note("no checkout controls while unconnected", (await page.locator("[data-shipsite-checkout]").count()) === 0, "free-first launch");
 
-  // ---- 10. Deep scan, free lane: on the home (the real-use route), then /account
+  // ---- 10. Deep scan, free lane: on the home (the real-use route), then the compare page
   const tAcc = Date.now();
   const DS = '[data-capability="pro-cloud-deep-scan"]';
   await page.goto(`${BASE}/`, { waitUntil: "load" });
@@ -261,8 +261,8 @@ try {
     seconds: Math.round((Date.now() - tAcc) / 1000),
     detail: `${expected} words → ${dsPct}%, ${dsRows} paragraphs (free in-tab lane)`,
   });
-  await page.goto(`${BASE}/account/`, { waitUntil: "load" });
-  note("account deep-scan panel present", (await page.locator(DS).count()) === 1);
+  await page.goto(`${BASE}/gptzero-vs-turnitin/`, { waitUntil: "load" });
+  note("compare page h1 renders", (((await page.locator("h1").first().textContent()) || "").trim()).startsWith("GPTZero vs Turnitin"), "new compare route");
 
   // ---- 10b. Legal pages render -----------------------------------------------
   for (const p of ["privacy", "terms", "refund"]) {
@@ -289,7 +289,7 @@ try {
     await pp.locator(`${ROOT}[data-state="result"] .result`).waitFor({ timeout: 60000 });
     note("phone: sample runs to result", (await pp.locator(`${ROOT} .result`).count()) > 0, sampleIds[0]);
     // overflow on every route at 390
-    for (const route of ["/", "/pricing/", "/contact/", "/privacy/", "/terms/", "/refund/", "/account/"]) {
+    for (const route of ["/", "/pricing/", "/contact/", "/privacy/", "/terms/", "/refund/", "/gptzero-vs-turnitin/"]) {
       await pp.goto(`${BASE}${route}`, { waitUntil: "load" });
       const w = await pp.evaluate(() => document.documentElement.scrollWidth);
       if (w > 392) out.overflow.push(`${route} ${w}px`);

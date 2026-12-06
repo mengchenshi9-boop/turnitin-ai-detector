@@ -205,6 +205,16 @@ const primary = {
   accountSignedOutLead: "Sign in to see your remaining deep scans, reopen stored reports, and manage your Pro subscription.",
   googleSignInLabel: "Sign in with Google",
   errorGeneric: "Something went wrong loading your account. Reload the page to try again.",
+
+  // Compare page (gptzero-vs-turnitin) chrome
+  faqHeading: "Frequently asked questions",
+  compareTeaser: "Deciding between the detectors themselves?",
+  compareLinkLabel: "Read the GPTZero vs Turnitin comparison",
+
+  // First screen: the estimate's limits and privacy promises as one short
+  // line, so the explanation above the tool stays lean (owner orq_ra1es8316n;
+  // carries the never-rewrite promise, owner orq_r1pbzhi13s).
+  firstScreenHints: "English only — other languages get a rough score · runs in your browser; we never rewrite your text · reliable from about 150 words.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
