@@ -158,15 +158,6 @@ export type SiteConfig = {
   navIcons?: Record<string, { d: string; filled: boolean }>;
   /** @deprecated As navIcons. */
   sectionIcons?: Record<string, { d: string; filled: boolean }>;
-  /** The owner's analytics ids, read by components/site/Analytics.tsx; a
-   * vendor without its key here is simply not loaded. */
-  analyticsTags?: {
-    ga4?: string;
-    gtm?: string;
-    plausible?: { src?: string; domain?: string };
-    clarity?: string;
-    cloudflare?: string;
-  };
   design: {
     background: string;
     surface: string;

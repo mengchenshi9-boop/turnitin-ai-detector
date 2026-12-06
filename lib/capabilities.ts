@@ -42,7 +42,8 @@ export const capabilityContracts: CapabilityContract[] = [
       "idle": "The form is ready; the status line states the reply time.",
       "working": "Sending: the button shows 'Sending…'.",
       "success": "The status line shows Your message was sent — the owner normally replies within a few days.",
-      "error": "The status line shows the reason and the next step (for example: write your message first, or check the email format and retry)."
+      "error": "The status line shows the reason and the next step (for example: check the email format and retry).",
+      "empty": "With an empty message the form cannot submit and points back to the message box."
     },
     "validation": [
       {
