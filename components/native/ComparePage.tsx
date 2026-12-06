@@ -1,12 +1,22 @@
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { renderInline } from "../../lib/md-inline";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { Figure, type Photo } from "./SectionMedia";
 import type { NativeRouteProps } from "./registry";
 
 // /gptzero-vs-turnitin/ — the SEO contract's P2 comparison page, rendered
 // from content/gptzero-vs-turnitin.json exactly as approved. Same family as
 // the other native pages: the shared header/footer, the recipe's page-head,
 // sections and faq-list. Pure content: no tool, no sign-in, no price.
+// Owner orq_r1k91ue21e (B2): richer, more varied image assets for the pages to
+// draw on — these three Pexels photos (hand-written notes, graduation day, a
+// student at her laptop) give the comparison page figures where it had none.
+const PHOTOS: Record<string, Photo> = {
+  "what-they-are": { path: "/images/student-laptop-smiling.jpg", alt: "A student compares text on her laptop, smiling at the screen." },
+  "gptzero-stronger": { path: "/images/handwritten-essay-notes.jpg", alt: "A hand writing notes with a pen on lined paper." },
+  "when-to-use": { path: "/images/graduation-cap-toss.jpg", alt: "Graduates tossing their caps into the air on graduation day." },
+};
+
 export default function ComparePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language || "en");
   const sections = content.sections ?? [];
@@ -36,6 +46,7 @@ export default function ComparePage({ route, content, config }: NativeRouteProps
           <div className="wrap section" id={sec.id} key={sec.id}>
             <h2 className="measure-720">{sec.title}</h2>
             {sec.body && <p className="section-lede">{renderInline(sec.body)}</p>}
+            {PHOTOS[sec.id] && <Figure photo={PHOTOS[sec.id]} />}
             {sec.items && sec.items.length > 0 && (
               <ul className="item-list">
                 {sec.items.map((it, i) => (

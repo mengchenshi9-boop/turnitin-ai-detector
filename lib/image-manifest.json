@@ -35,6 +35,42 @@
       }
     ]
   },
+  "/images/graduation-cap-toss.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "variants": [
+      {
+        "src": "/images/derived/graduation-cap-toss.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/graduation-cap-toss.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/graduation-cap-toss.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/graduation-cap-toss.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/graduation-cap-toss.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/graduation-cap-toss.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/hands-typing-keyboard.jpg": {
     "width": 960,
     "height": 640,
@@ -57,6 +93,42 @@
       {
         "src": "/images/derived/hands-typing-keyboard.w960.webp",
         "width": 960,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/handwritten-essay-notes.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "variants": [
+      {
+        "src": "/images/derived/handwritten-essay-notes.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/handwritten-essay-notes.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/handwritten-essay-notes.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/handwritten-essay-notes.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/handwritten-essay-notes.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/handwritten-essay-notes.w1440.webp",
+        "width": 1440,
         "format": "webp"
       }
     ]
@@ -278,6 +350,42 @@
       },
       {
         "src": "/images/derived/student-behind-book-stack.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/student-laptop-smiling.jpg": {
+    "width": 1920,
+    "height": 1280,
+    "variants": [
+      {
+        "src": "/images/derived/student-laptop-smiling.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/student-laptop-smiling.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/student-laptop-smiling.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/student-laptop-smiling.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/student-laptop-smiling.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/student-laptop-smiling.w1440.webp",
         "width": 1440,
         "format": "webp"
       }

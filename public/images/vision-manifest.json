@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T02:23:54Z",
+  "updatedAt": "2026-12-06T20:47:05Z",
   "assets": {
     "/images/how-it-works-paste.jpg": {
       "path": "/images/how-it-works-paste.jpg",
@@ -303,6 +303,78 @@
       "annotator": "vlm",
       "annotatedAt": "2026-12-02T02:23:54Z",
       "sourceEtag": "41e353508134ddf5b2b87a981d3ea181"
+    },
+    "/images/student-laptop-smiling.jpg": {
+      "path": "/images/student-laptop-smiling.jpg",
+      "width": 1920,
+      "height": 1280,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A student compares text on her laptop, smiling at the screen.",
+      "subjectTags": [
+        "student",
+        "study",
+        "essay",
+        "writing"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "hand",
+      "annotatedAt": "2026-12-06T20:47:05Z"
+    },
+    "/images/handwritten-essay-notes.jpg": {
+      "path": "/images/handwritten-essay-notes.jpg",
+      "width": 1920,
+      "height": 1280,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A hand writing notes with a pen on lined paper.",
+      "subjectTags": [
+        "student",
+        "study",
+        "essay",
+        "writing"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "hand",
+      "annotatedAt": "2026-12-06T20:47:05Z"
+    },
+    "/images/graduation-cap-toss.jpg": {
+      "path": "/images/graduation-cap-toss.jpg",
+      "width": 1920,
+      "height": 1280,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Graduates tossing their caps into the air on graduation day.",
+      "subjectTags": [
+        "student",
+        "study",
+        "essay",
+        "writing"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "hand",
+      "annotatedAt": "2026-12-06T20:47:05Z"
     }
   },
   "vision": {
