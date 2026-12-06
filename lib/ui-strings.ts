@@ -88,6 +88,7 @@ const primary = {
   copyReport: "Copy report",
   copied: "Copied",
   copyFail: "Copy failed — select the text manually.",
+  recordedNote: "Recorded — this check's start, completion and export are counted in the site's own totals.",
   resetAction: "Check another draft",
   runtimeError: "Something went wrong while scoring — your text is still here. Press the button again; your draft never left this tab.",
 

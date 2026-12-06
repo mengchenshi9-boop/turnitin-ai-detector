@@ -60,14 +60,23 @@ try {
   const notReadyLabel = ((await page.locator(BTN).textContent()) || "").trim();
   const emptyLook = await page.locator(BTN).evaluate((el) => { const s = getComputedStyle(el); return `${s.opacity}|${s.backgroundColor}|${s.color}`; });
   note("empty: button greyed and refusing, not-ready label", emptyDisabled && notReadyLabel.length > 0, `disabled=${emptyDisabled} "${notReadyLabel}"`);
-  // Owner B6 (orq_r14755pz40) + principle P26: an empty draft makes the
-  // primary a HARD-disabled button — the disabled attribute itself, so
-  // keyboard and assistive-tech visitors get the same refusal a mouse user
-  // sees. The not-ready label stays as the visible refusal; the over-limit
-  // step below still exercises a click-explained refusal, so no refusal
-  // path went dark when this one became inert.
-  const emptyHardDisabled = await page.locator(BTN).evaluate((el) => el.disabled === true);
-  note("empty: button hard-disabled", emptyHardDisabled, `disabled attr=${emptyHardDisabled}`);
+  // Owner orq_r14755pz40 (B6) + principles P26/P17: an empty draft keeps the
+  // primary in its visible not-ready state — muted fill via
+  // data-ready="false" and the not-ready label — and the press is answered,
+  // never inert: clicking it moves focus to the draft and raises the honest
+  // refusal (role=alert). The over-limit step below exercises the second
+  // click-refusal; the filled step asserts the button restores.
+  await page.locator(BTN).click();
+  await page.waitForTimeout(150);
+  const emptyAlert = (
+    (await page.locator(`${ROOT} [role="alert"]`).first().textContent().catch(() => "")) || ""
+  ).trim();
+  const emptyInert = await page.locator(BTN).evaluate((el) => el.disabled === true);
+  note(
+    "empty: not-ready look kept, press answered with the visible refusal",
+    emptyDisabled && notReadyLabel.length > 0 && emptyAlert.length > 0 && !emptyInert,
+    `alert="${emptyAlert.slice(0, 80)}" inert=${emptyInert}`,
+  );
 
   // ---- 2. Real input first: the full fixture document, end to end -----------
   const t0 = Date.now();

@@ -42,6 +42,10 @@ export function BrowserAiEstimate({
   const [dismissed, setDismissed] = useState<number[]>([]);
   const [showDismissed, setShowDismissed] = useState(false);
   const [copied, setCopied] = useState<"ok" | "fail" | "">("");
+  // Which confirmed events the server accepted for the current run
+  // ("start complete export"); the result shows the line once completion
+  // has landed in the site's own event record.
+  const [recorded, setRecorded] = useState("");
   const [collapsed, setCollapsed] = useState(false);
   const draftRef = useRef<HTMLTextAreaElement | null>(null);
   // One id per run ties the task_start / task_complete / export rows together
@@ -59,6 +63,25 @@ export function BrowserAiEstimate({
     ["mixed-text", strings.exampleMixed, SAMPLE_MIXED],
   ];
 
+  // task_start / task_complete / export are CONFIRMED sends: the visitor's
+  // key actions must leave a record in the site's backend (P27), and the
+  // result shows that the record landed (data-tool-recorded). tool_job and
+  // task_error stay fire-and-forget — they can fire on pagehide, where no
+  // response can be read.
+  async function sendEvent(name: string, props: Record<string, unknown>): Promise<boolean> {
+    try {
+      const res = await fetch("/api/_site/events", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, path: location.pathname, props }),
+        keepalive: true,
+      });
+      return res.ok;
+    } catch {
+      return false;
+    }
+  }
+
   function fireBeacon(name: string, props: Record<string, unknown>) {
     const body = JSON.stringify({ name, path: location.pathname, props });
     try {
@@ -75,6 +98,10 @@ export function BrowserAiEstimate({
     } catch {
       // analytics must never break the tool
     }
+  }
+
+  function markRecorded(token: string) {
+    setRecorded((r) => (r.split(" ").includes(token) ? r : r ? `${r} ${token}` : token));
   }
 
   async function run(textArg?: string) {
@@ -102,13 +129,16 @@ export function BrowserAiEstimate({
         ? crypto.randomUUID()
         : `est-${Date.now()}`;
     startedAt.current = Date.now();
+    setRecorded("");
     jobRef.current?.();
     jobRef.current = null;
-    fireBeacon("task_start", {
+    void sendEvent("task_start", {
       tool: "browser-ai-estimate",
       lane: "browser_estimate",
       attempt_id: attemptRef.current,
       words_bucket: wordsBucket(n),
+    }).then((ok) => {
+      if (ok) markRecorded("start");
     });
     setPhase("working");
     setProgress({ done: 0, total: 1, loading: true });
@@ -133,13 +163,15 @@ export function BrowserAiEstimate({
     }
     setResult(est);
     armJob("result", { words: est.words, score: est.pct, highlights: est.flagged.length });
-    fireBeacon("task_complete", {
+    void sendEvent("task_complete", {
       tool: "browser-ai-estimate",
       lane: "browser_estimate",
       attempt_id: attemptRef.current,
       words_bucket: wordsBucket(n),
       score_band: String(est.band.key ?? est.band.name).toLowerCase(),
       duration_bucket: durationBucket(Date.now() - startedAt.current),
+    }).then((ok) => {
+      if (ok) markRecorded("complete");
     });
     setPhase("result");
     setCollapsed(true);
@@ -221,14 +253,37 @@ export function BrowserAiEstimate({
         (f) => `- [${f.patterns[0]?.name ?? ""}] ${f.text}`
       ),
     ];
+    const report = lines.join("\n");
+    // The async Clipboard API can be denied (a permissions-policy, a focused
+    // document check, a locked-down browser) even on a real click; the legacy
+    // execCommand path still runs inside the click's user activation, so the
+    // visitor keeps their export and the event record keeps its export row.
+    let ok = false;
     try {
-      await navigator.clipboard.writeText(lines.join("\n"));
-      setCopied("ok");
-      // The copy is the estimate's export; it joins the same event record.
-      fireBeacon("export", { tool: "browser-ai-estimate", attempt_id: attemptRef.current, format: "clipboard" });
+      await navigator.clipboard.writeText(report);
+      ok = true;
     } catch {
-      setCopied("fail");
+      try {
+        const scratch = document.createElement("textarea");
+        scratch.value = report;
+        scratch.setAttribute("readonly", "");
+        scratch.style.position = "fixed";
+        scratch.style.opacity = "0";
+        document.body.appendChild(scratch);
+        scratch.select();
+        ok = document.execCommand("copy");
+        scratch.remove();
+      } catch {
+        ok = false;
+      }
     }
+    setCopied(ok ? "ok" : "fail");
+    // The copy is the estimate's export; it joins the same event record.
+    void sendEvent("export", { tool: "browser-ai-estimate", attempt_id: attemptRef.current, format: "clipboard" }).then(
+      (sent) => {
+        if (sent) markRecorded("export");
+      },
+    );
   }
 
   const visible = result
@@ -471,6 +526,11 @@ export function BrowserAiEstimate({
               {strings.resetAction}
             </button>
           </div>
+          {recorded.includes("complete") && (
+            <p className="hint-line" role="status" data-tool-recorded={recorded}>
+              {strings.recordedNote}
+            </p>
+          )}
         </div>
         </div>
       )}
