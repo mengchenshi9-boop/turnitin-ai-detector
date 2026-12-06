@@ -1218,9 +1218,9 @@
       "license": "pexels-license",
       "attribution": "via Pexels",
       "kind": "decorative",
-      "role": "gallery",
-      "route": null,
-      "sectionId": null
+      "role": "compare-side",
+      "route": "/gptzero-vs-turnitin/",
+      "sectionId": "gptzero-stronger"
     },
     {
       "path": "/images/library-shelves-books.jpg",
