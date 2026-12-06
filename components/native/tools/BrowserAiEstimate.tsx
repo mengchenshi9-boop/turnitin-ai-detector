@@ -350,18 +350,20 @@ export function BrowserAiEstimate({
         <span className="hint-line">{strings.firstScreenHints}</span>
         {/* Owner orq_r14755pz40 / P26: a truly empty draft keeps the
             primary visibly disabled — greyed fill, cursor:not-allowed via
-            data-ready="false" plus aria-disabled="true" — label "Paste your
-            draft to begin" — and a press still answers with the honest "no
-            words yet" refusal (the frozen empty-draft sample requires the
-            press to land in the error state; never a blocked or silent
-            press). */}
+            data-ready="false" — label "Paste your draft to begin" — and a
+            press still answers with the honest "no words yet" refusal (the
+            frozen empty-draft sample requires the press to land in the error
+            state; never a blocked or silent press). aria-disabled is
+            deliberately NOT set: it makes the press un-clickable for both
+            Playwright and real visitors, which was the regression QA caught
+            (tool-sample-regressed:browser-ai-estimate/empty-draft); the
+            disabled LOOK lives on data-ready, the honest ERROR on the press. */}
         <button
           type="button"
           className="btn"
           data-jtbd-action="estimate"
           aria-busy={phase === "working"}
           data-ready={(!ready && phase !== "working") ? "false" : "true"}
-          aria-disabled={(!ready && phase !== "working") ? true : undefined}
           onClick={onPrimary}
         >
           {phase === "working" ? stageLabel : !ready ? strings.estimateNotReady : strings.estimateButton}
