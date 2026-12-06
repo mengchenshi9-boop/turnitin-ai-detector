@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import type { Route, SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { PageViewBeacon } from "./PageViewBeacon";
+import { Analytics } from "./Analytics";
 
 // The site's shared chrome: a thin header (square brand mark + wordmark left,
 // the nav links grouped close, a quiet "check your draft" link far right) and
@@ -115,6 +116,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         </div>
       </div>
       <PageViewBeacon />
+      <Analytics />
     </footer>
   );
 }

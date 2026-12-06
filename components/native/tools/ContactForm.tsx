@@ -39,6 +39,9 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
     // Refuse locally, synchronously: an empty message or a bad address is an
     // error state the instant the button is pressed — never a sending state.
     if (!text) {
+      // Refused as data-state="error" with the contract's own message-required
+      // wording ("Write your message first."), pointing back to the box — a
+      // press of the primary action always lands in a terminal state.
       setPhase("error");
       setStatus(strings.contactEmptyError);
       setMessageInvalid(true);
@@ -63,7 +66,7 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
         const runner = capabilityRunners["contact-message"];
         const run = await runner(
           { message, email },
-          { params: { pipeline: "trim, collapse-whitespace", sourceInput: "message" } },
+          { params: { pipeline: ["trim", "collapse-whitespace"], sourceInput: "message" } },
         );
         if (run.status === "success" && typeof run.text === "string" && run.text.trim()) {
           cleaned = run.text;
