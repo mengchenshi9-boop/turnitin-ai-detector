@@ -29,7 +29,7 @@ const primary = {
   overLimitShort: "Over the 8,000-word limit",
   reliabilityHint: "Reliable from about 150 words; longer is steadier.",
   englishOnlyNote: "English only — the estimate is validated on English text; other languages still get a score, but read it as a rough guess.",
-  privacyLine: "Runs in your browser — nothing is sent anywhere and nothing is stored.",
+  privacyLine: "The pasted text is never sent anywhere and nothing is stored.",
   scanPrivacyLine: "One document per scan.",
   clearInput: "Clear",
   editDraft: "Edit draft",
@@ -215,7 +215,7 @@ const primary = {
   // First screen: the estimate's limits and privacy promises as one short
   // line, so the explanation above the tool stays lean (owner orq_ra1es8316n;
   // carries the never-rewrite promise, owner orq_r1pbzhi13s).
-  firstScreenHints: "English only — other languages get a rough score · runs in your browser; we never rewrite your text · reliable from about 150 words.",
+  firstScreenHints: "Validated on English only — other languages get a rough score · runs in your browser; we never rewrite your text · reliable from about 150 words.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

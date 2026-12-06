@@ -51,11 +51,11 @@ export function RealCounts() {
         className="counts-row"
         style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", marginTop: "8px" }}
       >
-        <div className="count-box" data-real-count="estimates">
+        <div className="count-box" data-real-count="estimates" data-filled={counts ? "true" : "false"}>
           <p className="score">{counts ? counts.estimates.toLocaleString("en-GB") : "…"}</p>
           <p className="hint-line">free browser estimates completed</p>
         </div>
-        <div className="count-box" data-real-count="deep-scans">
+        <div className="count-box" data-real-count="deep-scans" data-filled={counts ? "true" : "false"}>
           <p className="score">{counts ? counts.deepScans.toLocaleString("en-GB") : "…"}</p>
           <p className="hint-line">deep scans completed</p>
         </div>
