@@ -1,6 +1,7 @@
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { renderInline } from "../../lib/md-inline";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { Figure, type Photo } from "./SectionMedia";
 import type { NativeRouteProps } from "./registry";
 
 // /gptzero-vs-turnitin/ — the SEO contract's P2 comparison page, rendered
@@ -12,6 +13,10 @@ export default function ComparePage({ route, content, config }: NativeRouteProps
   const sections = content.sections ?? [];
   const primaryCta = (content.ctas ?? []).find((c) => c.primary) ?? (content.ctas ?? [])[0];
   const dateModified = (content.schema as { dateModified?: string } | undefined)?.dateModified;
+  const photos: Photo[] = ((config as { assetPlan?: Photo[] }).assetPlan ?? []).filter(
+    (a) => /\.(png|jpe?g)$/i.test(a.path ?? ""),
+  );
+  const sectionPhoto = (id: string) => photos.find((a) => a.sectionId === id);
 
   return (
     <>
@@ -32,10 +37,21 @@ export default function ComparePage({ route, content, config }: NativeRouteProps
           )}
         </div>
 
-        {sections.map((sec) => (
+        {sections.map((sec) => {
+          const secPhoto = sec.id ? sectionPhoto(sec.id) : undefined;
+          return (
           <div className="wrap section" id={sec.id} key={sec.id}>
             <h2 className="measure-720">{sec.title}</h2>
-            {sec.body && <p className="section-lede">{renderInline(sec.body)}</p>}
+            {secPhoto ? (
+              <div className="pair flip">
+                <Figure photo={secPhoto} />
+                <div className="reading">
+                  {sec.body && <p className="section-lede">{renderInline(sec.body)}</p>}
+                </div>
+              </div>
+            ) : (
+              sec.body && <p className="section-lede">{renderInline(sec.body)}</p>
+            )}
             {sec.items && sec.items.length > 0 && (
               <ul className="item-list">
                 {sec.items.map((it, i) => (
@@ -47,7 +63,8 @@ export default function ComparePage({ route, content, config }: NativeRouteProps
               </ul>
             )}
           </div>
-        ))}
+          );
+        })}
 
         <div className="wrap section">
           <h2 className="measure-720">{t.faqHeading}</h2>
