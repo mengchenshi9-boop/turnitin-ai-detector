@@ -29,7 +29,7 @@ const primary = {
   overLimitShort: "Over the 8,000-word limit",
   reliabilityHint: "Reliable from about 150 words; longer is steadier.",
   englishOnlyNote: "English only — the estimate is validated on English text; other languages still get a score, but read it as a rough guess.",
-  privacyLine: "Runs in your browser — nothing is sent anywhere and nothing is stored.",
+  privacyLine: "The pasted text is never sent anywhere and nothing is stored.",
   scanPrivacyLine: "One document per scan.",
   clearInput: "Clear",
   editDraft: "Edit draft",
