@@ -42,7 +42,9 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
       setPhase("error");
       setStatus(strings.contactEmptyError);
       setMessageInvalid(true);
-      msgRef.current?.focus();
+      // No focus() here: a focused text field always matches :focus-visible,
+      // which would light the 3px flag outline the owner asked us to remove
+      // (orq_rmx8nxpatb). The refusal sits beside the button instead.
       return;
     }
     const mail = email.trim();
@@ -50,7 +52,6 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
       setPhase("error");
       setStatus(strings.contactEmailError);
       setEmailInvalid(true);
-      emailRef.current?.focus();
       return;
     }
     // Pressed/processing at once, before any await: the button shows
