@@ -35,6 +35,78 @@
       }
     ]
   },
+  "/images/document-handover-pen.jpg": {
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      {
+        "src": "/images/derived/document-handover-pen.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/document-handover-pen.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/document-handover-pen.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/document-handover-pen.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/document-handover-pen.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/document-handover-pen.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/graduation-caps-celebration.jpg": {
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      {
+        "src": "/images/derived/graduation-caps-celebration.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/graduation-caps-celebration.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/graduation-caps-celebration.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/graduation-caps-celebration.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/graduation-caps-celebration.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/graduation-caps-celebration.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/hands-typing-keyboard.jpg": {
     "width": 960,
     "height": 640,
@@ -139,6 +211,42 @@
       }
     ]
   },
+  "/images/library-shelves-books.jpg": {
+    "width": 1600,
+    "height": 1066,
+    "variants": [
+      {
+        "src": "/images/derived/library-shelves-books.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/library-shelves-books.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/library-shelves-books.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/library-shelves-books.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/library-shelves-books.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/library-shelves-books.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/limits-false-positive.jpg": {
     "width": 1880,
     "height": 1253,
@@ -170,6 +278,42 @@
       },
       {
         "src": "/images/derived/limits-false-positive.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/overhead-study-desk.jpg": {
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      {
+        "src": "/images/derived/overhead-study-desk.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/overhead-study-desk.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/overhead-study-desk.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/overhead-study-desk.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/overhead-study-desk.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/overhead-study-desk.w1440.webp",
         "width": 1440,
         "format": "webp"
       }
@@ -247,6 +391,42 @@
       }
     ]
   },
+  "/images/remote-lesson-desk.jpg": {
+    "width": 1600,
+    "height": 1068,
+    "variants": [
+      {
+        "src": "/images/derived/remote-lesson-desk.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/remote-lesson-desk.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/remote-lesson-desk.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/remote-lesson-desk.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/remote-lesson-desk.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/remote-lesson-desk.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/student-behind-book-stack.jpg": {
     "width": 1820,
     "height": 1300,
@@ -278,6 +458,78 @@
       },
       {
         "src": "/images/derived/student-behind-book-stack.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/student-laptop-notes.jpg": {
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      {
+        "src": "/images/derived/student-laptop-notes.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/student-laptop-notes.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/student-laptop-notes.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/student-laptop-notes.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/student-laptop-notes.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/student-laptop-notes.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/students-group-books.jpg": {
+    "width": 1600,
+    "height": 1067,
+    "variants": [
+      {
+        "src": "/images/derived/students-group-books.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/students-group-books.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/students-group-books.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/students-group-books.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/students-group-books.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/students-group-books.w1440.webp",
         "width": 1440,
         "format": "webp"
       }

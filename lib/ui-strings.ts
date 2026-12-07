@@ -45,7 +45,7 @@ const primary = {
   exampleMixed: "a mixed draft",
   exampleCreditFormulaic: "Formulaic sample: a specimen of stock academic prose written for this site's examples (CC0).",
   exampleCreditHuman: "Human sample: a first-person anecdote written for this site's examples (CC0).",
-  exampleCreditMixed: "Mixed sample: opens with an O. Henry excerpt; closes with a formulaic specimen written for this site (CC0).",
+  exampleCreditMixed: "Mixed sample: opens with an O. Henry excerpt (1910, public domain); closes with a formulaic specimen written for this site (CC0).",
   stageLoading: "Loading the analyser",
   stageChecking: "Checking sentence {done} of {total}",
   workingNote: "Running in your browser — nothing is sent anywhere.",
@@ -215,7 +215,7 @@ const primary = {
   // First screen: the estimate's limits and privacy promises as one short
   // line, so the explanation above the tool stays lean (owner orq_ra1es8316n;
   // carries the never-rewrite promise, owner orq_r1pbzhi13s).
-  firstScreenHints: "English only — other languages get a rough score · runs in your browser; we never rewrite your text · reliable from about 150 words.",
+  firstScreenHints: "Validated on English only — other languages get a rough score · runs in your browser; we never rewrite your text · reliable from about 150 words.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
