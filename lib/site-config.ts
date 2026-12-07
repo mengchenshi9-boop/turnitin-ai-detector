@@ -137,11 +137,23 @@ export type ToolSpec = {
   privacyNote: string;
 };
 
+/** The owner's analytics tags. Each vendor loads only when its key is
+ * present (components/site/AnalyticsTags.tsx, production build only).
+ * Shipsite keeps this current from the owner's settings. */
+export type AnalyticsTags = {
+  ga4?: string;
+  clarity?: string;
+  gtm?: string;
+  cloudflare?: string;
+  plausible?: { src: string; domain: string };
+};
+
 export type SiteConfig = {
   title: string;
   description: string;
   brandName: string;
   domain: string;
+  analyticsTags?: AnalyticsTags;
   language: string;
   /** Secondary languages under `/{code}/`; absent or [] renders the exact
    * single-language site with no alternate markup at all. */
