@@ -412,6 +412,11 @@ export function BrowserAiEstimate({
           ))}
         </div>
       )}
+      {/* Owner orq_r1a1784w9v: the tool's privacy promise — the pasted text
+          is never sent anywhere and nothing is stored — used to render in
+          two states and read as a repeat. It now shows exactly once, always
+          visible in the tool's own panel, in every state. */}
+      <p className="privacy-note" id="tool-privacy-note">{strings.privacyLine}</p>
         </div>
       {result && (
         <div className="tool-col tool-col-result">
@@ -432,9 +437,6 @@ export function BrowserAiEstimate({
                 })}
               </p>
               {result.short && <p className="hint-line">{strings.shortNote}</p>}
-              {/* Owner orq_r1a1784w9v (B9): the privacy fact is stated once,
-                  here after a run — never repeated elsewhere on the page. */}
-              <p className="hint-line">{strings.privacyLine}</p>
             </div>
           </div>
 
