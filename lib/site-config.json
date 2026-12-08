@@ -195,6 +195,17 @@
       "navLabel": "GPTZero vs Turnitin",
       "lastModified": "2026-12-06",
       "canonical": "/gptzero-vs-turnitin/"
+    },
+    {
+      "path": "/how-to-lower-turnitin-ai-score/",
+      "contentKey": "how-to-lower-turnitin-ai-score",
+      "role": "guide",
+      "title": "How to Lower Turnitin AI Score (Honestly) Before You Submit",
+      "description": "Your draft scored as AI-written? Learn why the score moves, how to rewrite flagged passages in your own words, which tricks backfire, and re-check free before submitting.",
+      "index": true,
+      "navLabel": "Lower Your AI Score",
+      "lastModified": "2026-12-08",
+      "canonical": "/how-to-lower-turnitin-ai-score/"
     }
   ],
   "nav": [
@@ -209,6 +220,10 @@
     {
       "label": "GPTZero vs Turnitin",
       "href": "/gptzero-vs-turnitin/"
+    },
+    {
+      "label": "Lower Your AI Score",
+      "href": "/how-to-lower-turnitin-ai-score/"
     }
   ],
   "navGroups": [],
@@ -1328,6 +1343,10 @@
         {
           "label": "GPTZero vs Turnitin",
           "href": "/gptzero-vs-turnitin/"
+        },
+        {
+          "label": "Lower Your AI Score",
+          "href": "/how-to-lower-turnitin-ai-score/"
         }
       ]
     },

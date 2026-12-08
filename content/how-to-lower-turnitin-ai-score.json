@@ -1,0 +1,130 @@
+{
+  "title": "How to Lower Turnitin AI Score (Honestly) Before You Submit",
+  "description": "Your draft scored as AI-written? Learn why the score moves, how to rewrite flagged passages in your own words, which tricks backfire, and re-check free before submitting.",
+  "h1": "How to Lower a Turnitin AI Score Honestly",
+  "heroText": "Yes, you can bring an AI-writing score down honestly — not by tricking a detector, but by rewriting the flagged passages so they genuinely read the way you write. This page walks you through what the score is actually measuring, a concrete rewrite method with a worked example, the habits that make writing read as human, and the shortcuts that will only get you into trouble. When your revised draft is ready, run it through the free checker on our home page — no signup, nothing stored — and see what still stands out before anyone official sees it.",
+  "ctas": [
+    {
+      "label": "Check your revised draft free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-score-measures",
+      "title": "What the score actually measures — and what it doesn't",
+      "body": "An AI-writing score is an estimate of how much of your text statistically resembles text that language models tend to produce: smooth, even, predictable phrasing with few of the rough edges human drafting usually leaves. It is a pattern reading, not a forensic finding. Two things follow from that, and both matter before you change a single word.",
+      "items": [
+        {
+          "title": "It is an estimate, not proof",
+          "body": "Detectors — including Turnitin's own guidance to educators — treat the score as an indicator to be read alongside the writing, not a misconduct verdict on its own. Fully human writing can score high, especially formal academic prose or writing by non-native speakers who have been taught to write in clean, regular sentences."
+        },
+        {
+          "title": "Different checkers, different numbers",
+          "body": "Every detector runs its own model against its own training assumptions, so the same paragraph can score moderate on one checker and high on another. That is not one of them being broken; it is what you should expect from estimates. Use any single score — ours included — as a pointer to where to look, never as a verdict."
+        }
+      ]
+    },
+    {
+      "id": "rewrite-flagged-passages",
+      "title": "Rewrite the flagged passages in your own words",
+      "body": "Sentence-level highlighting is your working list. For each flagged passage, do this instead of staring at it: close the draft, say the point out loud as if explaining it to a friend, then type what you just said. You are not paraphrasing the AI sentence — you are regenerating the idea from your own understanding, which is exactly what makes the result read differently. Here is the method on a real example.",
+      "items": [
+        {
+          "title": "Before — flagged as AI-typical",
+          "body": "\"Furthermore, it is imperative to recognize that social media platforms have a profound and multifaceted impact on the political engagement of young adults in contemporary society.\" Every clause is the kind a model reaches for by default: furthermore, imperative to recognize, profound and multifaceted, contemporary society. Nothing in it is wrong. Nothing in it is yours."
+        },
+        {
+          "title": "After — same point, human drafting",
+          "body": "\"Social media has changed how young adults get involved in politics, though not always in the ways people assume. In the surveys I looked at, most engagement started with sharing a post, not with joining a campaign.\" Shorter sentences, a hedge, a concrete anchor from your own material. The argument survives; the texture is different."
+        },
+        {
+          "title": "The test for each rewrite",
+          "body": "Ask two questions. Does it still make the point the paragraph needs? And would you say it out loud without embarrassment? If a rewrite fails the first, you have lost meaning; if it fails the second, you have swapped one formula for another. Fix it and move to the next flag."
+        }
+      ]
+    },
+    {
+      "id": "vary-your-rhythm",
+      "title": "Break the even rhythm and the stock phrases",
+      "body": "AI text is easy to pattern-match partly because it is so regular: sentences of similar length, similar openings, transitions doing all the connecting. Human writing breathes unevenly. You do not need to imitate messiness — you need to stop sanding it off.",
+      "items": [
+        {
+          "title": "Vary sentence length on purpose",
+          "body": "Read your paragraph aloud. If every sentence takes about the same number of beats, combine two, split one, or let a short sentence land. \"The results were clear. enrolment rose in every cohort except the evening group, which barely moved despite the campaign.\" That contrast is something models produce less often than a tidy run of medium sentences."
+        },
+        {
+          "title": "Replace the formulaic connectors",
+          "body": "Furthermore, moreover, it is important to note, in today's fast-paced world, plays a crucial role — these are the phrases a model emits on autopilot, and detectors have learned the habit. Swap them for the transitions you actually use in emails and seminar comments: but, that said, the catch is, what surprised me was. Your own defaults are the point."
+        },
+        {
+          "title": "Let some sentences be plain",
+          "body": "Flagged text is often over-polished. \"The study had limits.\" is a perfectly good sentence. Stiff formality everywhere reads as machine-smoothed; a plain sentence next to a complex one reads as a person thinking."
+        }
+      ]
+    },
+    {
+      "id": "make-it-yours",
+      "title": "Add what no model has: your evidence, your voice, your trail",
+      "body": "The strongest way to make writing read as human is for it to contain things only you could have put there. This is also simply better work, which is why we recommend it rather than any cosmetic fix.",
+      "items": [
+        {
+          "title": "Bring in your specifics",
+          "body": "Details from your own research — a number you extracted from a table, an interview quote, the thing in the data that surprised you — break the statistical pattern because they were never in any model's output. \"Contrary to the literature, our second-year cohort scored higher than the third-years\" carries an authority no generic sentence can."
+        },
+        {
+          "title": "Cite properly, in your voice",
+          "body": "Quotations and citations anchored to real sources make the text verifiably yours in a way detectors and readers both register. Introduce sources the way you would in a seminar: \"Chen's sample was small, but the pattern held.\" then cite it. A draft full of specific claims tied to specific sources is hard to mistake for generated filler."
+        },
+        {
+          "title": "Keep your revision trail",
+          "body": "Save your drafts, your notes and your outline as you work. If a score is ever questioned, a document history showing the piece developing — versions, edits, dead ends — is the clearest evidence that the work is yours. Version history in your editor does this automatically; let it."
+        }
+      ]
+    },
+    {
+      "id": "what-doesnt-work",
+      "title": "What doesn't work — and what it puts at risk",
+      "body": "The internet offers shortcuts that promise to beat detectors without the writing. None of them do what they claim reliably, and all of them can cost you far more than a score.",
+      "items": [
+        {
+          "title": "Hidden characters and letter swapping",
+          "body": "Zero-width characters, homoglyphs and similar tricks try to corrupt the text the model reads. Detectors increasingly strip them — and a file with invisible characters can break on your institution's side, fail plagiarism checks or render garbled at the worst possible moment. If it is discovered, it looks like tampering, because it is."
+        },
+        {
+          "title": "Spinner and paraphrase tools",
+          "body": "Automated spinners shuffle synonyms into sentences that often stop making sense — and mangled grammar is its own red flag. More importantly, running AI-generated text through a spinner to hide its origin is the exact behaviour academic misconduct policies are written against. The score was never the risk; the misrepresentation is."
+        },
+        {
+          "title": "The honest line",
+          "body": "If you used AI tools in drafting, follow your institution's rules about declaring it, and make the final text genuinely yours by the methods above. Lowering the score by making the writing yours is legitimate work. Lowering it by disguising the text is not — and it is the only version of this that can end a course."
+        }
+      ]
+    },
+    {
+      "id": "recheck-before-submit",
+      "title": "Re-check before you submit",
+      "body": "Revision without a re-check is guesswork. Once your rewritten draft reads the way you want, paste it into the free checker on our [home page](/): an estimate, the sentences that still stand out, nothing stored, no account needed. Work through whatever still gets highlighted with the method above, and re-run until the draft either reads clean or you understand exactly which passages are drawing attention and why. If you want a deeper pass on the whole document — a stored report you can bring to an advisor — that is the paid cloud scan offered after your free result, with the plan details on our [pricing page](/pricing/). And if a paid scan turns out not to help your situation, the terms for getting your money back are on our [refund page](/refund/)."
+    },
+    {
+      "id": "limitations",
+      "title": "Limits you should know",
+      "body": "Our checker, like the detectors it draws on, is validated on English text; drafts in other languages get only a rough estimate, so read a low score on non-English writing with extra caution. And to say it plainly: this site is not affiliated with Turnitin and does not run Turnitin's models — every score here is an independent estimate, and the official number your institution sees may differ."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can a Turnitin AI score be lowered after submission?",
+      "answer": "Not by you. Once your institution has processed the submission, the score exists in the instructor's view, and no third-party site can reach in and change it — anyone claiming otherwise is selling nothing. What you can do if a submitted score is questioned is present your evidence: drafts, notes and version history showing the work developed as yours, plus the fact, which Turnitin's own guidance to educators supports, that an AI score alone is not a misconduct verdict."
+    },
+    {
+      "question": "Is rewriting your own draft to lower the score allowed?",
+      "answer": "Rewriting your own draft so it reads in your own voice is just — writing. Editing for clarity, rhythm and your own phrasing is normal work on any piece, and nothing in it misrepresents anything. What policies forbid is not revision but concealment: disguising AI-generated text, or planting hidden characters to fool a detector. If your draft is yours and the revision makes it more yours, you are on the right side of the line."
+    },
+    {
+      "question": "Why does the same text get different scores from different checkers?",
+      "answer": "Because each detector is a different model, trained on different data, making its own statistical judgement about what AI-like text looks like. There is no shared official number underneath them all to converge on — each tool estimates independently, and two honest tools can honestly disagree. That is why we frame every result, ours included, as an estimate with sentence-level pointers rather than a verdict, and why a score that differs from another tool's is information about where to look, not evidence that one of them lied."
+    }
+  ]
+}

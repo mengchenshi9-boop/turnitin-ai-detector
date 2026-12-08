@@ -49,7 +49,7 @@ export default function RefundPage({ route, content, config }: NativeRouteProps)
               </section>
             ))}
             <p className="head-link">
-              <a className="link-quiet" href="/pricing/">Pricing and plans</a> · <a className="link-quiet" href="/contact/">Contact the owner</a>
+              <a className="link-quiet" href="/how-to-lower-turnitin-ai-score/">Lower your AI score</a> · <a className="link-quiet" href="/pricing/">Pricing and plans</a> · <a className="link-quiet" href="/contact/">Contact the owner</a>
             </p>
           </div>
         </div>
