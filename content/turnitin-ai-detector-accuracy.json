@@ -2,6 +2,7 @@
   "title": "How Accurate Is the Turnitin AI Detector? An Honest Test",
   "description": "What Turnitin's own documentation says about its AI detector's accuracy, why false positives happen, and what our free checker's estimate can and cannot tell you.",
   "h1": "How Accurate Is the Turnitin AI Detector?",
+  "schema": { "dateModified": "2026-12-10" },
   "heroText": "The honest answer: accurate enough to be useful, not accurate enough to be treated as proof. \"Accuracy\" for an AI detector means how often its score matches what the text really is — and Turnitin's own documentation tells educators that its AI score is an indicator, not a misconduct verdict, and that false positives on fully human writing are not zero. We take the same stance about our own tool: this site is not affiliated with Turnitin, and our score is an estimate of how much of your draft reads as AI-written — never a verdict on your work.",
   "ctas": [
     {
@@ -22,7 +23,7 @@
       "items": [
         {
           "title": "Paste your text",
-          "body": "Open the free checker on our home page and paste your draft. It runs in your browser: no signup, no account, and your text never leaves your device."
+          "body": "Open the free checker on our home page and paste your draft. It runs in your browser: no signup, no account. The estimate is computed by this site's own sentence-scoring code in the visitor's browser; the pasted text is never sent anywhere and nothing is stored."
         },
         {
           "title": "Read your estimate and highlights",
@@ -121,7 +122,7 @@
     },
     {
       "question": "Does the checker store my essay?",
-      "answer": "No. The free check runs entirely in your browser and your text is never sent to or held on a server, so there is nothing stored to leak, sell or review. Pro deep scans process documents in the cloud, and their handling is spelled out on the pricing page."
+      "answer": "No. The estimate is computed by this site's own sentence-scoring code in the visitor's browser; the pasted text is never sent anywhere and nothing is stored — there is nothing stored to leak, sell or review. Pro deep scans process documents in the cloud, and their handling is spelled out on the pricing page."
     }
   ]
 }
