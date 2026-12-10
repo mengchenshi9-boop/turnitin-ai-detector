@@ -160,17 +160,32 @@ async function activateFromCheckout(env, sessionObj, paymentMode) {
     periodEnd,
     nowIso(),
   ).run();
-  await env.DB.prepare(
-    "UPDATE shipsite_orders SET status = 'paid', provider_payment_id = ?, provider_subscription_id = ?, updated_at = ? WHERE provider_session_id = ?",
+  // Only a first payment activates: the return page and the webhook can both
+  // land here for one checkout, and its events are written once.
+  const paid = await env.DB.prepare(
+    "UPDATE shipsite_orders SET status = 'paid', provider_payment_id = ?, provider_subscription_id = ?, updated_at = ? WHERE provider_session_id = ? AND status <> 'paid'",
   ).bind(sessionObj.payment_intent ?? null, sessionObj.subscription ?? null, nowIso(), sessionObj.id).run();
-  await env.DB.prepare(
-    "INSERT INTO shipsite_events (id, name, path, props, visitor, occurred_at) VALUES (?, 'purchase', ?, ?, 'server', ?)",
-  ).bind(
-    id("evt"),
-    "/api/pay/return",
-    JSON.stringify({ tier, amount_usd: (sessionObj.amount_total ?? 0) / 100, provider: "stripe", mode: paymentMode }),
-    nowIso(),
-  ).run();
+  if ((paid.meta?.changes ?? 0) > 0) {
+    const amountUsd = (sessionObj.amount_total ?? 0) / 100;
+    // Server-written payment events use "evs_" ids (never "evt_"); the
+    // browser's event route refuses these names.
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, visitor, occurred_at) VALUES (?, 'purchase', ?, ?, 'server', ?)",
+    ).bind(
+      id("evs"),
+      "/api/pay/return",
+      JSON.stringify({ tier, amount_usd: amountUsd, provider: "stripe", mode: paymentMode }),
+      nowIso(),
+    ).run();
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, visitor, occurred_at) VALUES (?, 'checkout_completed', ?, ?, 'server', ?)",
+    ).bind(
+      id("evs"),
+      "/api/pay/return",
+      JSON.stringify({ plan: tier, amount_usd: amountUsd, test: paymentMode !== "live" }),
+      nowIso(),
+    ).run();
+  }
 }
 
 // GET /api/pay/plan — the site's own price list, per tier. QA reads the paid

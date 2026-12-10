@@ -38,6 +38,9 @@ export function BrowserAiEstimate({
   const [phase, setPhase] = useState<"input" | "working" | "result">("input");
   const [result, setResult] = useState<EstimateResult | null>(null);
   const [progress, setProgress] = useState({ done: 0, total: 1, loading: true });
+  // The free-allowance upgrade prompt: dismissible, per page load, and it
+  // never blocks the form — the free estimate itself stays usable.
+  const [limitPromptDismissed, setLimitPromptDismissed] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [dismissed, setDismissed] = useState<number[]>([]);
   const [showDismissed, setShowDismissed] = useState(false);
@@ -373,6 +376,24 @@ export function BrowserAiEstimate({
           {formatMessage(strings.overLimit, { words: String(words) })}
         </p>
       )}
+      {overLimit && !limitPromptDismissed && (
+        <aside className="upsell" data-shipsite-paywall data-shipsite-moment="limit" data-shipsite-offer="pro">
+          <div className="upsell-copy">
+            <p className="band-line">
+              <strong>{strings.limitUpsellTitle}</strong>
+            </p>
+            <span>{strings.limitUpsellBody}</span>
+          </div>
+          <div className="upsell-actions">
+            <a className="btn" href={pricingHref} data-shipsite-cta>
+              {strings.limitUpsellCta}
+            </a>
+            <button type="button" className="link-quiet" onClick={() => setLimitPromptDismissed(true)}>
+              {strings.limitUpsellDismiss}
+            </button>
+          </div>
+        </aside>
+      )}
       {error && !overLimit && (
         <p className="form-error" role="alert">
           {error}
@@ -511,14 +532,14 @@ export function BrowserAiEstimate({
           )}
 
           {result.band.key === "high" && (
-            <div className="upsell">
+            <div className="upsell" data-shipsite-paywall data-shipsite-moment="result" data-shipsite-offer="pro">
               <div className="upsell-copy">
                 <p className="band-line">
                   <strong>{strings.upsellTitle}</strong>
                 </p>
               </div>
               <div className="upsell-actions">
-                <a className="btn" href={pricingHref}>
+                <a className="btn" href={pricingHref} data-shipsite-cta>
                   {strings.comparePlans}
                 </a>
               </div>
