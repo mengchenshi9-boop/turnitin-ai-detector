@@ -195,6 +195,17 @@
       "navLabel": "GPTZero vs Turnitin",
       "lastModified": "2026-12-06",
       "canonical": "/gptzero-vs-turnitin/"
+    },
+    {
+      "path": "/turnitin-ai-detector-accuracy/",
+      "contentKey": "turnitin-ai-detector-accuracy",
+      "role": "guide",
+      "title": "How Accurate Is the Turnitin AI Detector? An Honest Test",
+      "description": "What Turnitin's own documentation says about its AI detector's accuracy, why false positives happen, and what our free checker's estimate can and cannot tell you.",
+      "index": true,
+      "navLabel": "Accuracy",
+      "lastModified": "2026-12-10",
+      "canonical": "/turnitin-ai-detector-accuracy/"
     }
   ],
   "nav": [
@@ -209,6 +220,10 @@
     {
       "label": "GPTZero vs Turnitin",
       "href": "/gptzero-vs-turnitin/"
+    },
+    {
+      "label": "Accuracy",
+      "href": "/turnitin-ai-detector-accuracy/"
     }
   ],
   "navGroups": [],
@@ -1328,6 +1343,10 @@
         {
           "label": "GPTZero vs Turnitin",
           "href": "/gptzero-vs-turnitin/"
+        },
+        {
+          "label": "Accuracy",
+          "href": "/turnitin-ai-detector-accuracy/"
         }
       ]
     },
