@@ -73,6 +73,13 @@ const primary = {
   upsellButton: "Try a cloud deep scan",
   comparePlans: "Try a cloud deep scan",
   askAboutPro: "Ask about Pro",
+  // The free allowance's upgrade prompt: shown when a draft passes the free
+  // estimate's 8,000-word limit (the plan contract's free cap). Dismissible,
+  // never blocking — the free estimate itself stays exactly as it is.
+  limitUpsellTitle: "That draft is past the free estimate's 8,000-word limit",
+  limitUpsellBody: "Pro reads long documents in one pass — the free estimate stays free, and it never needs an account.",
+  limitUpsellCta: "See Pro plans",
+  limitUpsellDismiss: "Dismiss",
   comingSoonNote: "Pro checkout opens at launch — nothing to buy today.",
   comingSoonCta: "Coming soon",
   headerCheckCta: "Check your draft",
