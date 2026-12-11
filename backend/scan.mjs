@@ -4,8 +4,9 @@
 // report is saved") holds for everything the server keeps. QA reads the
 // session the same way the free estimate's tool states do.
 
-import { countWords, deepScan, WORD_LIMIT } from "../lib/ai-estimate-core.mjs";
+import { countWords, deepScan, splitParagraphBlocks } from "../lib/ai-estimate-core.mjs";
 import { buildPdf, reportToPdfLines } from "./pdf.mjs";
+import { enrichWithLlm } from "./llm.mjs";
 import { getSession, id, json, nowIso, planFor } from "./store.mjs";
 
 async function recordEvent(env, name, path, props) {
@@ -31,11 +32,16 @@ export async function deepScanRoute(env, request) {
   const text = typeof body?.text === "string" ? body.text : "";
   const words = countWords(text);
   if (!text.trim() || words === 0) return json({ error: "empty_text" }, 400);
-  if (words > WORD_LIMIT) return json({ error: "too_long", words }, 400);
+  const wordLimit = plan.maxWords ?? 3000;
+  if (words > wordLimit) return json({ error: "too_long", words, limit: wordLimit }, 400);
   if (plan.scansUsed >= plan.scansLimit) {
     return json({ error: "allowance_spent", resetsAt: plan.resetsAt }, 429);
   }
   const estimate = deepScan(text);
+  // The LLM lane (backend contract) adds a model's second opinion per
+  // paragraph when the owner's LLM_API_KEY is on the Worker; without it this
+  // is null and the report keeps the engine's scores alone.
+  const llm = await enrichWithLlm(env, text);
   const report = {
     id: id("rpt"),
     createdAt: nowIso(),
@@ -44,6 +50,7 @@ export async function deepScanRoute(env, request) {
     pct: estimate.pct,
     band: estimate.band,
     paragraphs: estimate.paragraphs,
+    ...(llm ? { llm } : {}),
   };
   await env.DB.prepare(
     "INSERT INTO shipsite_reports (id, user_sub, created_at, words, paragraph_count, pct, band_key, band_name, payload) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
@@ -70,6 +77,13 @@ export async function deepScanRoute(env, request) {
     words: report.words,
     pct: report.pct,
   });
+  // The paid funnel's second event: this subscriber's first paid run.
+  if (plan.scansUsed === 0) {
+    await recordEvent(env, "first_paid_use", "/api/scan/deep", {
+      tool: "pro-cloud-deep-scan",
+      tier: plan.tier,
+    });
+  }
   return json({ report });
 }
 

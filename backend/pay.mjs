@@ -8,19 +8,27 @@
 
 import { getSession, htmlPage, id, json, nowIso, redirect, wantsHtml } from "./store.mjs";
 
-const SCANS_PER_MONTH = 100;
-const WORDS_PER_SCAN = 8000;
+// The pricing contract (contract_version monetization/1.3), exactly as
+// /api/pay/plan reports it: Free checks on-device only (3,000 words a check,
+// no deep scans); Pro is $9.99/mo or $99/yr for 30 deep scans of 10,000
+// words; Scholar is $19.99/mo or $199/yr for 120 deep scans of 20,000 words
+// plus PDF report export, a priority lane and batch upload. No intro offer,
+// no trial — nothing here counts down or strikes through.
+const TIER_LIMITS = {
+  pro: { scans: 30, words: 10000 },
+  "pro-annual": { scans: 30, words: 10000 },
+  scholar: { scans: 120, words: 20000 },
+  "scholar-annual": { scans: 120, words: 20000 },
+};
 
-// The pricing contract: Free · Pro $9.99/mo · Pro yearly $99 (≈ $8.25/mo).
-// No intro offer, no trial — nothing here counts down or strikes through.
 const PLANS = [
   {
     id: "free",
     name: "Free",
     priceUsd: 0,
     billingPeriod: null,
-    wordsPerScan: WORDS_PER_SCAN,
-    browserEstimatesPerMonth: "unlimited",
+    wordsPerScan: 3000,
+    browserEstimatesPerMonth: 40,
     cloudDeepScansPerMonth: 0,
     sentenceHighlights: true,
     paragraphScores: false,
@@ -32,12 +40,12 @@ const PLANS = [
     name: "Pro monthly",
     priceUsd: 9.99,
     billingPeriod: "month",
-    wordsPerScan: WORDS_PER_SCAN,
+    wordsPerScan: TIER_LIMITS.pro.words,
     browserEstimatesPerMonth: "unlimited",
-    cloudDeepScansPerMonth: SCANS_PER_MONTH,
+    cloudDeepScansPerMonth: TIER_LIMITS.pro.scans,
     sentenceHighlights: true,
     paragraphScores: true,
-    pdfExport: true,
+    pdfExport: false,
     reportArchive: 10,
     checkoutUrl: "/api/pay/checkout?plan=pro",
   },
@@ -48,18 +56,52 @@ const PLANS = [
     billingPeriod: "year",
     monthlyEquivalentUsd: 8.25,
     monthlyComparisonUsd: 119.88,
-    wordsPerScan: WORDS_PER_SCAN,
+    wordsPerScan: TIER_LIMITS["pro-annual"].words,
     browserEstimatesPerMonth: "unlimited",
-    cloudDeepScansPerMonth: SCANS_PER_MONTH,
+    cloudDeepScansPerMonth: TIER_LIMITS["pro-annual"].scans,
     sentenceHighlights: true,
     paragraphScores: true,
-    pdfExport: true,
+    pdfExport: false,
     reportArchive: 10,
     checkoutUrl: "/api/pay/checkout?plan=pro-annual",
   },
+  {
+    id: "scholar",
+    name: "Scholar monthly",
+    priceUsd: 19.99,
+    billingPeriod: "month",
+    wordsPerScan: TIER_LIMITS.scholar.words,
+    browserEstimatesPerMonth: "unlimited",
+    cloudDeepScansPerMonth: TIER_LIMITS.scholar.scans,
+    sentenceHighlights: true,
+    paragraphScores: true,
+    pdfExport: true,
+    priorityQueue: true,
+    batchUploadFiles: 10,
+    reportArchive: 10,
+    checkoutUrl: "/api/pay/checkout?plan=scholar",
+  },
+  {
+    id: "scholar-annual",
+    name: "Scholar yearly",
+    priceUsd: 199,
+    billingPeriod: "year",
+    monthlyEquivalentUsd: 16.58,
+    monthlyComparisonUsd: 239.88,
+    wordsPerScan: TIER_LIMITS["scholar-annual"].words,
+    browserEstimatesPerMonth: "unlimited",
+    cloudDeepScansPerMonth: TIER_LIMITS["scholar-annual"].scans,
+    sentenceHighlights: true,
+    paragraphScores: true,
+    pdfExport: true,
+    priorityQueue: true,
+    batchUploadFiles: 10,
+    reportArchive: 10,
+    checkoutUrl: "/api/pay/checkout?plan=scholar-annual",
+  },
 ];
 
-const TIERS = new Set(["pro", "pro-annual"]);
+const TIERS = new Set(["pro", "pro-annual", "scholar", "scholar-annual"]);
 
 function stripeSecret(env) {
   return env.SHIPSITE_ENVIRONMENT === "production"
@@ -100,11 +142,11 @@ async function stripePost(secret, path, params) {
 // The price the checkout session uses: looked up from the payment account's
 // price tagged with metadata shipsite_tier_id (made from the pricing
 // contract), preferring one tagged with this project when several exist.
-async function findTierPrice(secret, tier) {
+async function findTierPrice(env, secret, tier) {
   const data = await stripeGet(secret, "prices?active=true&limit=100");
   const candidates = (data?.data ?? []).filter((p) => p?.metadata?.shipsite_tier_id === tier);
   if (candidates.length === 0) return null;
-  const projectId = globalThis.SHIPSITE_PROJECT_ID ?? null;
+  const projectId = env?.SHIPSITE_PROJECT_ID ?? null;
   if (projectId) {
     const own = candidates.find((p) => p.metadata.shipsite_project_id === projectId);
     if (own) return own;
@@ -138,7 +180,8 @@ async function activateFromCheckout(env, sessionObj, paymentMode) {
   const tier = sessionObj?.metadata?.shipsite_tier_id;
   const userSub = sessionObj?.client_reference_id ?? sessionObj?.metadata?.shipsite_user_sub;
   if (!TIERS.has(tier) || !userSub) return;
-  const days = tier === "pro-annual" ? 365 : 30;
+  const annual = tier.endsWith("-annual");
+  const days = annual ? 365 : 30;
   const periodEnd = new Date(Date.now() + days * 86400_000).toISOString();
   await env.DB.prepare(
     `INSERT INTO shipsite_subscriptions
@@ -153,7 +196,7 @@ async function activateFromCheckout(env, sessionObj, paymentMode) {
   ).bind(
     userSub,
     tier,
-    tier === "pro-annual" ? "year" : "month",
+    annual ? "year" : "month",
     sessionObj.subscription ?? null,
     sessionObj.customer ?? null,
     nowIso(),
@@ -223,19 +266,16 @@ export async function checkout(env, request) {
         heading: "Checkout is not set up yet",
         paragraphs: [
           "You are signed in and this plan link is correct. The checkout itself cannot start yet because the site's payment account is not connected — that is the site owner's step, and nothing is wrong with your account or this plan.",
-          "Pro costs $9.99 a month (or $99 a year, about $8.25 a month) for 100 cloud deep scans a month, paragraph-level scores and PDF reports. Once checkout is connected, this same button opens the payment platform's hosted page and your plan starts there.",
+          "Pro costs $9.99 a month (or $99 a year, about $8.25 a month) for 30 cloud deep scans of up to 10,000 words with paragraph-level scores; Scholar is $19.99 a month (or $199 a year) for 120 scans of up to 20,000 words with PDF report export. Once checkout is connected, this same button opens the payment platform's hosted page and your plan starts there.",
         ],
-        links: [
-          { label: "Back to pricing", href: "/pricing/" },
-          { label: "Back to your account", href: "/account/" },
-        ],
+        links: [{ label: "Back to pricing", href: "/pricing/" }],
       });
     }
     return json({ error: "payments_not_configured", plan: tier }, 200);
   }
   let price;
   try {
-    price = await findTierPrice(secret, tier);
+    price = await findTierPrice(env, secret, tier);
   } catch (error) {
     // Upstream failure: reported with a stable code and the platform's own
     // error text — the route answers its contract, never a thrown 500.
@@ -270,7 +310,7 @@ export async function checkout(env, request) {
       success_url: `${url.origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${url.origin}/pricing/?canceled=1`,
       "metadata[shipsite_tier_id]": tier,
-      "metadata[shipsite_project_id]": globalThis.SHIPSITE_PROJECT_ID ?? undefined,
+      "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? undefined,
       "subscription_data[metadata][shipsite_tier_id]": tier,
       "subscription_data[metadata][shipsite_user_sub]": session.user_sub,
     });
@@ -306,9 +346,9 @@ export async function returnPage(env, request) {
       title: "Payment",
       heading: "We could not read that payment reference",
       paragraphs: [
-        "No checkout reference came back with this link. Check whether the subscription shows on your account page; if it does, you are already set.",
+        "No checkout reference came back with this link. Check whether the subscription shows on the site after you sign in; if it does, you are already set.",
       ],
-      links: [{ label: "Go to your account", href: "/account/" }],
+      links: [{ label: "Back to pricing", href: "/pricing/" }],
     });
   }
   let sessionObj = null;
@@ -327,12 +367,12 @@ export async function returnPage(env, request) {
     heading: paid ? "Payment received" : "Your payment is processing",
     paragraphs: paid
       ? [
-          "Thank you — your Pro subscription is active. Your 100 deep scans for this month are ready, your report archive starts with your first scan, and your plan renews automatically until you cancel it from your account page.",
+          "Thank you — your subscription is active. Your deep scans for this month are ready, your report archive starts with your first scan, and your plan renews automatically until you cancel it.",
         ]
       : [
           "Your payment is still processing. Your plan usually appears within a minute — reload your account page in a moment. Nothing is charged twice if you reload this page.",
         ],
-    links: [{ label: "Go to your account", href: "/account/" }],
+    links: [{ label: "Back to pricing", href: "/pricing/" }],
   });
 }
 
@@ -387,7 +427,7 @@ export async function webhook(env, request) {
             userSub,
             tier,
             status,
-            tier === "pro-annual" ? "year" : "month",
+            tier?.endsWith("-annual") ? "year" : "month",
             obj.id ?? null,
             obj.customer ?? null,
             nowIso(),

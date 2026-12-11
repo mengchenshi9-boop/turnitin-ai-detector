@@ -1,0 +1,138 @@
+// The pricing page (/pricing/): the conventional, scannable pricing page.
+// Five tier cards straight from the pricing contract (Free, Pro, Pro yearly,
+// Scholar, Scholar yearly), then the side-by-side comparison table, the FAQ
+// and the closing that ends back at the free check.
+//
+// Free-first launch (owner-accounts.md; done-criteria "launches free first"):
+// the owner has not connected a payment platform, so nothing here offers
+// checkout — each paid card states its price and entitlements with a
+// "coming soon" note and the way to ask. The per-tier checkout links come
+// back with the platform change that turns payments on (backend/pay.mjs's
+// checkout is already wired for that day).
+
+import { Fragment } from "react";
+import { Section, Closing } from "../../components/Layout";
+import { SiteHeader, SiteFooter } from "../../components/site/SiteChrome";
+import { uiStringsFor } from "../../lib/ui-strings";
+import PriceView from "./tools/PriceView";
+import {
+  PageHero,
+  Prose,
+  DataTable,
+  FaqList,
+  renderBody,
+  type DocContent,
+} from "./doc";
+
+type PricingContent = DocContent;
+
+// The pricing contract's five tiers, in the card order the page shows them.
+const TIERS: { id: string; price: string; per: "month" | "year" }[] = [
+  { id: "free", price: "$0", per: "month" },
+  { id: "pro", price: "$9.99", per: "month" },
+  { id: "pro-annual", price: "$99", per: "year" },
+  { id: "scholar", price: "$19.99", per: "month" },
+  { id: "scholar-annual", price: "$199", per: "year" },
+];
+
+export function PricingPage({
+  route,
+  content,
+  config,
+}: {
+  route: import("../../lib/content").Route;
+  content: import("../../lib/content").PageContent;
+  config: import("../../lib/content").SiteConfig;
+}) {
+  const t = uiStringsFor("en");
+  const c = content as unknown as PricingContent;
+  const plansSec = c.sections.find((s) => s.id === "plans");
+
+  return (
+    <Fragment>
+      <SiteHeader config={config} route={route} />
+      <main id="main">
+        <PageHero c={c} />
+        <PriceView />
+
+        {c.sections.map((sec) => {
+          switch (sec.id) {
+            case "plans":
+              return plansSec ? (
+                <Section key={sec.id} id={plansSec.id} title={plansSec.title} lead={plansSec.body}>
+                  <div className="tier-grid">
+                    {TIERS.map((tier, i) => {
+                      const item = plansSec?.items?.[i];
+                      const featured = tier.id === "pro";
+                      return (
+                        <article key={tier.id} className={featured ? "tier tier-featured" : "tier"}>
+                          {featured ? <p className="tier-badge">{t.tierBadgeRecommended}</p> : null}
+                          <h3 className="tier-name">{item?.title ?? tier.id}</h3>
+                          <p className="price">
+                            {tier.price}
+                            <span className="price-per">
+                              {tier.per === "month" ? t.tierPerMonth : t.tierPerYear}
+                            </span>
+                          </p>
+                          <div className="tier-body">
+                            {item ? renderBody(item.body, `tier-${tier.id}`) : null}
+                          </div>
+                          {tier.id === "free" ? (
+                            <a className="ss-cta-quiet tier-cta" href="/#tool">
+                              {t.tierFreeCta}
+                            </a>
+                          ) : (
+                            <div className="tier-soon">
+                              <p className="soon-pill">{t.tierComingSoon}</p>
+                              <a className="ss-cta-quiet tier-cta" href="/contact/">
+                                {t.tierAsk}
+                              </a>
+                            </div>
+                          )}
+                        </article>
+                      );
+                    })}
+                  </div>
+                </Section>
+              ) : null;
+            case "comparison":
+              return (
+                <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body} band>
+                  {sec.table ? <DataTable table={sec.table} k={sec.id} /> : null}
+                </Section>
+              );
+            case "faq":
+              return (
+                <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>
+                  <FaqList faq={c.faq} k="pricing" />
+                </Section>
+              );
+            case "cta":
+              return (
+                <Closing
+                  key={sec.id}
+                  id={sec.id}
+                  title={sec.title}
+                  line={sec.body}
+                  action={
+                    <a className="ss-cta-primary" href={c.ctas?.[0]?.href ?? "/#tool"}>
+                      {c.ctas?.[0]?.label ?? t.headerCta}
+                    </a>
+                  }
+                />
+              );
+            default:
+              return (
+                <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>
+                  <Prose text={sec.body} k={`${sec.id}-body`} />
+                </Section>
+              );
+          }
+        })}
+      </main>
+      <SiteFooter config={config} />
+    </Fragment>
+  );
+}
+
+export default PricingPage;

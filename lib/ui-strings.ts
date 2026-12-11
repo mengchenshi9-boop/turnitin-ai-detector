@@ -1,24 +1,146 @@
 // The words the site's own code writes, in every language the site serves.
 //
 // Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
+// from here: the tool's labels, buttons, placeholders, progress and result
 // states, error messages and their fixes, aria-labels, the header's and the
 // footer's own words. A component never writes a sentence inline.
 //
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
+// How a page uses it: the page (a server component) passes
+// uiStringsFor(language) to its "use client" tool as a prop; the tool
+// renders t.someKey. This module imports nothing, so a client component
 // that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // Chrome
+  skipToContent: "Skip to content",
+  menuOpen: "Open menu",
+  menuWord: "Menu",
+  headerCta: "Check your text",
+  footerSmallprint: "Scores are estimates, not official Turnitin results.",
+  footerDisclaimer: "Independent site — not affiliated with Turnitin LLC.",
+  footerCreditPrefix: "Site built with",
+
+  // Tool frame
+  toolRegionLabel: "AI score estimate",
+  pasteLabel: "Paste your text here",
+  pasteHint: "An essay, a chapter, a report — plain text is enough.",
+  placeholder: "Paste your essay or report here…",
+  wordCount: "{n} words",
+  toolNote: "This estimate runs in your browser: your text is never uploaded or stored.",
+  hintLine: "Runs in your browser — we never rewrite your text. English only; reliable from about 150 words.",
+
+  // Primary action states (one shape, one hue)
+  primaryNotReady: "Paste your text to analyze",
+  primaryReady: "Analyze text",
+  primaryWorking: "Analyzing…",
+
+  // Progress
+  stageReading: "Reading your text…",
+  stageScoring: "Scoring sentence by sentence…",
+  stageDone: "Done.",
+  progressLabel: "Analyzing progress",
+
+  // Result
+  resultLabel: "Estimated AI score",
+  bandLow: "Low AI likelihood",
+  bandMedium: "Medium AI likelihood",
+  bandHigh: "High AI likelihood",
+  sentencesUnit: "sentences",
+  flaggedTitle: "Sentences a detector would look at hardest",
+  dismissedFlagged: "List hidden. The highlighted text above still shows every sentence.",
+  dismissFlagged: "Hide list",
+  showFlagged: "Show list",
+  copyReport: "Copy a plain-text report",
+  copied: "Copied — paste it anywhere.",
+  copyFailed: "Copy failed — select the text manually.",
+
+  // Errors (each rendered next to the control that caused it)
+  errorNoWords: "Paste your text first — the box above is empty.",
+  errorTooShort:
+    "That is too little text to estimate. Paste at least 150 words — a paragraph or two — for a score you can trust.",
+  errorTooLarge: "This is over the 3,000-word limit. Split it and check the part you care about.",
+  overLimitPlansLink: "See what deep scans on the paid plans add",
+  quotaLine: "{used} of {total} free checks used this month",
+  quotaExhausted: "You've used all {total} free checks for this month. The count resets next month.",
+  quotaPlansLink: "See the plans — deep scans are coming soon",
+  tierComingSoon: "Deep scans coming soon",
+  tierAsk: "Ask about deep scans",
+  errorGeneric: "Something went wrong while scoring. Try again.",
+
+  // Samples (real, credited texts; CC0/public domain)
+  samplesLabel: "Try a real text:",
+  sampleHumanLabel: "O. Henry, “The Gift of the Magi” (public domain)",
+  sampleAiLabel: "AI-styled product blurb (illustrative)",
+
+  // Real count (owner: the page shows the true number of completed estimates)
+  estimatesCount: "{n} estimates completed on this site",
+  estimatesCountOne: "1 estimate completed on this site",
+
+  // Small links under the tool
+  tryDeepScan: "What a deep scan adds",
+  clearLabel: "Clear",
+
+  // Chrome nav labels
+  navLabel: "Main",
+  guidesLabel: "Guides",
+  guidesNavLabel: "Guides",
+
+  // Result panel extras
+  legend: "Amber intensity marks likelihood; the list below names the pattern behind each flag.",
+  scoreDisclaimer: "Our on-device estimate — not a Turnitin result.",
+  shortNote: "Under 150 words — treat this estimate loosely; short samples swing widely.",
+
+  // Result panel: the calm line when nothing was flagged
+  flaggedNone: "Nothing on this pass stood out to the classifier.",
+
+  // Closing band of the guide pages: back to the tool
+  closeBackTitle: "Check your draft now",
+  closeBackLine:
+    "Paste a draft and see your estimated AI-writing share — free, in your browser, nothing uploaded.",
+
+  // Pricing page tier cards (the amounts are the pricing contract's own;
+  // the copy's wording carries each plan's details)
+  tierBadgeRecommended: "Recommended",
+  tierPerMonth: "per month",
+  tierPerYear: "per year",
+  tierFreeCta: "Use the free check",
+  tierCheckoutPro: "Start Pro — $9.99/mo",
+  tierCheckoutProYearly: "Start Pro yearly — $99/yr",
+  tierCheckoutScholar: "Start Scholar — $19.99/mo",
+  tierCheckoutScholarYearly: "Start Scholar yearly — $199/yr",
+
+  // Paywall moments on the home tool (offer = the pricing contract's entry
+  // offer, Pro monthly; limit = the contract's free/paid word ceilings)
+  paywallOfferButton: "Get Pro — $9.99/mo",
+  paywallOfferTerms: "30 deep scans a month · cancel anytime",
+  paywallOfferTitle: "Your estimate ran on your device. A deep scan adds paragraph-level detail.",
+  paywallOfferBullet1: "Cloud deep scans on our server with paragraph-level scores",
+  paywallOfferBullet2: "Up to 10,000 words per scan — more than 3× the free check",
+  paywallOfferBullet3: "Saved reports you can reopen all month",
+  paywallOfferWorkaround: "Your free estimate stays unlimited and never uploads your text.",
+  paywallLimitTitle: "Your draft is {n} words — the free check runs up to 3,000",
+  paywallLimitFreeLabel: "Free on-device check",
+  paywallLimitPaidLabel: "Pro deep scan",
+  paywallLimitWorkaround: "Trim your draft to 3,000 words and check it here — free, and it never leaves your device.",
+
+  // Contact form (the form's controls, states and privacy line)
+  contactFormTitle: "Send a message",
+  contactName: "Your name (optional)",
+  contactEmail: "Your email",
+  contactMessage: "Your message",
+  contactPlaceholderName: "Alex Chen",
+  contactPlaceholderEmail: "you@university.edu",
+  contactPlaceholderMessage: "One subject, with the details — the page, the text, what happened.",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactSent: "Message stored. We read every one and reply by email.",
+  contactSendFailed: "It did not go through. Check the fields and try again.",
+  contactMissing: "Add an email and a message first — those two are required.",
+  contactPrivacyNote: "Used only to reply to you, and kept only as long as answering takes.",
+
+  // Legal pages
+  onThisPage: "On this page",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
@@ -28,8 +150,7 @@ export type UiStrings = Record<UiStringKey, string>;
  * for that market, not translated word for word: its examples, units and
  * genres are the ones its visitors know. A key left out shows the primary
  * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+const translations: Record<string, Partial<UiStrings>> = {};
 
 /** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {

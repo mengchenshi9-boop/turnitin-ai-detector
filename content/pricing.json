@@ -14,11 +14,11 @@
     {
       "id": "plans",
       "title": "Choose your plan",
-      "body": "Every plan includes the free on-device check. Paid plans add cloud deep scans, each counted against a monthly allowance.",
+      "body": "Every plan includes the free on-device check. Paid plans add cloud deep scans, each counted against a monthly allowance. Deep scans open for purchase soon — today the free check runs with no account at all.",
       "items": [
         {
           "title": "Free",
-          "body": "$0. The full on-device estimate: paste a draft, get your AI-writing share and sentence highlights, no sign-up and no count. Nothing leaves your device."
+          "body": "$0. The full on-device estimate: paste a draft, get your AI-writing share and sentence highlights. 40 free checks a month, counted in your browser — no sign-up, and nothing leaves your device."
         },
         {
           "title": "Pro",
@@ -45,6 +45,7 @@
       "table": {
         "caption": "Free, Pro and Scholar side by side",
         "columns": [
+          "",
           "Free",
           "Pro",
           "Scholar"
@@ -54,20 +55,23 @@
             "cells": [
               "Monthly price",
               "$0",
-              "$9.99 or $8.25 (yearly)"
+              "$9.99 or $8.25 (yearly)",
+              "$19.99 or $16.58 (yearly)"
             ]
           },
           {
             "cells": [
               "Cloud deep scans per month",
               "None",
-              "30"
+              "30",
+              "120"
             ]
           },
           {
             "cells": [
               "On-device checks",
-              "Free, no sign-up, no count",
+              "40 free checks a month, counted in your browser",
+              "Included",
               "Included"
             ]
           },
@@ -75,13 +79,15 @@
             "cells": [
               "Where your text goes",
               "Nowhere: the free check runs in your browser",
-              "Free checks never upload; a deep scan sends your text to the site's server"
+              "Free checks never upload; a deep scan sends your text to the site's server",
+              "Same as Pro"
             ]
           },
           {
             "cells": [
               "Account",
               "Not required",
+              "Created at checkout",
               "Created at checkout"
             ]
           }
@@ -97,13 +103,13 @@
     {
       "id": "cta",
       "title": "Check your draft free now",
-      "body": "Secure checkout on the paid plans, cancel anytime. The free check needs none of that: paste a draft and see your estimated AI-writing share in seconds."
+      "body": "The paid plans open for purchase soon. The free check needs none of that: paste a draft and see your estimated AI-writing share in seconds."
     }
   ],
   "faq": [
     {
       "question": "What is a cloud deep scan, and when would I pay for one?",
-      "answer": "It is a scan that runs on our server instead of your device, for writers who want a deeper pass on long or heavily revised drafts. The free on-device check already covers everyday drafts. A deep scan sends your pasted text to our server; the free check never does."
+      "answer": "It is a scan that runs on our server instead of your device, for writers who want a deeper pass on long or heavily revised drafts. The free on-device check already covers everyday drafts. A deep scan sends your pasted text to our server; the free check never does. Deep scans open for purchase soon — until then the free check is all you need."
     },
     {
       "question": "How does the monthly deep scan allowance work?",

@@ -1,6 +1,6 @@
 // Sign-in (Google), /api/auth/me and sign-out. With no Google client saved on
-// the Worker, the start route redirects a browser to this site's own account
-// page (which says sign-in is not set up yet) and answers 409
+// the Worker, the start route redirects a browser to the pricing page (the
+// place a sign-in matters) and answers 409
 // {"error": "google_auth_not_configured"} to program callers (the owner's step
 // to add GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET).
 
@@ -23,7 +23,7 @@ const GOOGLE_AUTH_ENDPOINT = "https://accounts.google.com/o/oauth2/v2/auth";
 const GOOGLE_TOKEN_ENDPOINT = "https://oauth2.googleapis.com/token";
 
 function sanitizeNext(value) {
-  if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//")) return "/account/";
+  if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//")) return "/";
   return value;
 }
 
@@ -77,14 +77,16 @@ export async function start(env, request) {
   const clientSecret = env.GOOGLE_CLIENT_SECRET;
   if (!clientId || !clientSecret) {
     // A browser navigation (a visitor who followed a sign-in link, or QA's
-    // browser probe) is redirected to this site's own account page, which
-    // says plainly that sign-in is not set up yet — never a bare 200 page
+    // browser probe) is redirected to the pricing page, which states the
+    // plans plainly — never a bare 200 page
     // from this API address and never a raw JSON refusal. Program callers
     // (scripts, QA's readiness probes) read the 409 status instead.
     if (wantsHtml(request)) {
+      // No account page exists on this site; the pricing page is where a
+      // sign-in matters (checkout) and states the plans plainly.
       return new Response(null, {
         status: 302,
-        headers: { Location: `${new URL(request.url).origin}/account/` },
+        headers: { Location: `${new URL(request.url).origin}/pricing/` },
       });
     }
     return json({ error: "google_auth_not_configured" }, 409);

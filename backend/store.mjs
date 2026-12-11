@@ -3,7 +3,17 @@
 // token_hash = SHA-256 hex of the token, user_sub, user_email, expires_at ISO)
 // and the cookie name, so these are exact, not conventional.
 
-const SCANS_PER_MONTH = 100;
+// The pricing contract's per-tier allowances (contract_version
+// monetization/1.3): Free checks on-device only — no deep scans, 3,000-word
+// ceiling; Pro 30 deep scans of 10,000 words; Scholar 120 deep scans of
+// 20,000 words. Yearly billing carries the same monthly allowances.
+const TIER_LIMITS = {
+  pro: { scans: 30, words: 10000 },
+  "pro-annual": { scans: 30, words: 10000 },
+  scholar: { scans: 120, words: 20000 },
+  "scholar-annual": { scans: 120, words: 20000 },
+};
+const FREE_LIMITS = { scans: 0, words: 3000 };
 
 export function nowIso() {
   return new Date().toISOString();
@@ -72,7 +82,8 @@ export async function planFor(env, userSub) {
   const base = {
     tier: null,
     status: "free",
-    scansLimit: SCANS_PER_MONTH,
+    scansLimit: FREE_LIMITS.scans,
+    maxWords: FREE_LIMITS.words,
     scansUsed: 0,
     resetsAt: null,
     renewsAt: null,
@@ -90,11 +101,13 @@ export async function planFor(env, userSub) {
   const usedRow = await env.DB.prepare(
     "SELECT COUNT(*) AS n FROM shipsite_reports WHERE user_sub = ? AND created_at >= ?",
   ).bind(userSub, periodStartIso).first();
+  const limits = TIER_LIMITS[sub.tier] ?? FREE_LIMITS;
   return {
     tier: sub.tier,
     status: "active",
     billingPeriod: sub.billing_period ?? "month",
-    scansLimit: SCANS_PER_MONTH,
+    scansLimit: limits.scans,
+    maxWords: limits.words,
     scansUsed: usedRow?.n ?? 0,
     resetsAt: sub.period_end,
     renewsAt: sub.status === "active" ? sub.period_end : null,
