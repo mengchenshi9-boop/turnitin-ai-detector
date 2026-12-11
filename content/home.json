@@ -123,6 +123,31 @@
       }
     },
     {
+      "id": "pricing",
+      "title": "Is Turnitin's AI detector free?",
+      "body": "No — you cannot buy Turnitin's AI detector as a student. Turnitin's ai writing detection is sold as part of institutional licenses that schools and universities purchase, so there is no personal plan, no per-check price and no public turnitin ai detector cost you can pay as an individual. Individual tools like ours charge for optional cloud deep scans only — see [the pricing page](/pricing/) — while the on-page check here stays free. So the honest answer to \"is turnitin ai detector free\" is: the official one is never something a student buys; a free turnitin ai checker like this one is the closest thing you can use yourself."
+    },
+    {
+      "id": "who-buys",
+      "title": "Who actually buys Turnitin",
+      "body": "Turnitin is bought by institutions, not students: universities, colleges and school districts license it alongside their learning management system, and how much does turnitin cost for students is therefore usually \"nothing directly\" — your school pays, and you meet the detector only when you submit work. That is also why you cannot sign up, pay a turnitin ai detection price or run the official check on your own draft before handing it in."
+    },
+    {
+      "id": "what-students-pay",
+      "title": "What students pay for instead",
+      "body": "Most students do not need to pay anything. A free in-browser estimate like the one on this page answers the practical question — how likely does my text read as AI-generated — before you submit. Some paid tools sell deeper cloud scans, longer documents or humanizer features; we do not sell anything that claims to rewrite or disguise your writing, and you can see what our optional plans add on [the pricing page](/pricing/). For the vast majority of checks, the free check below is enough."
+    },
+    {
+      "id": "trial-traps",
+      "title": "Free-trial traps to avoid",
+      "body": "When you search for a turnitin ai checker free, watch for these patterns: sites that call themselves \"Turnitin\" but have no connection to the company; pages that ask for an account or card before showing any score; \"free\" tools that scan only the first few sentences and paywall the rest; and humanizer or \"beat the detector\" services that claim to guarantee a low score. None of those can promise Turnitin's number, and a guarantee is a red flag. A check that runs in your browser with no signup — like the one on this page — avoids all four traps."
+    },
+    {
+      "id": "check-free-now",
+      "title": "Check yours free right now",
+      "body": "You do not need an institutional licence to get an honest signal. Use this site's free in-browser check: paste your text, and it estimates a score sentence by sentence on your own device, with sentence-level highlights — no signup, nothing uploaded. Your estimated AI score and highlights appear in seconds, right above, so you can answer the pricing question and check your draft in the same place."
+    },
+    {
       "id": "privacy",
       "title": "Your text stays yours",
       "body": "The free check on this page runs in your browser. Your text is processed on your own device, never uploaded, and never stored — we could not read it even if we wanted to.",

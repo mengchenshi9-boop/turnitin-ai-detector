@@ -2008,6 +2008,7 @@
       "payment_platform"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-LD2PD17M2T"
   }
