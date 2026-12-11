@@ -206,6 +206,17 @@
       "navLabel": "Accuracy",
       "lastModified": "2026-12-10",
       "canonical": "/turnitin-ai-detector-accuracy/"
+    },
+    {
+      "path": "/turnitin-ai-score-meaning/",
+      "contentKey": "turnitin-ai-score-meaning",
+      "role": "guide",
+      "title": "What Your Turnitin AI Score Means (and When to Trust It)",
+      "description": "What does a Turnitin AI score mean? Learn how the percentage works, what the low, medium and high bands signal, why scores vary, and check your draft free.",
+      "index": true,
+      "navLabel": "AI Score Meaning",
+      "lastModified": "2026-12-11",
+      "canonical": "/turnitin-ai-score-meaning/"
     }
   ],
   "nav": [
@@ -224,6 +235,10 @@
     {
       "label": "Accuracy",
       "href": "/turnitin-ai-detector-accuracy/"
+    },
+    {
+      "label": "AI Score Meaning",
+      "href": "/turnitin-ai-score-meaning/"
     }
   ],
   "navGroups": [],
@@ -1347,6 +1362,10 @@
         {
           "label": "Accuracy",
           "href": "/turnitin-ai-detector-accuracy/"
+        },
+        {
+          "label": "AI Score Meaning",
+          "href": "/turnitin-ai-score-meaning/"
         }
       ]
     },

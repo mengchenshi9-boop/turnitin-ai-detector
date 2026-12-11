@@ -7,6 +7,7 @@ import type { PageContent } from "../../lib/content";
 import HomePage from "./HomePage";
 import ComparePage from "./ComparePage";
 import GuidePage from "./GuidePage";
+import ScoreMeaningPage from "./ScoreMeaningPage";
 import ContactPage from "./ContactPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
@@ -32,5 +33,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/refund/": RefundPage,
   "/terms/": TermsPage,
   "/turnitin-ai-detector-accuracy/": GuidePage,
+  "/turnitin-ai-score-meaning/": ScoreMeaningPage,
 };
 

@@ -1,0 +1,87 @@
+{
+  "title": "What Your Turnitin AI Score Means (and When to Trust It)",
+  "description": "What does a Turnitin AI score mean? Learn how the percentage works, what the low, medium and high bands signal, why scores vary, and check your draft free.",
+  "schema": { "dateModified": "2026-12-11" },
+  "h1": "What Your Turnitin AI Score Means — and When to Trust It",
+  "heroText": "The short answer: an AI score is an estimate of how much of your text reads as machine-written — a signal, not a verdict. That is true of the official Turnitin score your school may show you, and it is true of the free estimate on this site, which is not affiliated with Turnitin and runs its own independent model. This page walks you through what the number measures, what each band on our checker means, why the same draft can score differently twice, and when to trust the result — and when to doubt it.",
+  "ctas": [
+    {
+      "label": "Check your draft free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the accuracy evidence",
+      "href": "/turnitin-ai-detector-accuracy/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-measures",
+      "title": "What the percentage actually measures",
+      "body": "An AI score — Turnitin's or ours — is an estimate of how much of a text matches the patterns typical of AI-generated writing. It is a similarity reading against known machine-writing habits, not a lie detector and not a verdict of academic misconduct. No detector can see who typed the words; it can only measure how the words look.\n\nAnd to be plain about this page's own subject: our checker does not run Turnitin's models. This site is not affiliated with Turnitin, and every result it produces is an estimate from an independent, open model — the honest reference, not the official number. Treat both scores, official and estimate, the same way: as one signal among several, never as proof on its own."
+    },
+    {
+      "id": "score-bands",
+      "title": "Low, medium and high bands — and what to do with each",
+      "body": "Our estimator groups every result into three bands so you can read it at a glance. Each band is a description of how the text reads to the model — none of them is a cheating finding.",
+      "items": [
+        {
+          "title": "Low band: reads as human",
+          "body": "The draft's rhythm, variety and structure look like human writing to the model, with only isolated sentences near AI patterns. What to do: nothing is required — but glance at the highlighted sentences anyway, in case a stock academic phrase picked up a flag you'd rather rephrase on your own terms."
+        },
+        {
+          "title": "Medium band: mixed signals",
+          "body": "A noticeable share of the text sits close to AI patterns — often formulaic sections, heavily polished passages, or genuinely machine-drafted parts alongside human ones. What to do: read the highlighted sentences and ask honestly where each paragraph came from. Rework the flagged passages in your own voice, then re-check the revised draft."
+        },
+        {
+          "title": "High band: large share reads as AI",
+          "body": "Most of the draft matches machine-writing patterns strongly — the typical case when text was generated wholesale, but also a case human writing can land in, as the false-positive section below explains. What to do: treat it as an urgent revision signal, not an accusation. Look at what is highlighted, understand why, and rewrite those parts as your own work before submission."
+        }
+      ]
+    },
+    {
+      "id": "why-scores-vary",
+      "title": "Why two checks can give different scores",
+      "body": "If you check the same draft twice and get two numbers, neither is broken. Detection scores genuinely move, for reasons that are normal rather than alarming:\n\n- Different models, different answers. Every detector — and every version of every detector — weighs writing patterns differently, so the same text can score differently across tools and after a model is updated or recalibrated.\n- Text segmentation. Detectors process text in chunks, and where those chunks fall can shift how patterns add up, especially near sentence boundaries or in long documents that get split for processing.\n- Perplexity and burstiness. Detectors key on how predictable the wording is (perplexity) and how much sentence length and structure vary (burstiness). Small edits — a rephrased sentence, an added personal aside — change those measures and can move the score.\n\nSo a moved number tells you the measurement shifted, not that your text changed character. Read it as a range around a signal, not a laboratory constant."
+    },
+    {
+      "id": "false-positives",
+      "title": "When human writing scores high: false positives you can verify",
+      "body": "A high band on fully human writing is not hypothetical — it happens in recognizable situations, and you can check for each one in your own draft:\n\n- Heavily edited drafts. Revision after revision smooths prose toward the clean, even rhythm AI produces, so the most polished writing is the most machine-like to a detector.\n- Formulaic academic prose. Stock openings, transitions and conclusions are exactly the patterns detectors key on; a well-structured essay can collect flags on its most conventional sentences.\n- Non-native writing patterns. Careful, formal English with regular sentence structures — common in writing by non-native speakers — overlaps with AI output and is one of the most cited false-positive risks in the field.\n\nEach of these is verifiable: you know what you wrote and how many times you edited it. We document the deeper evidence behind false positives — including our own side-by-side test results — on [our accuracy page](/turnitin-ai-detector-accuracy/), so we won't repeat it here; if your high score surprises you, that page is where to look next."
+    },
+    {
+      "id": "highlights",
+      "title": "What the highlighted sentences mean",
+      "body": "The percentage tells you how much of the draft reads as AI; the sentence-level highlights tell you where that reading concentrates. Each highlighted sentence shares one or more AI writing indicators — an unusually even rhythm, generic transitions, low variance in structure — which is why it drew the model's attention.\n\nThat makes the highlights the most useful part of the result, because they turn a vague alarm into a revision plan. A highlighted sentence is not a finding about you; it is a pointer saying \"this sentence reads like a machine wrote it.\" Read it, decide whether it is a stock phrase worth rephrasing or a genuinely machine-drafted passage worth rewriting, and act accordingly. The highlights guide revision — they do not punish."
+    },
+    {
+      "id": "trust-or-doubt",
+      "title": "When to trust it, and when to doubt it",
+      "body": "Trust the score as a pre-submission signal: a way to see your draft the way a detector might see it, while there is still time to revise. Doubt it as proof — of AI writing, or of anything about you. That is not a caveat we invented: Turnitin's own documentation tells educators its AI score is an indicator that should not be acted on alone, and scores alone do not establish misconduct.\n\nSo before you act on any score, ours or anyone's, cross-check it against your school's academic integrity policy, which defines what actually counts as misconduct and what evidence a finding requires. The policy — not the percentage — is the standard you will be measured against. If the score and the policy disagree about what matters, trust the policy."
+    },
+    {
+      "id": "check-your-draft",
+      "title": "Check your own draft free",
+      "body": "You now know what the number means, what each band signals, and where the score deserves doubt. The fastest way to make all of that concrete is to run your own draft. Our checker runs entirely in your browser: paste your text, no signup required, and your text is not stored — it is processed on your device and gone when you close the tab. You get an estimated band plus sentence-level highlights in under a minute, and you can read the result with everything on this page in mind.\n\nCheck your draft free on our home page the moment you finish reading — before submission is the one moment this signal is worth the most."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does this site's score match the official Turnitin result?",
+      "answer": "We don't claim it does — and we don't claim any match rate, because no third party can verify one. Our checker runs an independent model and produces an estimate of the same question (how much of your text reads as AI-written), not a prediction of the official number. If your school ever shows you an official score, expect it may differ."
+    },
+    {
+      "question": "Why did my score change between checks?",
+      "answer": "Normal reasons, not a glitch: model updates and recalibrations, differences in how text is segmented into chunks, and shifts in the pattern measures detectors rely on (perplexity and burstiness) when text is edited even slightly. A moved score means the measurement shifted — read it as a range around a signal, not a contradiction."
+    },
+    {
+      "question": "Does a high score prove my writing is AI?",
+      "answer": "No. A high score means a large share of the text matches AI writing patterns — nothing more. Heavily edited drafts, formulaic academic prose and non-native writing patterns can all land in the high band on fully human writing, and Turnitin's own documentation treats its score as an indicator rather than proof. A score alone establishes nothing about misconduct anywhere."
+    },
+    {
+      "question": "Can I check a whole document, not just a paste?",
+      "answer": "The free browser checker handles pasted text directly, with long documents processed in segments. For whole-document deep scanning in the cloud, the Pro deep scan is the planned next step — coming soon — with the same sentence-level detail across the full document."
+    }
+  ]
+}

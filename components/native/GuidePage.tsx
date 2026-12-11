@@ -55,6 +55,12 @@ export default function GuidePage({ route, content, config }: NativeRouteProps) 
           </div>
         ))}
 
+        <div className="wrap section" id="related">
+          <p className="head-link">
+            Related: <a className="link-quiet" href="/turnitin-ai-score-meaning/">What your Turnitin AI score means — and when to trust it</a>
+          </p>
+        </div>
+
         <div className="wrap section">
           <h2 className="measure-720">{t.faqHeading}</h2>
           <div className="faq-list">

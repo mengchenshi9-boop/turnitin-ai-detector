@@ -100,7 +100,7 @@
     {
       "id": "false-positives-evidence",
       "title": "The complaint that matters most: human writing flagged as AI",
-      "body": "Human-written text getting flagged as AI is the loudest complaint about AI detectors in general — and GPTZero is a frequent name in those reports. Students have documented fully original, non-native English essays scored as high AI risk, and even classic, obviously human-written books from decades ago have been run through detectors and returned AI-leaning scores. Our own caveat stands too: every detector, including the free tool on this site, can misread formal or non-native prose. That is exactly why every score here should be read with the sentence highlights, never acted on alone."
+      "body": "Human-written text getting flagged as AI is the loudest complaint about AI detectors in general — and GPTZero is a frequent name in those reports. Students have documented fully original, non-native English essays scored as high AI risk, and even classic, obviously human-written books from decades ago have been run through detectors and returned AI-leaning scores. Our own caveat stands too: every detector, including the free tool on this site, can misread formal or non-native prose. [That is exactly why every score here should be read with the sentence highlights, never acted on alone.](/turnitin-ai-score-meaning/)"
     },
     {
       "id": "billing-complaints",
