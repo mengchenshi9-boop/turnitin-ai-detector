@@ -102,6 +102,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;hei
 .header-cta{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:15px;text-decoration:none;border:2px solid var(--ink);transition:background 150ms,transform 120ms;}
 .header-cta:hover{background:var(--accent-deep);}
 .header-cta:active{background:var(--accent-press);transform:translateY(1px);}
+@media (max-width:47.99rem){.header-cta{display:none;}}
 .header-cta:focus-visible{outline:3px solid var(--text);outline-offset:2px;}
 @media (min-width:64rem){.header-menu:not(.header-guides-menu){display:none;}}
 @media (max-width:63.99rem){.header-links,.header-guides{display:none;}.header-end{margin-inline-start:auto;}}
@@ -117,6 +118,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;hei
 .tool-tools{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2xs,.5rem) var(--space-s,1rem);}
 .tool-count{font-size:14px;color:var(--ink-soft);font-variant-numeric:tabular-nums;}
 .capability-actions{align-items:stretch;}
+.tool-card textarea{inline-size:100%;background:var(--paper);color:var(--ink);border:1.5px solid var(--ink-soft);border-radius:10px;padding:10px 12px;}
 .analyze-btn{inline-size:100%;}
 @media (min-width:64rem){.capability-actions{align-items:flex-start;}.analyze-btn{inline-size:auto;min-inline-size:17rem;}}
 .tool-progress{display:flex;flex-direction:column;gap:8px;margin-block-start:var(--ss-related,var(--space-s,1rem));}
@@ -225,6 +227,9 @@ main table thead th{background:var(--surface-alt);color:var(--ink);font-family:'
 main table tbody th{font-weight:600;color:var(--ink);}
 main table tbody tr+tr th,main table tbody tr+tr td{border-top:1px solid var(--line-soft);}
 .table-note{font-size:13.5px;color:var(--text-dim);margin-top:10px;}
+/* Narrow phones: the row-label column keeps its words on one or two lines
+   and the table scrolls in .ss-scroll instead of crushing the labels. */
+@media (max-width:47.99rem){.ss-scroll table{min-inline-size:42rem;}main table tbody th{min-inline-size:13rem;}}
 /* Links on cream surfaces read dark amber, not the ground-level amber. */
 main table a:not([class]),main .tier a:not([class]),main .contact-form a:not([class]),main .legal-doc a:not([class]){color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px;}
 main table a:not([class]):hover,main .tier a:not([class]):hover,main .contact-form a:not([class]):hover,main .legal-doc a:not([class]):hover{color:var(--ink);}
