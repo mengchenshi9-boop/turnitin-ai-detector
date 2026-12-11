@@ -262,7 +262,7 @@ export default function BrowserAiEstimate({ strings: t, language = "en" }: { str
           }
         }}
         placeholder={t.placeholder}
-        rows={6}
+        rows={3}
         spellCheck={false}
         aria-describedby="ai-source-hint"
       />

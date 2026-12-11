@@ -203,7 +203,7 @@ export function StepsList({ steps, k }: { steps?: Step[]; k: string }) {
           <h3>
             <span className="step-num" aria-hidden="true">
               {i + 1}
-            </span>
+            </span>{" "}
             {step.title}
           </h3>
           <p>{renderBody(step.body, `${k}-step-${i}`)}</p>

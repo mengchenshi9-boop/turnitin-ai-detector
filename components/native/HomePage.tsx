@@ -100,7 +100,7 @@ export function HomePage({ route, content, config }: { route: Route; content: Pa
                           <h3>
                             <span className="step-num" aria-hidden="true">
                               {i + 1}
-                            </span>
+                            </span>{" "}
                             {step.title}
                           </h3>
                           <p>{renderBody(step.body, `${sec.id}-step-${i}`)}</p>

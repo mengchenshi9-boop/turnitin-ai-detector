@@ -34,7 +34,7 @@
         },
         {
           "title": "Scholar yearly",
-          "body": "$16.58 a month, billed $199 yearly. Same 120 deep scans a month. Save 17% against monthly billing."
+          "body": "$16.58 a month, billed $199 yearly. Same 120 deep scans a month."
         }
       ]
     },
@@ -91,8 +91,7 @@
               "Created at checkout"
             ]
           }
-        ],
-        "lastCheckedAt": "2026-11-28"
+        ]
       }
     },
     {
@@ -109,7 +108,7 @@
   "faq": [
     {
       "question": "What is a cloud deep scan, and when would I pay for one?",
-      "answer": "It is a scan that runs on our server instead of your device, for writers who want a deeper pass on long or heavily revised drafts. The free on-device check already covers everyday drafts. A deep scan sends your pasted text to our server; the free check never does. Deep scans open for purchase soon — until then the free check is all you need."
+      "answer": "It is a scan that runs on our server instead of your device, for writers who want a deeper pass on long or heavily revised drafts. The free on-device check already covers everyday drafts. A deep scan sends your pasted text to our server; the free check never does."
     },
     {
       "question": "How does the monthly deep scan allowance work?",
