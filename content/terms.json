@@ -1,39 +1,56 @@
 {
-  "title": "Terms of Service — Turnitin AI Detector",
-  "description": "Turnitin AI Detector terms of service: estimates are not proof of ai writing, subscriptions renew monthly or yearly, and the site is independent of Turnitin.",
-  "h1": "Terms of service",
-  "heroText": "These terms cover the free estimate, the Pro subscription, and what this service is and is not. Plain language, because the points matter more than the legalese.",
-  "ctas": [],
+  "title": "Terms of Use – Turnitin AI Detector",
+  "description": "The terms of using Turnitin AI Detector: what the tool gives, what it does not promise, how paid plans bill and how disputes are handled.",
+  "h1": "Terms of Use",
+  "heroText": "By using this site you agree to these terms. The essential points: the tool gives estimates, not verdicts; this site is independent and not affiliated with Turnitin, LLC; and paid plans bill as described on the pricing page.",
+  "ctas": [
+    {
+      "label": "Back to the free check",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "the-service",
-      "title": "What the service is",
-      "body": "Turnitin AI Detector offers a statistical ai writing detection estimate of pasted academic prose, run in your browser for free, plus a paid cloud deep scan for signed-in subscribers. It is an independent site run by its owner and is not affiliated with, endorsed by, or connected to Turnitin, LLC; the name describes the tool people search for."
+      "id": "what-the-service-does",
+      "title": "What the service does",
+      "body": "This site provides a browser-based AI-writing estimate: it returns an estimated AI-writing share and a per-sentence likelihood highlight for text you paste, plus paid deep scans on subscription plans. The service is provided as is, and availability of the site itself may change without notice."
     },
     {
-      "id": "estimates",
+      "id": "estimates-not-verdicts",
       "title": "Estimates, not verdicts",
-      "body": "Every result is an ai detection estimate — a probability-style reading of how much of a text patterns as ai generated text. No detector is a verdict. Results can flag human writing (a false positive) and can miss ai writing. The tool must not be treated as proof in an academic integrity decision, and the site accepts no liability for a decision made on its output."
+      "body": "Every score this site produces is a statistical estimate and can be wrong, including flagging human-written text as AI-written. Scores here are for your own review. They are not proof of academic misconduct, not a prediction of any Turnitin report, and must not be used as the sole basis for any adverse decision about a person."
+    },
+    {
+      "id": "independence",
+      "title": "Independence",
+      "body": "This site is independent and has no affiliation with, sponsorship from, or endorsement by Turnitin, LLC, GPTZero, or any institution or detector vendor named on it. Product names belong to their owners and are used descriptively."
     },
     {
       "id": "acceptable-use",
       "title": "Acceptable use",
-      "body": "Paste only text you have the right to submit here. Do not use the service to harass anyone, to automate bulk submissions, or to attempt to evade detection in a way your institution's rules forbid."
+      "body": "Use the tool on text you have the right to check. Do not use the site to process content unlawfully, to attack the service, or to resell its output as a commercial detection product without a written agreement."
     },
     {
-      "id": "subscriptions",
-      "title": "Subscriptions and allowances",
-      "body": "Pro costs $9.99 a month, or $99 a year, and includes 100 deep scans per month. You can cancel at any time and keep access until the end of the paid period; the refund policy on this site states when a refund applies."
+      "id": "subscriptions-and-payment",
+      "title": "Subscriptions and payment",
+      "body": "Paid plans (Pro and Scholar) bill at the prices and periods shown on the pricing page, through a third-party payment provider. Subscriptions renew until cancelled, and cancelling stops future charges; refund terms are on the refunds page."
     },
     {
       "id": "liability",
-      "title": "Availability and liability",
-      "body": "The service is provided as is. Downtime, changes to the detection model, and discontinued features are possible; the monthly price buys the scans available in that month."
+      "title": "Liability",
+      "body": "To the extent permitted by law, the owner is not liable for decisions made on the basis of a score from this site, including academic penalties, or for indirect or consequential losses arising from use of the service."
+    },
+    {
+      "id": "changes",
+      "title": "Changes and contact",
+      "body": "These terms may be updated; the version on this page is the one that applies to your use. Questions about the terms go through the contact form."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "dateModified": "2026-11-28"
+    "name": "Terms of Use – Turnitin AI Detector",
+    "inLanguage": "en"
   }
 }

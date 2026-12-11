@@ -145,7 +145,7 @@ function sanitizeHeading(value: string): string {
 }
 
 // Research evidence ids ("ev_019") are the planning ledger's citations, not
-// visitor copy: a ledger-driven page once printed "(ev_019, ev_022)" mid-sentence
+// visitor copy: 宝宝辅食's home page printed "(ev_019, ev_022)" mid-sentence
 // (owner design review, 2026-10-12). The sources themselves still render as
 // the page's reference links.
 const EVIDENCE_MARKER_GROUP = /\s*[（(\[【]\s*(?:ev_\d{1,4}[a-z]?\s*[,，、;；]?\s*)+[)）\]】]/gi;
@@ -155,35 +155,14 @@ function stripEvidenceMarkers(value: string): string {
   return value.replace(EVIDENCE_MARKER_GROUP, "").replace(EVIDENCE_MARKER, "").replace(/\s+([,.;:!?，。；：！？])/g, "$1");
 }
 
-// One sanitized run of sentences: sentence-split, pipeline sentences dropped.
-function sanitizeSentenceRun(value: string): string {
-  return (value.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
+function sanitizeProse(value: string): string {
+  const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
+  if (!normalized) return "";
+  return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
     .map((sentence) => sentence.trim())
     .filter(Boolean)
     .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
     .join(" ")
-    .trim();
-}
-
-// The copy's own paragraph breaks (blank lines) and "- " bullet lines are
-// structure, not prose to flatten: each piece is sanitized on its own and the
-// breaks kept, so a body like "Para one.\n\n- bullet one" renders as a
-// paragraph plus a list, not one run-on line with a literal "- " inside it.
-// Bodies without breaks (every other page's) sanitize to exactly what the old
-// single-run version produced.
-function sanitizeProse(value: string): string {
-  const source = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page");
-  if (!source.trim()) return "";
-  return source
-    .split(/\n{2,}/)
-    .map((paragraph) =>
-      paragraph
-        .split(/\n(?=- )/)
-        .map((piece) => sanitizeSentenceRun(piece))
-        .join("\n")
-    )
-    .filter(Boolean)
-    .join("\n\n")
     .trim();
 }
 

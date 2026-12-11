@@ -1,1 +1,1 @@
-<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' width='512' height='512'><path d='M96 120h320l-40 96H96z' fill='#f5c04a'/><rect x='208' y='216' width='96' height='176' rx='18' fill='#f3f1ea'/></svg>
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="40" width="432" height="432" rx="56" fill="#131C2A"/><rect x="136" y="150" width="240" height="44" rx="8" fill="#F6F1E4"/><rect x="234" y="150" width="44" height="190" rx="8" fill="#F6F1E4"/><path d="M140 360 L372 316 L372 368 L140 412 Z" fill="#F2B33D"/></svg>

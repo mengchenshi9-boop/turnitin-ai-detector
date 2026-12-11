@@ -1,363 +1,651 @@
 {
-  "title": "Turnitin AI Detector — Free Pre-Submission AI Estimate",
-  "description": "Run a free AI check in your browser before you submit. Get an estimated AI score, sentence-level highlights and an honest explanation — no sign-up, nothing stored.",
+  "title": "Turnitin AI Detector – Free Estimate Before You Submit",
+  "description": "Paste your text and get an honest Turnitin AI score estimate, free and without sign-up. Runs in your browser, highlights sentences, keeps your text private.",
   "brandName": "Turnitin AI Detector",
   "domain": "turnitin-ai-detector.shipsite-preview.dev",
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "Turnitin AI Detector – Free AI Score Before You Submit",
-      "description": "Free Turnitin AI detector estimate for students: paste up to 8,000 words, get an AI score and sentence highlights. No signup required, nothing stored.",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "Home",
-      "role": "home",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "f10cdcbb185b838d67925124b217ac6340d1591e5d6b4f8590f4239fdeed8883",
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:5c08e5e0bc4108c3e13e05cef3eee190c0addba2862775be1168e224bbf4ff8a",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-28"
-    },
-    {
-      "path": "/pricing/",
-      "contentKey": "pricing",
-      "title": "Turnitin AI Detector Pricing – Free Estimate or Pro Deep Scan",
-      "description": "Use the free estimate as often as you like, or subscribe to Pro for 100 cloud deep scans a month with paragraph-level scores and PDF reports.",
-      "index": true,
-      "canonical": "/pricing/",
-      "navLabel": "Pricing",
-      "role": "pricing",
-      "routeArchetype": "pricing",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/pricing/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "a474c445593ac7e01c590bdfc215b7c7f06efe6568f7e1c08ca0c99f0d33f509",
-      "requiredStates": [
-        "plans_ready",
-        "checkout_unavailable_or_removed"
-      ],
-      "requiredActions": [
-        "inspect_plan_limits",
-        "select_plan_or_contact"
-      ],
-      "copyContractRef": "copy:31033ddc2e4322ce2421818d758556e4b46f7eed50180150a2e7a1ae6599d074",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-28"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Contact Turnitin AI Detector",
-      "description": "Questions about an AI detection estimate, a possible false positive, or a Pro subscription? Use the contact form and tell us what you checked and what you expected.",
-      "index": true,
-      "canonical": "/contact/",
-      "navLabel": "Contact",
-      "role": "contact",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "ca9bdad9ec1e35afd5e5ff8e1b0dfb83cdcb51356c3e76d8cc6aa03b300f2b2b",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:ee340e116114337f4fda3f6c58aa583e70ab3f077dacdfc6f41a3bbed8150d6e",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-28"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Privacy Policy — Turnitin AI Detector",
-      "description": "The free browser estimate keeps your text on your device. Deep scans send text to our server. Here is exactly what is collected, stored, and how to have it deleted.",
-      "index": true,
-      "canonical": "/privacy/",
-      "navLabel": "Privacy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/privacy/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "07cb528381bee5e752536085e68a113ab2d2f787d788b0340164d4c431cfcc36",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:1fe541d76ab9c8b55fe33e29ac01fc2369ae05dfcc7f3f5746a2bea4ee411c89",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-28"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Terms of Service — Turnitin AI Detector",
-      "description": "Terms of service: estimates are not proof of AI writing; subscriptions renew monthly ($9.99) or yearly ($99 annual plan), and the site is independent of Turnitin.",
-      "index": true,
-      "canonical": "/terms/",
-      "navLabel": "Terms",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/terms/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "47ce27d53736d271802e3b4365bc334c1350f51335491d6fb6d5201a573971f4",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:4e44510bcf5fb1de11b549ec1bf3ad628316fca2529ea0fe9bef8e5a03077a9e",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-28"
-    },
-    {
-      "path": "/refund/",
-      "contentKey": "refund",
-      "title": "Refund Policy — Turnitin AI Detector",
-      "description": "Cancel a Turnitin AI Detector Pro subscription anytime. Within 14 days of a charge you can request a refund through the contact form.",
-      "index": true,
-      "canonical": "/refund/",
-      "navLabel": "Refund Policy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/refund/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "0cebffc3970420c1ada6371a3fdeaf740261dd0887769acc3a3a9644b8c4e57e",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:ceeac2d7bb64e7d10cffad698040e479ac304cee7275bfdcd77aa454f0c57b82",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-28"
-    },
-    {
-      "path": "/gptzero-vs-turnitin/",
-      "contentKey": "gptzero-vs-turnitin",
-      "role": "compare",
-      "title": "GPTZero vs Turnitin: Which AI Detector Fits Your Task?",
-      "description": "An honest GPTZero vs Turnitin comparison, tested with our own real outputs: where each detector is stronger, and which one fits your pre-submission check.",
-      "index": true,
-      "navLabel": "GPTZero vs Turnitin",
-      "lastModified": "2026-12-06",
-      "canonical": "/gptzero-vs-turnitin/"
-    },
-    {
-      "path": "/turnitin-ai-detector-accuracy/",
-      "contentKey": "turnitin-ai-detector-accuracy",
-      "role": "guide",
-      "title": "How Accurate Is the Turnitin AI Detector? An Honest Test",
-      "description": "What Turnitin's own documentation says about its AI detector's accuracy, why false positives happen, and what our free checker's estimate can and cannot tell you.",
-      "index": true,
-      "navLabel": "Accuracy",
-      "lastModified": "2026-12-10",
-      "canonical": "/turnitin-ai-detector-accuracy/"
-    },
-    {
-      "path": "/turnitin-ai-score-meaning/",
-      "contentKey": "turnitin-ai-score-meaning",
-      "role": "guide",
-      "title": "What Your Turnitin AI Score Means (and When to Trust It)",
-      "description": "What does a Turnitin AI score mean? Learn how the percentage works, what the low, medium and high bands signal, why scores vary, and check your draft free.",
-      "index": true,
-      "navLabel": "AI Score Meaning",
-      "lastModified": "2026-12-11",
-      "canonical": "/turnitin-ai-score-meaning/"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Turnitin AI Detector – Free AI Score Estimate Before You Submit",
+    "description": "Free Turnitin AI detector that runs in your browser. Paste your essay, get an estimated AI score and per-sentence highlights. No signup required, nothing uploaded.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "AI Detector",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "f39614c2c738ecca641ff465af07a3e74c048e77886a1a03f84030471b1b7424",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:4e5162af775cae22ae766a3bf0b9ddad5014d9b171998703924fc4b8ce30ef19",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Turnitin AI Detector Pricing – Plans for Deep Scans",
+    "description": "Free on-device checks with no sign-up, or a plan for cloud deep scans: Pro at $9.99/month for 30 scans, Scholar at $19.99/month for 120.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "ed167f3696b64c885fe5f703587e72862114c69086ee329ad852431c7353e254",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:eeaeaf4a231046a5ef8c74f7787f5ca78cf5242f079ed9f5390e74a3f722ca60",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/turnitin-ai-detector-accuracy/",
+    "contentKey": "turnitin-ai-detector-accuracy",
+    "title": "How Accurate Is the Turnitin AI Detector? Evidence and Limits",
+    "description": "What Turnitin's AI detection claims, what independent evidence shows, and why false positives happen. Check your own essay free before you submit.",
+    "index": true,
+    "canonical": "/turnitin-ai-detector-accuracy/",
+    "navLabel": "Accuracy",
+    "role": "article",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/turnitin-ai-detector-accuracy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "95c2953831c41a9accf2af9dca7a9a064ce86dd569f9158aadd045312259c6cd",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:2819617e49d9b7be56bd780f5201077cd7c8fcf8ad95e087d16606194cb2cc15",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/turnitin-ai-score-meaning/",
+    "contentKey": "turnitin-ai-score-meaning",
+    "title": "What Your Turnitin AI Score Means – Bands and False Positives",
+    "description": "A Turnitin AI score is a percentage estimate, not a verdict. See what each band means, why honest work gets flagged, and how to lower the score without cheating tools.",
+    "index": true,
+    "canonical": "/turnitin-ai-score-meaning/",
+    "navLabel": "AI Score Meaning",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/turnitin-ai-score-meaning/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "115918d8f753f085920e5c84669c419c8e4556877e44573ad91367091a745053",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:b5595716aa0e3321299be3d9687609dbb74c59c4dc128d2d4fddcef98cac37c1",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/gptzero-vs-turnitin/",
+    "contentKey": "gptzero-vs-turnitin",
+    "title": "GPTZero vs Turnitin: Which AI Detector to Use Before You Submit",
+    "description": "GPTZero and Turnitin serve different jobs. Compare free access, privacy, pricing and accuracy, and pick the right AI check before you submit your essay.",
+    "index": true,
+    "canonical": "/gptzero-vs-turnitin/",
+    "navLabel": "GPTZero vs Turnitin",
+    "role": "compare",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/gptzero-vs-turnitin/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "a25ca9c6a0b705be199bab748145365a954bbddbb55e94ba3971ab05c8e86146",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:949e36c148043a7422646adee277318300ee6b92a4261a038ac6bc1ddd1ef35b",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Turnitin AI Detector",
+    "description": "Write to the site's owner through the message form: a result that looks wrong, a missing feature, a billing question or a privacy request.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "f413db0711f37344d4b81d8c48a93e9e373a38c2598a4688ea469a5cf60bd526",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:42087a9b6fb82ec7184b137fb13d9fc8a542a5d5ead2611646502850eccd73e7",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy – Turnitin AI Detector",
+    "description": "What the free browser check, a paid deep scan and the contact form each send where, and what we never do with it.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy Policy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "bc27d77a37c3dc9fbebc7fd7fd75134db71127380908101687ab2a3402a1a5d2",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:e4b61f29c558039637bcab9d7ce3062b2424c4d5085b42d185cfc05955540801",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Use – Turnitin AI Detector",
+    "description": "The terms of using Turnitin AI Detector: what the tool gives, what it does not promise, how paid plans bill and how disputes are handled.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "dd1aa4ecb9eff7b56774a61df3f4d2f48f05fd9508789f4a4d29e3662d5960a5",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:15bc5c76ad2b54e0428d10fb7db0d1aa88c06e7952ec60363cd954c1eb9d55eb",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refunds and Cancellations – Turnitin AI Detector",
+    "description": "How to cancel a Turnitin AI Detector plan and when a charge can be refunded: the terms for Pro and Scholar, and how to reach the owner through the contact form.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Refunds",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "c4ada1ebeeeec9c640090cf90ea60c94d55d9475f6aedd7451d85e89272df474",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:c2028b2313a940e88e3ca06f275450e8ed2d42f8c2534d31e971d53b87860f81",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy – Turnitin AI Detector",
+    "description": "Turnitin AI Detector sets no advertising or tracking cookies. What the free on-device check and the paid cloud scans keep in your browser, and how to clear it.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookie Policy – Turnitin AI Detector",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "f158d8f90211cee7db2ab4c799b80ef7f5b5f16bf7f23c8efaa3111cf25d21f5",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:5d18d29a1f1a5ee8a991924b6e79529f956f5ba983115eec6b211c1355be5f3a",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-11"
+  }
+],
   "nav": [
-    {
-      "label": "Home",
-      "href": "/"
-    },
-    {
-      "label": "Pricing",
-      "href": "/pricing/"
-    },
-    {
-      "label": "GPTZero vs Turnitin",
-      "href": "/gptzero-vs-turnitin/"
-    },
-    {
-      "label": "Accuracy",
-      "href": "/turnitin-ai-detector-accuracy/"
-    },
-    {
-      "label": "AI Score Meaning",
-      "href": "/turnitin-ai-score-meaning/"
-    }
-  ],
-  "navGroups": [],
+  {
+    "label": "AI Detector",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [
+  {
+    "label": "Guides",
+    "items": [
+      {
+        "label": "Score Meaning",
+        "href": "/turnitin-ai-score-meaning/"
+      },
+      {
+        "label": "Accuracy",
+        "href": "/turnitin-ai-detector-accuracy/"
+      },
+      {
+        "label": "GPTZero vs Turnitin",
+        "href": "/gptzero-vs-turnitin/"
+      }
+    ]
+  }
+],
   "navMore": [],
   "design": {
-    "background": "#16203a",
-    "surface": "#1d2947",
-    "text": "#f3f1ea",
-    "accent": "#f5c04a",
-    "font": "system-ui, sans-serif"
-  },
+  "background": "#131c2a",
+  "surface": "#f6f1e4",
+  "text": "#edf1f5",
+  "accent": "#f2b33d",
+  "font": "system-ui, sans-serif"
+},
   "visual": {
-    "layoutArchetype": "",
-    "navigationModel": "",
-    "heroComposition": "",
-    "radiusFamily": "",
-    "buttonGeometry": "",
-    "surfaceTreatment": "",
-    "backgroundTexture": "",
-    "dataDisplay": "",
-    "iconLanguage": "",
-    "sectionSequence": [
-      "head-and-tool",
-      "how-it-works-steps",
-      "result-table",
-      "limitations-photo-items",
-      "privacy-prose-photo",
-      "not-affiliated-quiet-note",
-      "faq"
-    ],
-    "density": "comfortable",
-    "motion": "subtle",
-    "motionMotifs": [
-      "",
-      "",
-      ""
-    ],
-    "typeScale": 1.45,
-    "headingWeight": 600,
-    "headingCase": "none",
-    "contentMeasure": 72,
-    "maxWidth": 1200,
-    "colors": {
-      "background": "#16203a",
-      "surface": "#1d2947",
-      "text": "#f3f1ea",
-      "accent": "#f5c04a",
-      "secondary": "#6f8fc4",
-      "gradient": {
-        "angle": 150,
-        "from": "#31333c",
-        "to": "#59503f"
-      },
-      "font": "'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif",
-      "headingFont": "'Newsreader', Georgia, 'Times New Roman', serif"
+  "layoutArchetype": "One centred paper card per job on a deep ink ground; section",
+  "navigationModel": "",
+  "heroComposition": "Headline and one sentence on the ink ground, then the white",
+  "radiusFamily": "Paper cards 14px, controls and buttons 10px, photos square-c",
+  "buttonGeometry": "48px tall, 22px side padding, 10px radius; one solid amber p",
+  "surfaceTreatment": "Lightness steps only: ink ground, white paper panels, cream",
+  "backgroundTexture": "None: two flat planes, ink and paper; the amber marker swipe",
+  "dataDisplay": "Scores as one large annotation figure with a swipe bar; comp",
+  "iconLanguage": "Almost none: one brand mark, the amber swipe, and small mono",
+  "sectionSequence": [
+    "hero-tool",
+    "how-it-works",
+    "limits-and-honesty",
+    "privacy",
+    "faq",
+    "independence-note",
+    "back-to-the-tool"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "",
+    "",
+    ""
+  ],
+  "typeScale": 1.6,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 68,
+  "maxWidth": 1120,
+  "colors": {
+    "background": "#131c2a",
+    "surface": "#f6f1e4",
+    "text": "#edf1f5",
+    "accent": "#f2b33d",
+    "secondary": "#7fb7a4",
+    "gradient": {
+      "angle": 150,
+      "from": "#2e2e2c",
+      "to": "#564930"
     },
-    "variantDefaults": {
-      "hero": "The h1 and the frozen lede share one left edge with the tool",
-      "tool": "One bounded card (surface tone, 18px radius, 26px inner padd",
-      "table": "",
-      "media": "",
-      "statusStrip": "",
-      "nav": "Header: the brand mark and wordmark at the left, the three l",
-      "footer": "A full-bleed band one tone darker than the page (the field i",
-      "actions": "The not-ready primary keeps its dimmed fill on hover and on",
-      "cards": "Flagged sentences are margin blocks: a 4px amber tick at the"
-    },
-    "aestheticDirection": "",
-    "customDialect": {
-      "space": {
-        "related": 1,
-        "group": 1.15,
-        "section": 1.35
-      },
-      "headingTracking": "-0.02em",
-      "displayFloorBoost": 1.05,
-      "textureOpacity": 0,
-      "motion": {
-        "duration": 1,
-        "distance": 0.9
-      }
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "Read your draft the way a detector does.",
-      "lede": "Paste your draft, get an estimated AI score, a risk band and the sentences most likely to be flagged. Free, no sign-up."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+    "font": "'Public Sans', system-ui, sans-serif",
+    "headingFont": "'Bitter', Georgia, serif"
   },
+  "variantDefaults": {
+    "hero": "One headline line plus one sentence on a shared left edge; n",
+    "faq": "Question 17px semibold, answer directly under, no divider li",
+    "tool": "One white paper card holding input, primary action and resul",
+    "footer": "One step darker ink band: mark left, three link groups, one",
+    "select": "Same family as the input, appearance:none with a drawn dark",
+    "slider": "A 6px round track on #3A4759 with a 22px amber round thumb c"
+  },
+  "aestheticDirection": "marked proof",
+  "customDialect": {
+    "space": {
+      "related": 0.9,
+      "group": 1,
+      "section": 1.15
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1.05,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 1,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Know the mark before they do.",
+    "lede": "Paste your text and get an honest estimated AI score with per-sentence highlights — free, private, in your browser."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "hero",
+                "variant": "one headline line and one sentence on the ink ground, left-a",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "one white paper card: paste box with live word count, amber",
+                "capability": "on-device-ai-estimate"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "source": "how-it-works"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "photo square-cut to the column, caption at its left edge",
+                "source": "how-it-works"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "span": 12,
+        "children": [
+          {
+            "type": "prose",
+            "variant": "set as a returned-paper margin note panel on a tone step",
+            "source": "limitations"
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "source": "privacy"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "photo square-cut to the column",
+                "source": "privacy"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "span": 12,
+        "children": [
+          {
+            "type": "faq",
+            "variant": "question 17px semibold, answer directly under, no divider li",
+            "source": "faq"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "span": 12,
+        "children": [
+          {
+            "type": "prose",
+            "variant": "small-print independence note on a tone step",
+            "source": "not-affiliated",
+            "emphasis": "quiet"
+          }
+        ]
+      },
+      {
+        "type": "actions",
+        "variant": "one closing line and one amber button linking back to #tool",
+        "source": "start-now",
+        "span": 12
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
     "root": {
       "type": "shell",
       "children": [
         {
-          "type": "nav",
-          "variant": "Thin header: square brand mark + wordmark left, Home/Pricing/Contact grouped close",
-          "motion": "none"
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "one headline line plus the billing toggle in the same band,",
+                  "emphasis": "lead"
+                }
+              ]
+            }
+          ]
         },
         {
           "type": "group",
-          "variant": "First-screen stage: main column + desktop margin strip",
+          "span": 12,
           "children": [
             {
-              "type": "hero",
-              "variant": "Left-aligned h1 + one-line lede, no kicker, no decorative image",
-              "emphasis": "lead",
-              "motion": "In the result state the headline drops to 34px and the lede folds away; 240ms transition"
+              "type": "cards",
+              "variant": "three plan cards side by side, Free quieter, Pro highlighted",
+              "source": "plans"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "table",
+              "variant": "grouped comparison rows, recommended column tinted; labelled",
+              "source": "comparison"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "faq",
+              "source": "faq"
+            }
+          ]
+        },
+        {
+          "type": "actions",
+          "variant": "one closing line and one amber button to the free tool",
+          "source": "cta",
+          "span": 12
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/turnitin-ai-detector-accuracy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "hero",
+                  "emphasis": "lead"
+                }
+              ]
             },
             {
-              "type": "tool",
-              "variant": "Proof card: paste box, count and hint, Clear and the single solid primary button; after a run the input folds into a one-line summary and the result appears in the same card",
-              "capability": "browser-ai-estimate",
-              "motion": "Gauge needle slides to the estimate over 360ms; flagged sentences fade in one by one (shown instantly under prefers-reduced-motion)"
-            },
+              "type": "aside",
+              "span": 4,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "key-context note beside the headline",
+                  "source": "score-context",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
             {
-              "type": "media",
-              "variant": "Desktop right-edge 200px vertical photo strip, full height, one 13px caption line at the bottom; hidden under 1100px",
-              "emphasis": "quiet"
+              "type": "prose",
+              "source": "official-evidence"
             }
           ]
         },
@@ -366,33 +654,485 @@
           "children": [
             {
               "type": "group",
-              "span": 4,
+              "span": 7,
               "children": [
                 {
-                  "type": "steps",
-                  "source": "how-it-works"
+                  "type": "prose",
+                  "source": "false-positives"
                 }
               ]
             },
             {
               "type": "group",
-              "span": 4,
-              "children": [
-                {
-                  "type": "table",
-                  "source": "result",
-                  "mobilePresentation": "cards"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 4,
+              "span": 5,
               "children": [
                 {
                   "type": "media",
-                  "variant": "Image above, three limitations below",
-                  "source": "limitations"
+                  "variant": "photo square-cut to the column, caption at left edge",
+                  "source": "false-positives"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "prose",
+              "source": "our-methodology"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "faq",
+              "source": "faq"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/turnitin-ai-score-meaning/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "hero",
+                  "emphasis": "lead"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "prose",
+              "source": "what-the-percentage-means"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "prose",
+              "variant": "set as numbered honest-method steps, no humanizer recommenda",
+              "source": "lower-your-score-honestly"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "table",
+                  "variant": "band table with unconfirmed-status marks; labelled row cards",
+                  "source": "score-ranges"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "photo square-cut to the column",
+                  "source": "score-ranges"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "prose",
+              "source": "official-context"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "faq",
+              "source": "faq"
+            }
+          ]
+        },
+        {
+          "type": "actions",
+          "variant": "one line and one amber button into the free tool",
+          "span": 12
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/gptzero-vs-turnitin/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "hero",
+                  "emphasis": "lead"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "prose",
+              "variant": "honest two-sided verdict prose",
+              "source": "where-gptzero-stronger"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "table",
+              "variant": "two-column deciding-facts table, tabular figures; labelled r",
+              "source": "comparison-table"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "prose",
+              "source": "when-to-use-which"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "faq",
+              "source": "faq"
+            }
+          ]
+        },
+        {
+          "type": "actions",
+          "variant": "one line and one amber button into the free tool",
+          "span": 12
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "hero",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "form",
+                  "capability": "contact-message",
+                  "children": [
+                    {
+                      "type": "input",
+                      "label": "Your name",
+                      "name": "name",
+                      "required": true
+                    },
+                    {
+                      "type": "input",
+                      "label": "Your email",
+                      "name": "email",
+                      "required": true,
+                      "inputType": "email"
+                    },
+                    {
+                      "type": "textarea",
+                      "label": "Your message",
+                      "name": "message",
+                      "required": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-to-write-about"
+                },
+                {
+                  "type": "prose",
+                  "source": "what-we-cannot-help-with",
+                  "emphasis": "quiet"
+                },
+                {
+                  "type": "prose",
+                  "source": "how-to-write",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "hero"
+            },
+            {
+              "type": "prose",
+              "source": "free-check"
+            },
+            {
+              "type": "prose",
+              "source": "deep-scans"
+            },
+            {
+              "type": "prose",
+              "source": "contact-form"
+            },
+            {
+              "type": "prose",
+              "source": "no-accounts-no-tracking-sales"
+            },
+            {
+              "type": "prose",
+              "source": "your-rights"
+            },
+            {
+              "type": "prose",
+              "source": "changes"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "hero"
+            },
+            {
+              "type": "prose",
+              "source": "what-the-service-does"
+            },
+            {
+              "type": "prose",
+              "source": "estimates-not-verdicts"
+            },
+            {
+              "type": "prose",
+              "source": "independence"
+            },
+            {
+              "type": "prose",
+              "source": "acceptable-use"
+            },
+            {
+              "type": "prose",
+              "source": "subscriptions-and-payment"
+            },
+            {
+              "type": "prose",
+              "source": "liability"
+            },
+            {
+              "type": "prose",
+              "source": "changes"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "hero"
+            },
+            {
+              "type": "prose",
+              "source": "refund-policy"
+            },
+            {
+              "type": "prose",
+              "source": "how-to-cancel"
+            },
+            {
+              "type": "prose",
+              "source": "plans-covered"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "hero"
+            },
+            {
+              "type": "prose",
+              "source": "what-we-set"
+            },
+            {
+              "type": "prose",
+              "source": "clearing-cookies"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "one headline line and one sentence on the ink ground, left-a",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "tool",
+                  "variant": "one white paper card: paste box with live word count, amber",
+                  "capability": "on-device-ai-estimate"
                 }
               ]
             }
@@ -407,7 +1147,43 @@
               "children": [
                 {
                   "type": "prose",
-                  "variant": "Paired with the photo beside it",
+                  "source": "how-it-works"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "photo square-cut to the column, caption at its left edge",
+                  "source": "how-it-works"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "prose",
+              "variant": "set as a returned-paper margin note panel on a tone step",
+              "source": "limitations"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
                   "source": "privacy"
                 }
               ]
@@ -417,995 +1193,779 @@
               "span": 5,
               "children": [
                 {
-                  "type": "prose",
-                  "source": "not-affiliated",
-                  "emphasis": "quiet"
+                  "type": "media",
+                  "variant": "photo square-cut to the column",
+                  "source": "privacy"
                 }
               ]
             }
           ]
         },
         {
-          "type": "faq",
-          "source": "faq-intro"
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "faq",
+              "variant": "question 17px semibold, answer directly under, no divider li",
+              "source": "faq"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "prose",
+              "variant": "small-print independence note on a tone step",
+              "source": "not-affiliated",
+              "emphasis": "quiet"
+            }
+          ]
+        },
+        {
+          "type": "actions",
+          "variant": "one closing line and one amber button linking back to #tool",
+          "source": "start-now",
+          "span": 12
         },
         {
           "type": "footer"
         }
       ]
     }
-  },
-  "routeCompositions": {
-    "/pricing/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "Pricing header: h1 + one-line lede, below it the monthly/yearly toggle (monthly default) and a link to start the free check",
-            "emphasis": "lead"
-          },
-          {
-            "type": "cards",
-            "variant": "Three tiers side by side: Free / Pro monthly / Pro yearly; the yearly tier big figure is its $8.25 monthly equivalent, with the saving noted beside",
-            "source": "plans",
-            "motion": "Prices cross-fade over 160ms when the toggle switches"
-          },
-          {
-            "type": "table",
-            "variant": "Benefits table: row titles on the left, Free and Pro columns",
-            "source": "comparison",
-            "mobilePresentation": "cards"
-          },
-          {
-            "type": "prose",
-            "source": "cta",
-            "emphasis": "normal"
-          },
-          {
-            "type": "faq",
-            "source": "faq-intro"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "form",
-                    "variant": "Message card: message, email, send button and status line, with an amber rule down the card left edge",
-                    "capability": "contact-message",
-                    "children": [
-                      {
-                        "type": "textarea",
-                        "label": "Your message",
-                        "name": "message",
-                        "placeholder": "What you checked, the score you got, and what you expected.",
-                        "required": true
-                      },
-                      {
-                        "type": "input",
-                        "label": "The email address you paid or checked with",
-                        "name": "email",
-                        "placeholder": "you@university.edu",
-                        "required": true,
-                        "inputType": "email"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "cards",
-                    "source": "what-to-write"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "prose",
-            "source": "what-we-cannot-help-with",
-            "emphasis": "quiet"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/privacy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "free-estimate"
-          },
-          {
-            "type": "prose",
-            "source": "deep-scans"
-          },
-          {
-            "type": "prose",
-            "source": "what-is-stored"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/terms/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "prose",
-            "source": "the-service"
-          },
-          {
-            "type": "prose",
-            "source": "estimates"
-          },
-          {
-            "type": "prose",
-            "source": "acceptable-use"
-          },
-          {
-            "type": "prose",
-            "source": "subscriptions"
-          },
-          {
-            "type": "prose",
-            "source": "liability"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/refund/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
-            "type": "steps",
-            "source": "cancelling"
-          },
-          {
-            "type": "prose",
-            "source": "refunds"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav",
-            "variant": "Thin header: square brand mark + wordmark left, Home/Pricing/Contact grouped close",
-            "motion": "none"
-          },
-          {
-            "type": "group",
-            "variant": "First-screen stage: main column + desktop margin strip",
-            "children": [
-              {
-                "type": "hero",
-                "variant": "Left-aligned h1 + one-line lede, no kicker, no decorative image",
-                "emphasis": "lead",
-                "motion": "In the result state the headline drops to 34px and the lede folds away; 240ms transition"
-              },
-              {
-                "type": "tool",
-                "variant": "Proof card: paste box, count and hint, Clear and the single solid primary button; after a run the input folds into a one-line summary and the result appears in the same card",
-                "capability": "browser-ai-estimate",
-                "motion": "Gauge needle slides to the estimate over 360ms; flagged sentences fade in one by one (shown instantly under prefers-reduced-motion)"
-              },
-              {
-                "type": "media",
-                "variant": "Desktop right-edge 200px vertical photo strip, full height, one 13px caption line at the bottom; hidden under 1100px",
-                "emphasis": "quiet"
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 4,
-                "children": [
-                  {
-                    "type": "steps",
-                    "source": "how-it-works"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 4,
-                "children": [
-                  {
-                    "type": "table",
-                    "source": "result",
-                    "mobilePresentation": "cards"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 4,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "Image above, three limitations below",
-                    "source": "limitations"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "variant": "Paired with the photo beside it",
-                    "source": "privacy"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "not-affiliated",
-                    "emphasis": "quiet"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "faq",
-            "source": "faq-intro"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    }
-  },
+  }
+},
   "capabilities": [
-    {
-      "id": "contact-message",
-      "title": "Message the owner",
-      "summary": "The contact page message form: input is tidied (trim, collapse repeated spaces) and handed to the site contact form.",
-      "operation": "text-transform",
-      "params": {
-        "pipeline": [
-          "trim",
-          "collapse-whitespace"
-        ],
-        "sourceInput": "message"
-      },
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Messages are delivered only through this site contact form, never into any detection flow; the text is not used for training.",
-      "inputs": [
-        {
-          "id": "message",
-          "kind": "text",
-          "label": "Your message",
-          "required": true
-        },
-        {
-          "id": "email",
-          "kind": "text",
-          "label": "The email address you paid or checked with",
-          "required": true
-        }
+  {
+    "id": "contact-message",
+    "title": "Contact form",
+    "summary": "Sends a visitor message to the site owner through the contact page form.",
+    "operation": "text-transform",
+    "params": {
+      "pipeline": [
+        "trim",
+        "count"
       ],
-      "outputs": [
-        {
-          "kind": "text",
-          "label": "Message sent"
-        }
-      ],
-      "states": {
-        "idle": "Form ready; the status line shows the reply time.",
-        "working": "Sending; the button reads Sending…",
-        "success": "The status line reads: Your message was sent — the owner normally replies within a few days.",
-        "error": "The status line shows the reason and the next step (for example: check the email format and try again).",
-        "empty": "With an empty message the button refuses to submit and points at the message box."
-      },
-      "validation": [
-        {
-          "id": "message-required",
-          "rule": "message must not be blank after trimming",
-          "message": "Write your message first."
-        },
-        {
-          "id": "email-shape",
-          "rule": "email must contain @",
-          "message": "Add the email address you used, so a reply can reach you."
-        }
-      ],
-      "limits": {},
-      "telemetry": [
-        "contact-submit"
-      ]
-    }
-  ],
-  "toolSpecs": [
-    {
-      "id": "browser-ai-estimate",
-      "title": "Free estimate in your browser",
-      "jtbd": "Estimate, entirely in the visitor's browser, what share of pasted academic prose (up to 8,000 words) reads as AI-generated: return an estimated percentage, a low/medium/high band, and per-sentence highlights of the most AI-like sentences.",
-      "inputs": [
-        {
-          "id": "draft",
-          "kind": "text",
-          "label": "Paste your draft",
-          "placeholder": "Paste your essay, research paper or literature review here — up to 8,000 words.",
-          "required": true,
-          "multiline": true,
-          "typical": {
-            "kind": "text",
-            "profile": "1,000–4,000 words of student academic prose pasted from Word or Google Docs, up to 8,000 words"
-          }
-        }
-      ],
-      "output": {
-        "label": "Estimated AI score",
-        "description": "A percentage and a LOW/MEDIUM/HIGH band on a three-notch scale, then the most AI-like sentences quoted in full from the visitor's own text, each with a named pattern (stock transition, even rhythm, he"
-      },
-      "acceptance": [
-        {
-          "id": "formulaic-paragraph",
-          "given": {
-            "draft": "In today's rapidly evolving digital landscape, it is important to note that educational technology plays a pivotal role in shaping student outcomes. Furthermore, leveraging these powerful tools streamlines operations and fosters a holistic learning environment. Moreover, the multifaceted nature of digital pedagogy underscores the need for a comprehensive framework. In conclusion, stakeholders must delve into the intricate tapestry of innovation to unlock unprecedented potential."
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Estimated AI score"
-            },
-            {
-              "kind": "contains",
-              "value": "High"
-            },
-            {
-              "kind": "contains",
-              "value": "delve into the intricate tapestry"
-            }
-          ]
-        },
-        {
-          "id": "human-narrative",
-          "given": {
-            "draft": "I failed my first driving test. The instructor said nothing for the whole drive back, which was worse than any list of mistakes. I sat in the car park for twenty minutes afterwards, watching a boy on a bike circle a puddle. When I tried again in June, I passed, and I cried in the car before I even started the engine."
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Estimated AI score"
-            },
-            {
-              "kind": "contains",
-              "value": "%"
-            }
-          ]
-        },
-        {
-          "id": "short-text-warning",
-          "given": {
-            "draft": "The library closes at nine on Fridays, which is inconvenient for anyone finishing a lab report."
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "150 words"
-            },
-            {
-              "kind": "contains",
-              "value": "Estimated AI score"
-            }
-          ]
-        },
-        {
-          "id": "empty-draft",
-          "given": {
-            "draft": ""
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Paste your draft"
-            }
-          ],
-          "expectedState": "error"
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The estimate is computed by this site's own sentence-scoring code in the visitor's browser; the pasted text is never sent anywhere and nothing is stored."
+      "sourceInput": "message"
     },
-    {
-      "id": "pro-cloud-deep-scan",
-      "title": "Pro cloud deep scan",
-      "jtbd": "For signed-in Pro subscribers, run a cloud deep scan of up to 8,000 words and return per-paragraph risk scores, an interpretation guide, a stored report, after the server verifies subscription and remaining allowance.",
-      "inputs": [
-        {
-          "id": "draft",
-          "kind": "text",
-          "label": "Paste the document to deep scan",
-          "placeholder": "Paste up to 8,000 words — one document uses one deep scan.",
-          "required": true,
-          "multiline": true,
-          "typical": {
-            "kind": "text",
-            "profile": "a 1,000–8,000 word academic draft pasted from a word processor"
-          }
-        }
-      ],
-      "output": {
-        "label": "Deep scan report",
-        "description": "Per-paragraph risk scores with a written interpretation guide; a signed-in Pro subscriber's report is saved to the account. The panel states how many of the month's 100 deep scans remain and never recites the price.",
-        "formats": []
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The message goes to the site owner's contact inbox only.",
+    "inputs": [
+      {
+        "id": "name",
+        "kind": "text",
+        "label": "Your name",
+        "required": true
       },
-      "acceptance": [
-        {
-          "id": "subscriber-scan",
-          "given": {
-            "draft": "Paragraph one of a draft about urban drainage. Paragraph two of the same draft, with a citation."
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Paragraph"
-            }
-          ]
-        }
-      ],
-      "execution": "browser (free visitors) or server (signed-in Pro subscribers); never a visitor choice",
-      "privacy": "free lane: the text never leaves the tab; Pro lane: upload-ephemeral, text deleted after the report is saved",
-      "privacyNote": "The free deep scan runs entirely in the visitor's browser: the text is never uploaded and nothing is stored. A signed-in Pro subscriber's scan runs on this site's server over an encrypted connection, and the text is deleted once the report is saved.",
-      "routes": [
-        "/"
-      ]
-    }
-  ],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [],
-    "toolPromises": [
-      "Estimate, entirely in the visitor's browser, what share of pasted academic prose (up to 8,000 words) reads as AI-generated: return an estimated percentage, a low/medium/high band, and per-sentence highlights of the most AI-like sentences.",
-      "For signed-in Pro subscribers, run a cloud deep scan of up to 8,000 words and return per-paragraph risk scores, an interpretation guide, a stored report, after the server verifies subscription and remaining allowance."
+      {
+        "id": "email",
+        "kind": "text",
+        "label": "Your email",
+        "required": true
+      },
+      {
+        "id": "message",
+        "kind": "text",
+        "label": "Your message",
+        "required": true
+      }
     ],
-    "requiresAuth": true,
-    "requiresBilling": false
-  },
+    "outputs": [
+      {
+        "kind": "text",
+        "label": "Message sent confirmation"
+      }
+    ],
+    "states": {
+      "idle": "Form fields empty with a quiet Send message button",
+      "working": "Sending… on the button",
+      "success": "Status line confirming the message was sent",
+      "error": "One status line naming what to fix",
+      "empty": "No result yet"
+    },
+    "validation": [
+      {
+        "id": "email-shape",
+        "rule": "email must contain @",
+        "message": "Enter a valid email so we can reply."
+      }
+    ],
+    "limits": {
+      "maxInputBytes": 20000,
+      "notes": "One message per submission"
+    },
+    "telemetry": [
+      "contact-message-run"
+    ]
+  }
+],
+  "toolSpecs": [
+  {
+    "id": "on-device-ai-estimate",
+    "title": "AI Score Estimator",
+    "jtbd": "From text the visitor pastes, run an on-device classifier over every sentence and return an estimated AI-writing share plus a per-sentence AI-likelihood highlight, entirely in the browser; no text leaves the device.",
+    "inputs": [
+      {
+        "id": "source",
+        "kind": "text",
+        "label": "Paste your text",
+        "placeholder": "Paste your essay or draft here (at least a few sentences). Nothing leaves your device.",
+        "required": true,
+        "multiline": true,
+        "typical": {
+          "kind": "text",
+          "profile": "a 300-3,000 word essay pasted as plain text"
+        }
+      }
+    ],
+    "output": {
+      "label": "Estimated AI score with sentence highlights",
+      "description": "One large estimated AI-writing percentage with an uncertainty note, plus every sentence rendered with an amber highlight intensity by AI likelihood and the pattern name behind each flag."
+    },
+    "acceptance": [
+      {
+        "id": "human-text",
+        "given": {
+          "source": "The afternoon light moved slowly across the kitchen table while my grandmother told the same story she always told about the summer of 1962, and none of us minded hearing it again. She paused whenever the kettle boiled, and we waited, because the story kept."
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "%"
+          },
+          {
+            "kind": "contains",
+            "value": "AI score"
+          }
+        ]
+      },
+      {
+        "id": "ai-text",
+        "given": {
+          "source": "In today's rapidly evolving digital landscape, it is important to note that leveraging cutting-edge solutions is essential. Furthermore, organizations must streamline operations to unlock unprecedented value. In conclusion, embracing these transformative technologies will pave the way for future success in an increasingly competitive environment."
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "%"
+          },
+          {
+            "kind": "contains",
+            "value": "rapidly evolving"
+          }
+        ]
+      },
+      {
+        "id": "too-short",
+        "given": {
+          "source": "Hello world."
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "at least 150 words"
+          }
+        ],
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The classifier runs in the visitor's browser; the pasted text is never uploaded, stored or sent anywhere."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["From text the visitor pastes, run an on-device classifier over every sentence and return an estimated AI-writing share plus a per-sentence AI-likelihood highlight, entirely in the browser; no text leaves the device."],"requiresAuth":true,"requiresBilling":false},
   "publicSalesAllowed": false,
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
   "demandSelectionHash": "1085a5a938244f1f397190ec25f4fa9e8f47cc24e6103a6d8a1e207daea0ac5a",
   "assetPlan": [
-    {
-      "path": "/images/page-margin-marked-proof.png",
-      "subject": "A printed draft page marked up in the margin with a highlighter pen resting on it.",
-      "purpose": "",
-      "alt": "Amber highlighter strokes across two lines of a printed page, with the pen resting on the paper.",
-      "source": "https://images.pexels.com/photos/6958526/pexels-photo-6958526.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/person-using-a-blue-highlighter-pen-6958526/",
-      "license": "pexels-license",
-      "attribution": "kaboompics via Pexels",
-      "kind": "decorative",
-      "role": "hero-subject",
-      "route": "/",
-      "sectionId": null,
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "",
-      "shape": "tall rounded strip, 200px wide, 14px radius",
-      "caption": "Two lines of a printed draft, a highlighter run across them."
-    },
-    {
-      "path": "/images/how-it-works-paste.jpg",
-      "subject": "A student pasting a draft into a laptop at a desk strewn with notes.",
-      "purpose": "",
-      "alt": "A student at a desk with a laptop and a printed draft, hands on the keyboard.",
-      "source": "https://images.pexels.com/photos/9052125/pexels-photo-9052125.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/a-person-sitting-at-the-table-9052125/",
-      "license": "pexels-license",
-      "attribution": "SHVETS production via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "how-it-works",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Full width of the section's column, 16:10, corners at 14px, a 13px credit line below; no border, no shadow.",
-      "shape": "16:10 rounded rectangle"
-    },
-    {
-      "path": "/images/limits-false-positive.jpg",
-      "subject": "A page of handwritten notes and crossed-out lines beside a printed page.",
-      "purpose": "",
-      "alt": "Handwritten notes with crossed-out lines next to a printed page on a desk.",
-      "source": "https://images.pexels.com/photos/8386759/pexels-photo-8386759.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/blue-text-on-white-paper-8386759/",
-      "license": "pexels-license",
-      "attribution": "Tara Winstead via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "limitations",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Set at the top of the limitations block, 4:3, 14px corners, quiet and slightly dark, a 13px credit under it.",
-      "shape": "4:3 rounded rectangle"
-    },
-    {
-      "path": "/images/privacy-device-at-night.jpg",
-      "subject": "A laptop on a dark desk with its screen glowing, seen from the side.",
-      "purpose": "",
-      "alt": "A laptop glowing on a dark desk at night, seen from the side.",
-      "source": "https://images.pexels.com/photos/30555728/pexels-photo-30555728.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/sleek-modern-laptop-with-illuminated-keyboard-30555728/",
-      "license": "pexels-license",
-      "attribution": "Abdelrahman Ahmed via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "privacy",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Beside the privacy paragraph, 3:2, 14px corners, the screen's glow the only bright area; a 13px credit under it.",
-      "shape": "3:2 rounded rectangle"
-    },
-    {
-      "path": "/images/entities/result-score.svg",
-      "subject": "Estimated AI score",
-      "purpose": "",
-      "alt": "Estimated AI score",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "result-score",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/result-band.svg",
-      "subject": "Risk band",
-      "purpose": "",
-      "alt": "Risk band",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "result-band",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/result-sentences.svg",
-      "subject": "Highlighted sentences",
-      "purpose": "",
-      "alt": "Highlighted sentences",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "result-sentences",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/result-paragraphs.svg",
-      "subject": "Paragraph risk (Pro)",
-      "purpose": "",
-      "alt": "Paragraph risk (Pro)",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "result-paragraphs",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cmp-signin.svg",
-      "subject": "Sign-in",
-      "purpose": "",
-      "alt": "Sign-in",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-signin",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cmp-core.svg",
-      "subject": "Estimate, band and sentence highlights",
-      "purpose": "",
-      "alt": "Estimate, band and sentence highlights",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-core",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cmp-paragraph.svg",
-      "subject": "Per-paragraph risk scores and interpretation guide",
-      "purpose": "",
-      "alt": "Per-paragraph risk scores and interpretation guide",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-paragraph",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cmp-report.svg",
-      "subject": "Stored report for a Pro subscriber",
-      "purpose": "",
-      "alt": "Stored report for a Pro subscriber",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-report",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cmp-limit.svg",
-      "subject": "Document limit",
-      "purpose": "",
-      "alt": "Document limit",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-limit",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cmp-count.svg",
-      "subject": "How many checks a month",
-      "purpose": "",
-      "alt": "How many checks a month",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-count",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/study-together-homework.jpg",
-      "alt": "An adult sits beside a teenager writing in a notebook at a kitchen table, helping with homework.",
-      "source": "https://images.pexels.com/photos/3769981/pexels-photo-3769981.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/3769981/",
-      "license": "pexels-license",
-      "attribution": "via Pexels",
-      "kind": "decorative",
-      "role": "who-we-are",
-      "route": "/",
-      "sectionId": "who-we-are"
-    },
-    {
-      "path": "/images/student-behind-book-stack.jpg",
-      "alt": "A student's face hidden behind a tall stack of books at a desk.",
-      "source": "https://images.pexels.com/photos/261909/pexels-photo-261909.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/261909/",
-      "license": "pexels-license",
-      "attribution": "via Pexels",
-      "kind": "decorative",
-      "role": "contact-side",
-      "route": "/contact/",
-      "sectionId": "cannot-help"
-    },
-    {
-      "path": "/images/graduation-caps-celebration.jpg",
-      "alt": "Graduation caps thrown into the air at a commencement celebration.",
-      "source": "https://images.pexels.com/photos/267885/pexels-photo-267885.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/267885/",
-      "license": "pexels-license",
-      "attribution": "via Pexels",
-      "kind": "decorative",
-      "role": "compare-side",
-      "route": "/gptzero-vs-turnitin/",
-      "sectionId": "gptzero-stronger"
-    },
-    {
-      "path": "/images/library-shelves-books.jpg",
-      "alt": "Tall shelves of books in a library reading room.",
-      "source": "https://images.pexels.com/photos/256541/pexels-photo-256541.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/256541/",
-      "license": "pexels-license",
-      "attribution": "via Pexels",
-      "kind": "decorative",
-      "role": "gallery",
-      "route": null,
-      "sectionId": null
-    },
-    {
-      "path": "/images/student-laptop-notes.jpg",
-      "alt": "A student works at a laptop with handwritten notes beside it.",
-      "source": "https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/3769021/",
-      "license": "pexels-license",
-      "attribution": "via Pexels",
-      "kind": "decorative",
-      "role": "gallery",
-      "route": null,
-      "sectionId": null
-    },
-    {
-      "path": "/images/remote-lesson-desk.jpg",
-      "alt": "A desk set up for a remote lesson, with a laptop and notebooks.",
-      "source": "https://images.pexels.com/photos/4145153/pexels-photo-4145153.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/4145153/",
-      "license": "pexels-license",
-      "attribution": "via Pexels",
-      "kind": "decorative",
-      "role": "gallery",
-      "route": null,
-      "sectionId": null
-    },
-    {
-      "path": "/images/overhead-study-desk.jpg",
-      "alt": "Overhead view of a study desk with papers, a laptop and stationery.",
-      "source": "https://images.pexels.com/photos/4050320/pexels-photo-4050320.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/4050320/",
-      "license": "pexels-license",
-      "attribution": "via Pexels",
-      "kind": "decorative",
-      "role": "gallery",
-      "route": null,
-      "sectionId": null
-    },
-    {
-      "path": "/images/students-group-books.jpg",
-      "alt": "A group of students studying together around a table with books.",
-      "source": "https://images.pexels.com/photos/6238120/pexels-photo-6238120.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/6238120/",
-      "license": "pexels-license",
-      "attribution": "via Pexels",
-      "kind": "decorative",
-      "role": "gallery",
-      "route": null,
-      "sectionId": null
-    },
-    {
-      "path": "/images/document-handover-pen.jpg",
-      "alt": "A hand signing or handing over a printed document with a pen.",
-      "source": "https://images.pexels.com/photos/3760067/pexels-photo-3760067.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/3760067/",
-      "license": "pexels-license",
-      "attribution": "via Pexels",
-      "kind": "decorative",
-      "role": "gallery",
-      "route": null,
-      "sectionId": null
-    }
-  ],
-  "recipeCss": ":root{--background:#16203a;--surface:#1d2947;--surface-2:#243256;--field:#121a30;--text:#f3f1ea;--muted:#b9c2d6;--accent:#f5c04a;--accent-ink:#16203a;--line:#63779f;--flag:#ef7a68;--space-1:6px;--space-2:10px;--space-3:16px;--space-4:24px;--space-5:36px;--space-6:56px;--space-7:88px;--radius-card:18px;--radius-field:10px;--radius-pill:999px;--step-1:52px;--step-2:30px;--step-3:21px;--step-4:17px;--step-5:14px;--step-6:13px;--measure:72ch;--container:1200px;--font-heading:'Newsreader',Georgia,'Times New Roman',serif;--font-body:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}*{box-sizing:border-box}html{background:var(--background);color-scheme:dark}body{margin:0;background:var(--background);color:var(--text);font-family:var(--font-body);font-size:var(--step-4);line-height:1.6;-webkit-font-smoothing:antialiased}p,li{max-width:var(--measure);text-wrap:pretty}h1,h2,h3{margin:0;font-family:var(--font-heading);font-weight:600;letter-spacing:-0.02em;text-wrap:balance}h1{font-size:var(--step-1);line-height:1.04}h2{font-size:var(--step-2);line-height:1.14}h3{font-size:var(--step-3);line-height:1.22}a{color:var(--accent);text-underline-offset:3px}img{max-width:100%;height:auto;display:block}:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}.wrap{max-width:var(--container);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}.lede{font-size:var(--step-3);line-height:1.5;color:var(--muted);max-width:52ch}.small{font-size:var(--step-6);color:var(--muted)}.site-header{display:flex;align-items:center;gap:var(--space-3);padding-block:var(--space-3)}.site-header .links{display:flex;gap:var(--space-4);margin-inline-start:var(--space-4);font-size:var(--step-5)}.site-header .links a{color:var(--text);text-decoration:none}.site-header .links a:hover{color:var(--accent)}.site-header .account{margin-inline-start:auto;font-size:var(--step-5)}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;border-radius:var(--radius-field);background:var(--accent);color:var(--accent-ink);font-family:var(--font-body);font-size:var(--step-4);font-weight:600;cursor:pointer;transition:background 150ms var(--ease),transform 150ms var(--ease)}.btn:hover{background:#ffd469}.btn:active{background:#dda63a;transform:translateY(1px)}.btn[aria-disabled='true']{background:#a08a4d;color:#14181f;cursor:pointer}.btn-secondary{background:transparent;border:1.5px solid var(--line);color:var(--text)}.btn-secondary:hover{border-color:var(--accent);color:var(--accent);background:transparent}.btn-secondary:active{background:var(--surface-2)}.link-quiet{display:inline-flex;align-items:center;min-height:24px;color:var(--muted);text-decoration:underline;background:none;border:0;font:inherit;cursor:pointer}.link-quiet:hover{color:var(--text)}.link-quiet:active{color:var(--accent)}.proof{background:var(--surface);border-radius:var(--radius-card);padding:clamp(18px,2.4vw,28px)}.field{width:100%;min-height:168px;padding:14px 16px;background:var(--field);color:var(--text);border:1.5px solid var(--line);border-radius:var(--radius-field);font-family:var(--font-body);font-size:var(--step-4);line-height:1.55;resize:vertical}.field::placeholder{color:#9aa6bf}.field:hover{border-color:#7d90b6}.field:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-color:var(--accent)}.field:disabled{opacity:.6}.proof-tools{display:flex;align-items:center;gap:var(--space-3);margin-top:var(--space-3);flex-wrap:wrap}.proof-tools .count{font-size:var(--step-6);color:var(--muted);font-variant-numeric:tabular-nums}.proof-tools .btn{margin-inline-start:auto}.rail{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:320px}.rail span{height:8px;border-radius:var(--radius-pill);background:#2c3a60}.rail span.on{background:var(--accent)}.score{font-family:var(--font-heading);font-size:64px;line-height:1;font-variant-numeric:tabular-nums}.mark{background:linear-gradient(transparent 10%,rgba(245,192,74,.42) 10%,rgba(245,192,74,.42) 88%,transparent 88%);color:var(--text)}.sent{border-left:3px solid rgba(245,192,74,.55);padding-left:14px;margin-top:var(--space-3)}.pattern{display:block;margin-top:6px;font-size:var(--step-6);color:var(--accent)}.bar{height:8px;background:#2c3a60;border-radius:var(--radius-pill);overflow:hidden}.bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width 320ms var(--ease)}.margin-strip{width:200px;border-radius:14px;overflow:hidden;background:var(--surface-2)}.margin-strip img{width:100%;height:100%;object-fit:cover}@media (max-width:1099px){.margin-strip{display:none}}@media (max-width:899px){h1{font-size:34px}.score{font-size:48px}.field{min-height:132px}.proof-tools .btn{width:100%;margin-inline-start:0;min-height:52px}}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}",
+  {
+    "path": "/images/how-it-works-paste.jpg",
+    "subject": "A student in a white shirt writing in a notebook beside a laptop with sticky notes, mid-essay",
+    "purpose": "",
+    "alt": "A student working on an essay at a table with a laptop and sticky notes",
+    "source": "https://images.pexels.com/photos/9052125/pexels-photo-9052125.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/a-person-sitting-at-the-table-9052125/",
+    "license": "pexels-license",
+    "attribution": "SHVETS production via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "how-it-works",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Square-cut to the column with no frame or shadow, a 13px caption at the photo's left edge, sitting beside the how-it-works prose on the ink ground",
+    "caption": "The moment this tool is for: the draft is done, the deadline is close."
+  },
+  {
+    "path": "/images/privacy-device-at-night.jpg",
+    "subject": "A laptop keyboard and trackpad lit by screen glow in a dark room at night",
+    "purpose": "",
+    "alt": "A laptop in a dark room lit only by the screen's glow",
+    "source": "https://images.pexels.com/photos/30555728/pexels-photo-30555728.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/sleek-modern-laptop-with-illuminated-keyboard-30555728/",
+    "license": "pexels-license",
+    "attribution": "Abdelrahman Ahmed via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "privacy",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Square-cut to the column on the ink ground so the photograph's night light merges with the page's own dark plane",
+    "caption": "The check runs here — on your machine, at whatever hour you finish."
+  },
+  {
+    "path": "/images/limits-false-positive.jpg",
+    "subject": "A lined sheet with handwritten blue text and surrounding notes",
+    "purpose": "",
+    "alt": "Handwritten blue text on lined paper with notes around it",
+    "source": "https://images.pexels.com/photos/8386759/pexels-photo-8386759.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/blue-text-on-white-paper-8386759/",
+    "license": "pexels-license",
+    "attribution": "Tara Winstead via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/turnitin-ai-detector-accuracy/",
+    "sectionId": "false-positives",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Square-cut beside the false-positives prose with a 13px caption at the photo's left edge",
+    "caption": "Handwriting like this is what false positives catch."
+  },
+  {
+    "path": "/images/page-margin-marked-proof.png",
+    "subject": "A hand holding a teal highlighter over an open printed page of dense text",
+    "purpose": "",
+    "alt": "A hand highlighting a passage on a printed page with a teal marker",
+    "source": "https://images.pexels.com/photos/6958526/pexels-photo-6958526.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/person-using-a-blue-highlighter-pen-6958526/",
+    "license": "pexels-license",
+    "attribution": "kaboompics via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/turnitin-ai-score-meaning/",
+    "sectionId": "score-ranges",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Square-cut beside the band table; its teal marker sits inside the page's marker-motif family without competing with the amber",
+    "caption": "Reading a score is marking a page: ranges, not verdicts."
+  },
+  {
+    "path": "/images/entities/free-whole-text-score.svg",
+    "subject": "Estimated AI score for the whole text",
+    "purpose": "",
+    "alt": "Estimated AI score for the whole text",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "free-whole-text-score",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/free-sentence-highlights.svg",
+    "subject": "Per-sentence likelihood highlights",
+    "purpose": "",
+    "alt": "Per-sentence likelihood highlights",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "free-sentence-highlights",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/free-on-device.svg",
+    "subject": "Runs on your device, text never uploaded",
+    "purpose": "",
+    "alt": "Runs on your device, text never uploaded",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "free-on-device",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/deep-scan-cloud.svg",
+    "subject": "Stronger cloud model, longer documents",
+    "purpose": "",
+    "alt": "Stronger cloud model, longer documents",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "deep-scan-cloud",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/monthly-price.svg",
+    "subject": "Monthly price",
+    "purpose": "",
+    "alt": "Monthly price",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Monthly price",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cloud-deep-scans-per-month.svg",
+    "subject": "Cloud deep scans per month",
+    "purpose": "",
+    "alt": "Cloud deep scans per month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Cloud deep scans per month",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/on-device-checks.svg",
+    "subject": "On-device checks",
+    "purpose": "",
+    "alt": "On-device checks",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "On-device checks",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/where-your-text-goes.svg",
+    "subject": "Where your text goes",
+    "purpose": "",
+    "alt": "Where your text goes",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Where your text goes",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/account.svg",
+    "subject": "Account",
+    "purpose": "",
+    "alt": "Account",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Account",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/claim-doc-fp-under-1pct.svg",
+    "subject": "Document-level false positive rate below 1%",
+    "purpose": "",
+    "alt": "Document-level false positive rate below 1%",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "claim-doc-fp-under-1pct",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/claim-accuracy-first.svg",
+    "subject": "Turnitin says it focuses on accuracy first: when it flags AI writing, it reports being very sure",
+    "purpose": "",
+    "alt": "Turnitin says it focuses on accuracy first: when it flags AI writing, it reports being very sure",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "claim-accuracy-first",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/claim-independent-high-accuracy.svg",
+    "subject": "An independent study cited by Turnitin found its AI writing detector achieved very high accuracy",
+    "purpose": "",
+    "alt": "An independent study cited by Turnitin found its AI writing detector achieved very high accuracy",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "claim-independent-high-accuracy",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/claim-product-purpose.svg",
+    "subject": "Turnitin's detector is sold to educators to estimate how much of a submission is likely AI-generated, alongside similarity checking",
+    "purpose": "",
+    "alt": "Turnitin's detector is sold to educators to estimate how much of a submission is likely AI-generated, alongside similarity checking",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "claim-product-purpose",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/claim-press-skepticism.svg",
+    "subject": "National reporting has questioned whether AI writing can be reliably detected at all, a concern for teachers and students alike",
+    "purpose": "",
+    "alt": "National reporting has questioned whether AI writing can be reliably detected at all, a concern for teachers and students alike",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "claim-press-skepticism",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/band-0.svg",
+    "subject": "0%",
+    "purpose": "",
+    "alt": "0%",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "band-0",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/band-low.svg",
+    "subject": "1–19%",
+    "purpose": "",
+    "alt": "1–19%",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "band-low",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/band-mid.svg",
+    "subject": "20–49%",
+    "purpose": "",
+    "alt": "20–49%",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "band-mid",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/band-high.svg",
+    "subject": "50–79%",
+    "purpose": "",
+    "alt": "50–79%",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "band-high",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/band-top.svg",
+    "subject": "80–100%",
+    "purpose": "",
+    "alt": "80–100%",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "band-top",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/who-can-use.svg",
+    "subject": "Who can use it",
+    "purpose": "",
+    "alt": "Who can use it",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "who-can-use",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing.svg",
+    "subject": "Price",
+    "purpose": "",
+    "alt": "Price",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/privacy.svg",
+    "subject": "Where your text goes",
+    "purpose": "",
+    "alt": "Where your text goes",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "privacy",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/output.svg",
+    "subject": "Output",
+    "purpose": "",
+    "alt": "Output",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "output",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/best-for.svg",
+    "subject": "Best for",
+    "purpose": "",
+    "alt": "Best for",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "best-for",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#131C2A;--surface:#F6F1E4;--surface-alt:#E9E2CF;--text:#EDF1F5;--text-dim:#B9C1CE;--ink:#1C2433;--ink-soft:#43506B;--accent:#F2B33D;--accent-deep:#DD9C1E;--accent-press:#C7891A;--on-accent:#1C2433;--mark:rgba(242,179,61,.32);--radius:14px;--radius-small:10px;--line:#5F6B7E;--line-soft:#B9B29C;}\nbody{background:var(--background);color:var(--text);font-family:'Public Sans',system-ui,sans-serif;line-height:1.6;font-size:16px;}\nh1,h2,h3{font-family:'Bitter',Georgia,serif;font-weight:600;letter-spacing:-0.01em;}\n::selection{background:var(--accent);color:var(--on-accent);}\n \n \n.ss-primary{background:var(--accent);color:var(--on-accent);border:2px solid var(--ink);border-radius:10px;min-height:48px;padding:0 24px;font-weight:600;font-size:16px;cursor:pointer;transition:background 160ms cubic-bezier(0.3,0,0.2,1),transform 120ms;}\n.ss-primary:hover{background:var(--accent-deep);}\n.ss-primary:active{background:var(--accent-press);transform:translateY(2px);}\n.ss-primary:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}\n.ss-primary[aria-disabled='true']{filter:saturate(.45) brightness(.72);cursor:not-allowed;transform:none;border-color:#4A5468;}\n \n.ss-link{background:none;border:none;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;font-size:15px;padding:12px 4px;cursor:pointer;transition:color 160ms,background 160ms;}\n.ss-link:hover{color:var(--ink);background:var(--surface-alt);}\n.ss-link:active{color:var(--ink);background:#DDD5BE;}\n.ss-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}\n \n.ss-field-control{background:#FFFFFF;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;min-height:48px;padding:12px 14px;font:inherit;font-size:16px;width:100%;box-sizing:border-box;}\n.ss-field-control:hover{border-color:#3D4859;}\n.ss-field-control:focus-visible{outline:none;border-color:var(--accent-deep);box-shadow:0 0 0 2px rgba(221,156,30,.4);}\nselect.ss-field-control{appearance:none;padding-right:36px;background-image:none;}\ninput[type=range].ss-field-control{appearance:none;height:6px;border-radius:3px;background:#C9C2AE;border:none;padding:0;min-height:0;}input[type=range].ss-field-control::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;background:var(--accent);border:2px solid var(--ink);}\ninput[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;height:18px;}\n \n.ss-drop{border:1.5px dashed var(--line);border-radius:14px;background:#FFFFFF;color:var(--ink);padding:28px 20px;text-align:center;transition:border-color 160ms;}\n.ss-drop:hover,.ss-drop.is-dragover{border-color:var(--accent-deep);border-style:solid;}\n \n@keyframes result-in{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}\nhtml[data-state='result'] .ss-result{display:block;animation:result-in 240ms cubic-bezier(0.3,0,0.2,1);}\n@media (prefers-reduced-motion:reduce){html[data-state='result'] .ss-result{animation:none;}}\n \n.ss-alert{background:#F4DFAE;color:var(--ink);border:2px solid var(--accent-press);border-radius:10px;padding:14px 16px;font-size:15px;margin-top:16px;}\n \n.ss-tool{background:var(--surface);color:var(--ink);border-radius:14px;padding:26px;}\n.ss-tool-note{font-size:14px;color:var(--ink-soft);} .ss-legend{font-size:14px;color:var(--ink-soft);}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "contact-message",
-      "browser-ai-estimate",
-      "pro-cloud-deep-scan"
-    ],
-    "authE2E": false,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Newsreader:wght@400;700&display=swap"
+  "executableCapabilityIds": [
+    "contact-message",
+    "on-device-ai-estimate"
   ],
-  "ogImage": "/images/page-margin-marked-proof.png",
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Bitter:wght@400;700&display=swap"],
+  "ogImage": "/images/privacy-device-at-night.jpg",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-    {
-      "title": "Product",
-      "links": [
-        {
-          "label": "Free AI check",
-          "href": "/"
-        },
-        {
-          "label": "Pricing",
-          "href": "/pricing/"
-        },
-        {
-          "label": "GPTZero vs Turnitin",
-          "href": "/gptzero-vs-turnitin/"
-        },
-        {
-          "label": "Accuracy",
-          "href": "/turnitin-ai-detector-accuracy/"
-        },
-        {
-          "label": "AI Score Meaning",
-          "href": "/turnitin-ai-score-meaning/"
-        }
-      ]
-    },
-    {
-      "title": "Support",
-      "links": [
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        },
-        {
-          "label": "Refund Policy",
-          "href": "/refund/"
-        }
-      ]
-    },
-    {
-      "title": "Legal",
-      "links": [
-        {
-          "label": "Privacy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms",
-          "href": "/terms/"
-        }
-      ]
-    }
-  ],
-  "footerNote": "Turnitin AI Detector is an independent site run by its owner. It is not affiliated with, endorsed by or connected to Turnitin, LLC, and every score it shows is an estimate, not proof of AI writing.",
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "payment_platform"
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "AI Detector",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "GPTZero vs Turnitin",
+        "href": "/gptzero-vs-turnitin/"
+      }
     ]
   },
-  "analyticsTags": {
-    "ga4": "G-LD2PD17M2T"
+  {
+    "title": "Guides",
+    "links": [
+      {
+        "label": "AI Score Meaning",
+        "href": "/turnitin-ai-score-meaning/"
+      },
+      {
+        "label": "Accuracy",
+        "href": "/turnitin-ai-detector-accuracy/"
+      }
+    ]
+  },
+  {
+    "title": "Trust",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Refunds",
+        "href": "/refund/"
+      },
+      {
+        "label": "Cookie Policy",
+        "href": "/cookies/"
+      }
+    ]
   }
+],
+  "footerNote": "Turnitin AI Detector is an independent site run by its owner. It is not affiliated with, endorsed by or connected to Turnitin LLC, and its scores are estimates, never official Turnitin results or academic advice."
 }

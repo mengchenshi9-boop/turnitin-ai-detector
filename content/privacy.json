@@ -1,43 +1,57 @@
 {
-  "title": "Privacy Policy — Turnitin AI Detector",
-  "description": "The free estimate and the free deep scan keep your text on your device. Here is exactly what this site collects, what it stores, and how to have anything deleted.",
-  "h1": "Privacy policy",
-  "heroText": "Turnitin AI Detector collects as little as possible: the free estimate and the free deep scan run entirely on your device, and nothing you paste is sent anywhere. This page says exactly what that means.",
-  "ctas": [],
+  "title": "Privacy Policy – Turnitin AI Detector",
+  "description": "What the free browser check, a paid deep scan and the contact form each send where, and what we never do with it.",
+  "h1": "Privacy Policy",
+  "heroText": "The short version: the free AI score check runs entirely in your browser, so your text never leaves your device. Only a paid deep scan sends your text to this site's server, because the scan runs there. This page explains each case.",
+  "ctas": [
+    {
+      "label": "Back to the free check",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "free-estimate",
-      "title": "The free estimate",
-      "body": "The free ai checker runs entirely in your browser. Text you paste for an ai detection estimate is analysed on your device and is not sent to any server, logged, or stored by this site."
+      "id": "free-check",
+      "title": "The free check",
+      "body": "When you paste text into the free check, a classifier runs on your own device inside your browser. The text is not uploaded, not stored and not seen by anyone but you, and closing the tab is all it takes to erase it.",
+      "image": {
+        "src": "/images/privacy-device-at-night.jpg",
+        "alt": "A laptop keyboard lit at night, the only place the free check runs",
+        "credit": "Abdelrahman Ahmed via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/sleek-modern-laptop-with-illuminated-keyboard-30555728/"
+      }
     },
     {
       "id": "deep-scans",
-      "title": "Deep scans and accounts",
-      "body": "A deep scan runs free on this site and, like the estimate, runs entirely in your browser: the text you paste is analysed on your device and never sent to this site's server. A Pro deep scan that runs on our servers is planned for launch; until sign-in and payments are connected there is no subscription and no paid tier."
+      "title": "Paid deep scans",
+      "body": "A Pro or Scholar deep scan is processed on this site's server, so the text you paste travels to that server and is processed there to produce the scan. No deep scan input is used for marketing, and it is not sold or shared with advertisers."
     },
     {
-      "id": "what-is-stored",
-      "title": "What is stored",
-      "body": "Once Pro opens: your email address from checkout, your subscription status and remaining monthly scan allowance, and the reports your scans produced, so you can reopen them from your account. Today the site stores only the messages you send through the contact form.",
-      "items": [
-        {
-          "title": "Payment details",
-          "body": "Payments are handled by our payment provider. This site never sees or stores your card number."
-        },
-        {
-          "title": "Deletion",
-          "body": "Once Pro opens, ask through the contact form from your subscription's email address and your stored reports and account data are deleted. Today, ask through the contact form and your messages are deleted — just send the request from the same address."
-        },
-        {
-          "title": "Changes",
-          "body": "If this policy changes in a way that matters to subscribers, the updated version appears on this page with a new date."
-        }
-      ]
+      "id": "contact-form",
+      "title": "The contact form",
+      "body": "A message through the contact form reaches the owner, together with the address you give so a reply is possible. Messages are kept only long enough to answer them and act on the request."
+    },
+    {
+      "id": "no-accounts-no-tracking-sales",
+      "title": "No accounts, no data sales",
+      "body": "The free check needs no account and asks for no personal information. This site does not sell personal data and does not run advertising networks over the tool."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights",
+      "body": "You can ask what data is held about a purchase, ask for it to be corrected or deleted, or withdraw consent to further contact, through the contact form. Requests are handled by the owner directly."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If the way the site handles data changes, this page is updated with the new practice before it takes effect, and the date below reflects the current version."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "dateModified": "2026-11-28"
+    "name": "Privacy Policy – Turnitin AI Detector",
+    "inLanguage": "en"
   }
 }

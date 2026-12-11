@@ -1,85 +1,70 @@
 {
-  "title": "Refund Policy — Turnitin AI Detector",
-  "description": "Refund Policy for Turnitin AI Detector: data practices, commitments, and how to reach the operator.",
-  "h1": "Refund Policy",
-  "heroText": "This page states the refund policy for Turnitin AI Detector. Practices change only after this page is updated.",
-  "ctas": [],
+  "title": "Refunds and Cancellations – Turnitin AI Detector",
+  "description": "How to cancel a Turnitin AI Detector plan and when a charge can be refunded: the terms for Pro and Scholar, and how to reach the owner through the contact form.",
+  "h1": "Refunds and Cancellations",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Contact the owner about a refund",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "billing-cycle-and-renewal",
-      "title": "Billing Cycle And Renewal",
-      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout.",
+      "id": "refund-policy",
+      "title": "When you can get a refund",
+      "body": "Plans are month-to-month or year-to-year, and you can cancel at any time. If a charge does not match what you expected, ask for a refund within 14 days of that charge and the unused period is returned.",
       "items": [
         {
-          "title": "Billed in advance",
-          "body": "A subscription is billed in advance for the period you choose and renews until you cancel."
+          "title": "First charge",
+          "body": "If you bought Pro or Scholar and found within 14 days that the deep scans do not fit your work, write through the contact form and the full amount is refunded. No explanation is required and your account is closed on request."
         },
         {
-          "title": "Cancel anytime",
-          "body": "You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid."
+          "title": "Renewal charge",
+          "body": "A renewal can be refunded within 14 days if you have not used any deep scans in that new period. Once scans are used, the period is treated as delivered and is not refunded."
         },
         {
-          "title": "Refunds",
-          "body": "Within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it."
-        },
-        {
-          "title": "If the fault is ours",
-          "body": "A fault of ours that keeps a paid feature from working is refunded in proportion."
-        },
-        {
-          "title": "Your rights",
-          "body": "Nothing here limits the rights you have under the consumer law of where you live."
+          "title": "How refunds are paid",
+          "body": "Refunds go back to the card you paid with, through the same checkout provider that took the payment. Banks take a few days to show them."
         }
       ]
     },
     {
-      "id": "cancellation-method",
-      "title": "Cancellation Method",
-      "body": "Cancelling is one step: open the payment provider's portal from your account page, confirm the cancellation there, and it is done — no extra confirmation screens and no support ticket.",
+      "id": "how-to-cancel",
+      "title": "How to cancel",
+      "body": "Cancel from your account page and the plan stops renewing at the end of the period you paid for. Deep scans left in the current month stay usable until that day.",
       "items": [
         {
-          "title": "When your access ends",
-          "body": "The portal shows the date your access ends: you keep the rest of the period you have paid for, including any deep scans left in your allowance, and no further charge is made."
-        },
-        {
-          "title": "If it takes effect immediately",
-          "body": "If the portal reports that the cancellation takes effect immediately, no time already billed is refunded."
-        },
-        {
-          "title": "If the portal will not let you cancel",
-          "body": "If the portal will not let you cancel for any reason, ask through the contact form and the operator cancels it for you and confirms by email."
+          "title": "What cancellation does",
+          "body": "Your plan stays active until the paid period ends, then it does not renew. Nothing is deleted at cancellation; the site never stored your pasted text in the first place, because the free check runs on your own device."
         }
       ]
     },
     {
-      "id": "refund-window-and-eligibility",
-      "title": "Refund Window And Eligibility",
-      "body": "A charge is refunded in full within 14 days of the payment when the allowance it covers has not been used — no deep scan has been run against it.",
-      "steps": [
+      "id": "plans-covered",
+      "title": "Which plans this covers",
+      "body": "These terms cover the two paid plans, Pro and Scholar, and their monthly and yearly versions. Their prices and monthly deep scan allowances are listed on the [pricing page](/pricing/).",
+      "items": [
         {
-          "title": "Ask through the contact form",
-          "body": "Give the email the purchase was made with and the date of the charge."
+          "title": "The free check",
+          "body": "The free ai checker on the home page costs nothing and has no subscription, so there is nothing to refund for it. Checking your draft before you submit is always free on your own device."
         },
         {
-          "title": "We check the record",
-          "body": "The refund is due unless the allowance has been used, more than 14 days have passed, or the charge covers time already billed on a subscription cancelled at the end of its period — except where the law of where you live requires it."
-        },
-        {
-          "title": "The refund goes back the same way",
-          "body": "Issued through the payment provider, to the original payment method. A fault of ours that keeps a paid feature from working is refunded in proportion at any point in the paid period."
+          "title": "Not affiliated with Turnitin",
+          "body": "Turnitin AI Detector is an independent site run by its owner, with no connection to Turnitin, LLC. Paying here does not create any account or standing with Turnitin, and results from this site are estimates you use to strengthen honest work and academic integrity, not a verdict from any institution."
         }
       ]
-    },
-    {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund Policy",
-    "dateModified": "2026-11-28"
+    "name": "Refunds and Cancellations",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Turnitin AI Detector",
+      "url": "https://site.example/"
+    }
   }
 }

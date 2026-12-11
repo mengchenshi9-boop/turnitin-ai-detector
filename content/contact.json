@@ -1,54 +1,65 @@
 {
   "title": "Contact Turnitin AI Detector",
-  "description": "Questions about an AI detection estimate, a possible false positive, or a Pro subscription? Use the contact form and tell us what you checked and what you expected.",
-  "h1": "Contact us",
-  "heroText": "Messages go straight to the owner — one person runs this site. Write about an estimate, a subscription, or your data; replies usually come within a few days.",
+  "description": "Write to the site's owner through the message form: a result that looks wrong, a missing feature, a billing question or a privacy request.",
+  "h1": "Contact Turnitin AI Detector",
+  "heroText": "This site is run by one person, and messages reach that owner directly through the form on this page. Tell us what you were checking and what went wrong or what you need, and you will get a reply on the address you give in the form.",
   "ctas": [
     {
-      "label": "Read the refund policy",
-      "href": "/refund/",
-      "primary": false
+      "label": "Back to the free check",
+      "href": "/",
+      "primary": true
     }
   ],
   "sections": [
     {
-      "id": "what-to-write",
-      "title": "What to write about",
-      "body": "One message per subject, with the details listed for that kind of message. The more specific you are, the faster a result can be checked or a question answered.",
+      "id": "what-to-write-about",
+      "title": "What you can write about",
+      "body": "Every message lands with the owner, who answers them in the order they arrive.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Tell us the text you pasted, the AI detection estimate you got, and what you expected instead. If you believe a sentence was highlighted wrongly, paste that sentence too. False positives are the most useful feedback this site gets."
+          "body": "Include the text you pasted (or a short sample of it), the score you got, and the score or result you expected. The free check runs a real classifier, and reproducible examples are how wrong estimates get fixed."
         },
         {
-          "title": "A subscription or billing question",
-          "body": "Include the email address you used at checkout and roughly when the charge happened. Questions about what a Pro plan covers are answered on the pricing page."
+          "title": "A missing feature or a suggestion",
+          "body": "Say what you were trying to do and where the site fell short. Feature requests go into the owner's queue and shape what ships next."
         },
         {
-          "title": "Privacy or deletion requests",
-          "body": "Say which email address your subscription is under and what you want deleted — the stored deep scan reports, the account, or both."
+          "title": "A billing question",
+          "body": "For questions about a Pro or Scholar subscription, include the email address you paid with and roughly when the charge happened, so the payment can be found. Refund terms are on the [refunds page](/refund/)."
         },
         {
-          "title": "A missing feature or correction",
-          "body": "Describe what you tried to do and what you expected. Feature ideas are read, but nothing is promised in a reply."
+          "title": "A privacy or deletion request",
+          "body": "If you bought a deep scan and want the input you sent deleted, include the email address on the purchase. The [privacy policy](/privacy/) explains what each kind of use sends where."
         }
       ]
     },
     {
       "id": "what-we-cannot-help-with",
-      "title": "Questions about Turnitin itself",
-      "body": "Turnitin AI Detector is an independent site. It is not affiliated with Turnitin, and its free ai checker runs a statistical ai writing detection estimate in your browser — it has no access to Turnitin's own reports, grades, or similarity results.",
+      "title": "What this site cannot help with",
+      "body": "One honest boundary, said once: this site has no connection to Turnitin, the company.",
       "items": [
         {
-          "title": "",
-          "body": "We cannot read your Turnitin report, explain a score your school received, or intervene in an academic misconduct case. An essay checker can only see patterns, not intent; ask your instructor or institution."
+          "title": "Turnitin's own reports and decisions",
+          "body": "We cannot see, retrieve, explain or appeal a report your school generated in Turnitin, and we cannot influence an academic misconduct process. Contact your instructor or institution directly for anything on your official record."
+        },
+        {
+          "title": "Guarantees about a score",
+          "body": "Every score here is an estimate from a classifier, and no check on this site predicts what your school's Turnitin report will say. We do not offer humanizing or rewriting services."
         }
       ]
+    },
+    {
+      "id": "how-to-write",
+      "title": "How to write so it can be acted on",
+      "body": "One subject per message, with the details listed above. A message that names the page, the input and the expected result can usually be answered in the first reply; a message that only says the tool is broken cannot."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "dateModified": "2026-11-28"
+    "name": "Contact Turnitin AI Detector",
+    "description": "Message the owner of Turnitin AI Detector about a wrong result, a feature request, a billing question or a privacy request.",
+    "inLanguage": "en"
   }
 }

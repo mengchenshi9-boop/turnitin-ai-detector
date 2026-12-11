@@ -137,23 +137,11 @@ export type ToolSpec = {
   privacyNote: string;
 };
 
-/** The owner's analytics tags. Each vendor loads only when its key is
- * present (components/site/AnalyticsTags.tsx, production build only).
- * Shipsite keeps this current from the owner's settings. */
-export type AnalyticsTags = {
-  ga4?: string;
-  clarity?: string;
-  gtm?: string;
-  cloudflare?: string;
-  plausible?: { src: string; domain: string };
-};
-
 export type SiteConfig = {
   title: string;
   description: string;
   brandName: string;
   domain: string;
-  analyticsTags?: AnalyticsTags;
   language: string;
   /** Secondary languages under `/{code}/`; absent or [] renders the exact
    * single-language site with no alternate markup at all. */
@@ -211,6 +199,8 @@ export type SiteConfig = {
   footerNote?: string | null;
   /** The site's own domain mailbox (hello@domain), set at build once it is live; null before launch. */
   contactEmail?: string | null;
+  /** Search Console HTML-meta content. The home page emits it; absent when the site has none. */
+  googleSiteVerification?: string | null;
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;
@@ -369,7 +359,7 @@ export function ogLocaleFor(code: string, override?: string): string {
   return OG_LOCALE_BY_LANGUAGE[language] ?? `${language}_${language.toUpperCase()}`;
 }
 
-const LANGUAGE_LABELS: Record<string, string> = { en: "English", zh: "Chinese (Simplified)", es: "Español", ja: "Japanese", de: "Deutsch", pt: "Português" };
+const LANGUAGE_LABELS: Record<string, string> = { en: "English", zh: "中文", es: "Español", ja: "日本語", de: "Deutsch", pt: "Português" };
 
 /** Self-named label for the primary language (locales carry their own). */
 export function languageLabel(code: string): string {

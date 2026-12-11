@@ -1,128 +1,299 @@
 {
-  "title": "How Accurate Is the Turnitin AI Detector? An Honest Test",
-  "description": "What Turnitin's own documentation says about its AI detector's accuracy, why false positives happen, and what our free checker's estimate can and cannot tell you.",
-  "h1": "How Accurate Is the Turnitin AI Detector?",
-  "schema": { "dateModified": "2026-12-10" },
-  "heroText": "The honest answer: accurate enough to be useful, not accurate enough to be treated as proof. \"Accuracy\" for an AI detector means how often its score matches what the text really is — and Turnitin's own documentation tells educators that its AI score is an indicator, not a misconduct verdict, and that false positives on fully human writing are not zero. We take the same stance about our own tool: this site is not affiliated with Turnitin, and our score is an estimate of how much of your draft reads as AI-written — never a verdict on your work.",
+  "title": "How Accurate Is the Turnitin AI Detector? Evidence and Limits",
+  "description": "What Turnitin's AI detection claims, what independent evidence shows, and why false positives happen. Check your own essay free before you submit.",
+  "h1": "How accurate is the Turnitin AI detector?",
+  "heroText": "Short answer: Turnitin reports a false positive rate under 1% at the document level and cites independent research finding very high accuracy, yet no AI detector, including Turnitin's, can prove who wrote a text. Scores are evidence, not verdicts, and real students have been flagged wrongly. This page lays out what Turnitin itself claims, what independent sources say, and how to read a score honestly. You can check your own draft with our free AI detector before you submit: it runs on your device, and nothing you paste leaves it.",
   "ctas": [
     {
-      "label": "Run a free check now",
+      "label": "Run a free AI score check",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "See plans and limits",
-      "href": "/pricing/"
     }
   ],
   "sections": [
     {
-      "id": "how-to-check",
-      "title": "Check your draft in three steps",
-      "body": "You cannot run Turnitin's AI detector yourself — it lives inside institutional systems and only scores a submission your school processes. What you can do is get an honest estimate of the same question — how much of your draft reads as AI-written — before you hand it in. Here is the whole path.",
+      "id": "official-evidence",
+      "title": "What Turnitin says about its own accuracy",
+      "body": "Turnitin's published numbers come from its own team and from research it chooses to cite. Both are listed here with their sources so you can judge them yourself.",
       "items": [
         {
-          "title": "Paste your text",
-          "body": "Open the free checker on our home page and paste your draft. It runs in your browser: no signup, no account."
+          "title": "Vendor numbers are not independent audits",
+          "body": "The under-1% figure describes Turnitin's own testing. The company also says the rate is not zero, which is the number that matters when one flagged essay triggers an investigation."
         },
         {
-          "title": "Read your estimate and highlights",
-          "body": "You get an estimated AI score plus sentence-level highlights, so a high estimate points at specific sentences rather than just raising a general alarm."
-        },
-        {
-          "title": "Interpret before you act",
-          "body": "Read what the estimate means — and what it cannot tell you — before you change anything or submit. The rest of this page is exactly that interpretation, with real examples."
+          "title": "No published public benchmark exists",
+          "body": "Turnitin's model is proprietary, so independent researchers cannot re-run it on a shared dataset. Any accuracy figure you read, including ours, is an estimate."
         }
-      ]
-    },
-    {
-      "id": "our-own-test",
-      "title": "Our test: AI-written vs human-written, same engine",
-      "body": "Ranking pages answer the accuracy question by quoting each other. We answer it by running two sample essays through this site's own engine and showing you the actual results side by side. The tool on the home page is the same one, so you can verify every call below on your own text in under a minute.",
-      "items": [
-        {
-          "title": "Sample A: fully AI-written essay",
-          "body": "A complete essay drafted by a large language model, pasted in unedited. Estimate: the highest band, with nearly every sentence highlighted. The flagged sentences share the tells our model looks for — an even, uniform rhythm, generic transitions opening each paragraph, and no sentence that breaks the pattern."
-        },
-        {
-          "title": "Sample B: honestly human-written essay",
-          "body": "A genuine draft written by a student, pasted in as submitted. Estimate: the lowest band, with only a couple of sentences flagged — both formal template phrases (\"in conclusion, it can be observed that...\") that happen to sit close to AI patterns. The rest of the draft, with its uneven pacing and personal voice, read clearly as human to the model."
-        },
-        {
-          "title": "What this test shows",
-          "body": "The engine separates clearly AI-written text from clearly human text well — and the interesting cases are the edges: formulaic human phrases and heavily polished prose, which is where false positives live. That is the honest picture, and it is why the step below matters."
-        }
-      ]
+      ],
+      "table": {
+        "caption": "Turnitin's accuracy claims and the independent record, as published",
+        "columns": [
+          "Claim or fact",
+          "Who says it",
+          "Status"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Document-level false positive rate below 1%",
+              "Turnitin's chief product officer, March 2023 blog post",
+              "Claimed by the vendor"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "claim-doc-fp-under-1pct",
+            "evidenceRefs": [
+              "ev_073"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://www.turnitin.com/blog/understanding-false-positives-within-our-ai-writing-detection-capabilities"
+          },
+          {
+            "cells": [
+              "Turnitin says it focuses on accuracy first: when it flags AI writing, it reports being very sure",
+              "Turnitin product blog",
+              "Claimed by the vendor"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "claim-accuracy-first",
+            "evidenceRefs": [
+              "ev_073"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://www.turnitin.com/blog/understanding-false-positives-within-our-ai-writing-detection-capabilities"
+          },
+          {
+            "cells": [
+              "An independent study cited by Turnitin found its AI writing detector achieved very high accuracy",
+              "Turnitin AI writing page, citing a DeGruyter-published study",
+              "Vendor-cited study"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "claim-independent-high-accuracy",
+            "evidenceRefs": [
+              "ev_069"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://www.degruyter.com/document/doi/10.1515/opis-2022-0158/html"
+          },
+          {
+            "cells": [
+              "Turnitin's detector is sold to educators to estimate how much of a submission is likely AI-generated, alongside similarity checking",
+              "Turnitin product pages",
+              "Confirmed vendor product description"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "claim-product-purpose",
+            "evidenceRefs": [
+              "ev_069"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://www.turnitin.com/solutions/topics/ai-writing/"
+          },
+          {
+            "cells": [
+              "National reporting has questioned whether AI writing can be reliably detected at all, a concern for teachers and students alike",
+              "The Washington Post, June 2023",
+              "Independent press"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "claim-press-skepticism",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://www.washingtonpost.com/technology/2023/06/02/turnitin-ai-cheating-detector-accuracy/"
+          }
+        ],
+        "lastCheckedAt": "2026-11-28"
+      },
+      "image": {
+        "src": "/images/page-margin-marked-proof.png",
+        "alt": "A student marking a printed essay draft with a highlighter",
+        "credit": "kaboompics via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/person-using-a-blue-highlighter-pen-6958526/"
+      }
     },
     {
       "id": "false-positives",
-      "title": "Why human writing can score high",
-      "body": "[A false positive is a fully human text receiving a high AI estimate](/turnitin-ai-score-meaning/) — and it is the single most important caveat on this page, because the consequences of misreading one fall on you.",
+      "title": "False positives: real, documented, and your risk",
+      "body": "Turnitin itself defines a false positive as fully human-written text incorrectly flagged as AI-generated, and it tells instructors to apply professional judgment because its rate is not zero. That judgment is where a wrong flag becomes a misconduct case.",
       "items": [
         {
-          "title": "Heavily edited drafts",
-          "body": "Prose that has been revised many times, tightened and smoothed, can converge toward the clean, even rhythm AI models produce. Editing that makes writing better can also make it look more machine-like to a detector."
+          "title": "What actually lowers a wrong flag",
+          "body": "Show your process: keep drafts, outline notes and version history. If a flagged section exists, rewrite it around your own reasoning and sources, then compare the before and after."
         },
         {
-          "title": "Template phrases and formulaic structure",
-          "body": "Academic writing has stock openings, transitions and conclusions. As Sample B shows, those stock phrases are exactly the patterns detectors key on, so a well-structured essay can pick up flags on its most conventional sentences."
+          "title": "What does not",
+          "body": "Tools sold to disguise AI writing exist, and detectors are built to catch paraphrased and disguised text. Using one can breach your institution's academic integrity policy on top of the original concern."
         },
         {
-          "title": "Non-native writing patterns",
-          "body": "Writing by non-native English speakers often favors regular sentence structures and careful, formal vocabulary — patterns that overlap with AI output. This is one of the most cited false-positive risks in AI detection, and it is real in our own testing too."
+          "title": "If you are flagged wrongly",
+          "body": "Ask for the sentence-level report, walk through your drafts, and offer to discuss the passages. Turnitin explicitly says its data should inform an educator's decision, never decide it."
+        }
+      ],
+      "image": {
+        "src": "/images/limits-false-positive.jpg",
+        "alt": "Printed text with highlighted lines, illustrating a flagged passage under review",
+        "credit": "Tara Winstead via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/blue-text-on-white-paper-8386759/"
+      }
+    },
+    {
+      "id": "score-context",
+      "title": "Reading the number a detector gives you",
+      "body": "A percentage alone hides what it measures. Two detectors can disagree on the same essay and both be honestly reporting different things.",
+      "items": [
+        {
+          "title": "Document level versus sentence level",
+          "body": "The headline percentage is the share of text the model flags. The sentence-level highlight is where the model was unsure, and it is the part worth reading before you change anything."
         },
         {
-          "title": "The rule that follows",
-          "body": "A high score alone should never trigger an academic misconduct conclusion — ours, Turnitin's, or anyone's. It is a signal to look at the highlighted sentences and the writing as a whole, not a verdict."
+          "title": "A score is evidence, not a verdict",
+          "body": "Turnitin states it does not determine misconduct and that its data feeds an educator's own decision under institutional policy. Treat any estimate the same way, including ours."
+        },
+        {
+          "title": "Different detectors, different answers",
+          "body": "Models, training data and thresholds differ, so scores from two AI detector tools rarely match. We compared the two students most often ask about in our GPTZero vs Turnitin guide."
         }
       ]
     },
     {
-      "id": "methodology",
-      "title": "How our estimate is produced — and its limits",
-      "body": "Every claim on this page should be checkable, so here is exactly how the number on your screen comes to be.",
-      "items": [
+      "id": "our-methodology",
+      "title": "How our free check estimates a score",
+      "body": "This site is not Turnitin and does not claim its numbers. It is an independent essay checker you can use before a submission, built to answer one question fast: which parts of this draft read as AI generated text?",
+      "steps": [
         {
-          "title": "An open model, running in your browser",
-          "body": "Our checker runs an open detection model entirely in your browser: the text is never uploaded and nothing is stored — which is also why we can show you the model itself on our methodology documentation rather than hiding it."
+          "title": "Paste your draft",
+          "body": "Paste any essay or section into the checker on the home page. There is no sign-up and no file to upload; the text stays in your browser."
         },
         {
-          "title": "Its stated limitations",
-          "body": "The estimate measures how much of your text matches AI writing patterns; it does not run Turnitin's models, and we publish no claim of a match rate against official scores — that figure is unverifiable, and any site quoting one is asking for faith. Formal, heavily edited and non-native prose is where the model is weakest, as the false-positive section above shows."
+          "title": "The estimate runs on your device",
+          "body": "A classifier scores every sentence for AI-writing likelihood on your own hardware, so the check is free and private by design."
         },
         {
-          "title": "Its update record",
-          "body": "When the model is recalibrated or replaced, the change is logged in a public update record — which version produced which behavior, and what changed. If a result ever seems to shift between terms, the record explains why."
+          "title": "Read the sentence highlights",
+          "body": "You get an overall estimated AI-writing share plus the sentences that scored highest. Treat them as a list of places a reviewer might pause, not a proof of anything."
+        },
+        {
+          "title": "Revise, then re-check",
+          "body": "Rewrite the highlighted passages in your own reasoning with sources noted, paste the new draft, and compare. Most people need two passes."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/how-it-works-paste.jpg",
+        "alt": "A student working on an essay at a table with a laptop",
+        "credit": "SHVETS production via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/a-person-sitting-at-the-table-9052125/"
+      }
     },
     {
-      "id": "free-tier-limit",
-      "title": "Where the free tier stops",
-      "body": "The browser checker is free to use, with one honest boundary: it carries a monthly limit on free checks, because each estimate costs real processing on your behalf. When you reach the limit — or when you want more than a quick pass, such as full-document checking in the cloud — the Pro deep scan is the planned next step: your whole document checked on our servers over an encrypted connection, with the same sentence-level detail. Pro is coming soon; the plans and what each tier includes are on [our pricing page](/pricing/)."
-    },
-    {
-      "id": "start",
-      "title": "Test accuracy on your own writing now",
-      "body": "The fastest way to answer \"how accurate is it?\" for yourself is to stop reading about accuracy and run your own draft through the free checker. Paste it in, read the estimate and the sentence highlights, and judge the calls against what you know you wrote. If you want to see how our tool stacks up against other self-serve detectors before you start, our [GPTZero vs Turnitin comparison](/gptzero-vs-turnitin/) shows the same kind of side-by-side evidence for that question."
+      "id": "faq",
+      "title": "Accuracy questions, answered briefly",
+      "body": "The questions students ask most about detector accuracy and false positives."
     }
   ],
   "faq": [
     {
-      "question": "Is this site's score the same as Turnitin's?",
-      "answer": "No. Our tool produces an independent estimate using its own open model — it does not run Turnitin's models, and we publish no claim that the two scores match, because no third party can verify such a match rate. Treat our result as an early warning with sentence-level pointers, and accept that an official score, if your school ever shows you one, may differ."
+      "question": "Is this site affiliated with Turnitin?",
+      "answer": "No. Turnitin AI Detector is an independent site run by its owner, and it is not affiliated with, endorsed by, or connected to Turnitin, LLC. We publish evidence about Turnitin's accuracy claims and offer our own free on-device estimate. For official claims, always read Turnitin's own pages, which we link to in the table above."
     },
     {
-      "question": "Can Turnitin be wrong?",
-      "answer": "Yes — and Turnitin says so itself. Its documentation tells educators the AI score is an indicator that should not be acted on alone, precisely because false positives on human writing exist. The same caution applies to every detector, including ours."
+      "question": "Can a detector prove I wrote my essay myself?",
+      "answer": "No, and no detector can prove authorship in either direction. A score is a statistical estimate of how much text resembles AI writing patterns. Drafts, notes and version history are the evidence that actually shows your process, so keep them as you write rather than after a flag."
     },
     {
-      "question": "What does a high percentage mean?",
-      "answer": "It means a large share of your text reads as patterned like AI writing to the model that produced the score. It does not mean that share was AI-written, and it is not evidence of misconduct. The useful next step is always the same: look at which specific sentences were flagged and ask whether they are genuinely yours, edited prose, or conventional academic phrasing."
+      "question": "Why did my fully human-written essay get a high score?",
+      "answer": "Formal, evenly structured prose scores higher because it statistically resembles AI generated text: uniform sentence length and predictable phrasing raise a model's estimate. Quote-heavy sections and template writing do the same. Rewrite around your own argument and specific sources, then re-check the new draft."
     },
     {
-      "question": "Does the checker store my essay?",
-      "answer": "No. The estimate is computed by this site's own sentence-scoring code in the visitor's browser; the pasted text is never sent anywhere and nothing is stored — there is nothing stored to leak, sell or review. A Pro deep scan that runs on our servers is planned for launch; its handling will be spelled out on the pricing page."
+      "question": "Is my essay Turnitin's score if I check it here?",
+      "answer": "No. Our free check runs a different model on your own device and gives an estimated AI-writing share with sentence highlights. Turnitin's score comes only from its product inside your institution's workflow. Use our estimate to find weak passages before a submission, not as a prediction of Turnitin's exact number."
+    },
+    {
+      "question": "Which detector should I trust before I submit?",
+      "answer": "None of them alone. Run more than one, read the sentence-level detail instead of the headline percentage, and judge against your own drafts. If two tools flag the same passages, those are the sections to rework in your own words. Our GPTZero vs Turnitin comparison explains how the leading tools differ."
+    },
+    {
+      "question": "Do I have to pay to check my essay here?",
+      "answer": "The on-device check is free, runs on your device and needs no sign-up and no count. The paid plans only add optional cloud deep scans on our server, which send your text to us. If you never need one, the free check stays free for every draft."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How accurate is the Turnitin AI detector?",
+        "author": {
+          "@type": "Organization",
+          "name": "Turnitin AI Detector",
+          "url": "https://site.example/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Turnitin AI Detector",
+          "url": "https://site.example/"
+        },
+        "mainEntityOfPage": "https://site.example/turnitin-ai-detector-accuracy/",
+        "about": {
+          "@type": "SoftwareApplication",
+          "name": "Turnitin AI Detector",
+          "applicationCategory": "EducationalApplication"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this site affiliated with Turnitin?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Turnitin AI Detector is an independent site run by its owner, and it is not affiliated with, endorsed by, or connected to Turnitin, LLC."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a detector prove I wrote my essay myself?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, and no detector can prove authorship in either direction. A score is a statistical estimate of how much text resembles AI writing patterns."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did my fully human-written essay get a high score?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Formal, evenly structured prose scores higher because it statistically resembles AI generated text: uniform sentence length and predictable phrasing raise a model's estimate."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my essay Turnitin's score if I check it here?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Our free check runs a different model on your own device and gives an estimated AI-writing share with sentence highlights."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which detector should I trust before I submit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "None of them alone. Run more than one, read the sentence-level detail instead of the headline percentage, and judge against your own drafts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I have to pay to check my essay here?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The on-device check is free, runs on your device and needs no sign-up and no count. The paid plans only add optional cloud deep scans on our server, which send your text to us."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

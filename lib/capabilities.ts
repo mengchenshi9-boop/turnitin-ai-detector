@@ -5,61 +5,65 @@ import { run as textTransform } from "./capability-ops/text-transform";
 export const capabilityContracts: CapabilityContract[] = [
   {
     "id": "contact-message",
-    "title": "Message the owner",
-    "summary": "The contact page's message form: the message is tidied (trimmed, repeated spaces collapsed) and handed to the site's contact form for delivery.",
+    "title": "Contact form",
+    "summary": "Sends a visitor message to the site owner through the contact page form.",
     "operation": "text-transform",
     "params": {
       "pipeline": [
         "trim",
-        "collapse-whitespace"
+        "count"
       ],
       "sourceInput": "message"
     },
     "execution": "client",
     "privacy": "in-browser",
-    "privacyNote": "Messages go through this site's contact form only; they never enter any detection process, and the text is never used for training.",
+    "privacyNote": "The message goes to the site owner's contact inbox only.",
     "inputs": [
       {
-        "id": "message",
+        "id": "name",
         "kind": "text",
-        "label": "Your message",
+        "label": "Your name",
         "required": true
       },
       {
         "id": "email",
         "kind": "text",
-        "label": "The email address you paid or checked with",
+        "label": "Your email",
+        "required": true
+      },
+      {
+        "id": "message",
+        "kind": "text",
+        "label": "Your message",
         "required": true
       }
     ],
     "outputs": [
       {
         "kind": "text",
-        "label": "Message sent"
+        "label": "Message sent confirmation"
       }
     ],
     "states": {
-      "idle": "The form is ready; the status line states the reply time.",
-      "working": "Sending: the button shows 'Sending…'.",
-      "success": "The status line shows Your message was sent — the owner normally replies within a few days.",
-      "error": "The status line shows the reason and the next step (for example: check the email format and retry).",
-      "empty": "With an empty message the form cannot submit and points back to the message box."
+      "idle": "Form fields empty with a quiet Send message button",
+      "working": "Sending… on the button",
+      "success": "Status line confirming the message was sent",
+      "error": "One status line naming what to fix",
+      "empty": "No result yet"
     },
     "validation": [
       {
-        "id": "message-required",
-        "rule": "message must not be blank after trimming",
-        "message": "Write your message first."
-      },
-      {
         "id": "email-shape",
         "rule": "email must contain @",
-        "message": "Add the email address you used, so a reply can reach you."
+        "message": "Enter a valid email so we can reply."
       }
     ],
-    "limits": {},
+    "limits": {
+      "maxInputBytes": 20000,
+      "notes": "One message per submission"
+    },
     "telemetry": [
-      "contact-submit"
+      "contact-message-run"
     ]
   }
 ];

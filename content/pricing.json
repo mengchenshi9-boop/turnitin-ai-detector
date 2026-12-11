@@ -1,11 +1,11 @@
 {
-  "title": "Turnitin AI Detector Pricing – Free Estimate or Pro Deep Scan",
-  "description": "Use the free browser estimate as often as you like - Pro, with 100 cloud deep scans a month at paragraph-level scores and PDF reports, is coming soon.",
-  "h1": "Pricing: free estimates, Pro deep scans",
-  "heroText": "Check for free as often as you need, and pay only when you want the cloud deep scan. Every plan uses the same detector core; the paid plan adds depth, a stored report and a PDF you can show an advisor.",
+  "title": "Turnitin AI Detector Pricing – Plans for Deep Scans",
+  "description": "Free on-device checks with no sign-up, or a plan for cloud deep scans: Pro at $9.99/month for 30 scans, Scholar at $19.99/month for 120.",
+  "h1": "Turnitin AI Detector pricing",
+  "heroText": "Plans for two kinds of visitor: everyone can run free on-device checks with no sign-up, and writers who want a deeper cloud scan on our server pick Pro or Scholar. You never need an account for the free check.",
   "ctas": [
     {
-      "label": "Start a free check",
+      "label": "Start with the free check",
       "href": "/",
       "primary": true
     }
@@ -14,133 +14,112 @@
     {
       "id": "plans",
       "title": "Choose your plan",
-      "body": "One free plan and one Pro plan, billed monthly or yearly. Most students only ever need the free estimate. Weighing the detectors themselves? Read [GPTZero vs Turnitin: which AI detector fits your task](/gptzero-vs-turnitin/). And before you put weight on any score at all, see [how accurate the Turnitin AI detector really is](/turnitin-ai-detector-accuracy/).",
+      "body": "Every plan includes the free on-device check. Paid plans add cloud deep scans, each counted against a monthly allowance.",
       "items": [
         {
           "title": "Free",
-          "body": "The full estimate on your draft: ai score, band and sentence highlights. No signup required, no daily limit. [Start checking](/)"
+          "body": "$0. The full on-device estimate: paste a draft, get your AI-writing share and sentence highlights, no sign-up and no count. Nothing leaves your device."
         },
         {
-          "title": "Pro monthly",
-          "body": "Our most popular plan: 100 cloud deep scans a month, each with paragraph-level risk scores and an interpretation guide. Stored reports and PDF exports come with the paid launch."
+          "title": "Pro",
+          "body": "$9.99 a month, billed monthly. 30 cloud deep scans a month. For one person checking essays through a term."
         },
         {
           "title": "Pro yearly",
-          "body": "The same 100 deep scans a month and every Pro feature, for students who check through the whole term."
+          "body": "$8.25 a month, billed $99 yearly. Same 30 deep scans a month. Save 17% against monthly billing."
+        },
+        {
+          "title": "Scholar",
+          "body": "$19.99 a month, billed monthly. 120 cloud deep scans a month. For heavy drafters, tutors and small writing groups."
+        },
+        {
+          "title": "Scholar yearly",
+          "body": "$16.58 a month, billed $199 yearly. Same 120 deep scans a month. Save 17% against monthly billing."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "",
+      "body": "One row per difference.",
       "table": {
-        "caption": "Free vs Pro",
+        "caption": "Free, Pro and Scholar side by side",
         "columns": [
-          "What you get",
           "Free",
-          "Pro"
+          "Pro",
+          "Scholar"
         ],
         "rows": [
           {
             "cells": [
-              "Sign-in",
+              "Monthly price",
+              "$0",
+              "$9.99 or $8.25 (yearly)"
+            ]
+          },
+          {
+            "cells": [
+              "Cloud deep scans per month",
               "None",
-              "Sign-in"
-            ],
-            "status": "working",
-            "recordKey": "cmp-signin",
-            "observedAt": "2026-11-28T00:53:19.401Z"
+              "30"
+            ]
           },
           {
             "cells": [
-              "Estimate, band and sentence highlights",
-              "Yes",
-              "Yes"
-            ],
-            "status": "working",
-            "recordKey": "cmp-core",
-            "observedAt": "2026-11-28T00:53:19.401Z"
+              "On-device checks",
+              "Free, no sign-up, no count",
+              "Included"
+            ]
           },
           {
             "cells": [
-              "Per-paragraph risk scores and interpretation guide",
-              "No",
-              "Yes"
-            ],
-            "status": "working",
-            "recordKey": "cmp-paragraph",
-            "observedAt": "2026-11-28T00:53:19.401Z"
+              "Where your text goes",
+              "Nowhere: the free check runs in your browser",
+              "Free checks never upload; a deep scan sends your text to the site's server"
+            ]
           },
           {
             "cells": [
-              "Stored report and PDF export",
-              "No",
-              "Yes"
-            ],
-            "status": "working",
-            "recordKey": "cmp-report",
-            "observedAt": "2026-11-28T00:53:19.401Z"
-          },
-          {
-            "cells": [
-              "Document limit",
-              "8,000 words",
-              "Same limit"
-            ],
-            "status": "working",
-            "recordKey": "cmp-limit",
-            "observedAt": "2026-11-28T00:53:19.401Z"
-          },
-          {
-            "cells": [
-              "How many checks a month",
-              "As many as you like",
-              "100 deep scans a month"
-            ],
-            "status": "working",
-            "recordKey": "cmp-count",
-            "observedAt": "2026-11-28T00:53:19.401Z"
+              "Account",
+              "Not required",
+              "Created at checkout"
+            ]
           }
         ],
         "lastCheckedAt": "2026-11-28"
       }
     },
     {
-      "id": "cta",
-      "title": "Ready when you are",
-      "body": "Pro checkout opens at launch — nothing to buy today, and the free estimate never asks for a card. If anything about a plan or a result is unclear, [our contact page](/contact/) reaches the site's owner directly."
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Short answers on what you pay, when you can stop, and what happens to your allowance."
     },
     {
-      "id": "faq-intro",
-      "title": "Billing questions",
-      "body": "Billing, cancelling and refunds, as the terms state them."
+      "id": "cta",
+      "title": "Check your draft free now",
+      "body": "Secure checkout on the paid plans, cancel anytime. The free check needs none of that: paste a draft and see your estimated AI-writing share in seconds."
     }
   ],
   "faq": [
     {
-      "question": "How does billing work?",
-      "answer": "Pro bills through Stripe, by the month or by the year, starting the day you subscribe. Your 100 deep scans a month reset each month from that date, and the yearly plan takes one payment a year."
+      "question": "What is a cloud deep scan, and when would I pay for one?",
+      "answer": "It is a scan that runs on our server instead of your device, for writers who want a deeper pass on long or heavily revised drafts. The free on-device check already covers everyday drafts. A deep scan sends your pasted text to our server; the free check never does."
     },
     {
-      "question": "Can I switch between monthly and yearly?",
-      "answer": "Yes, from your account. The new period takes over at your next renewal, so you are never charged twice for the same stretch of time."
+      "question": "How does the monthly deep scan allowance work?",
+      "answer": "Pro includes 30 deep scans a month and Scholar includes 120. The allowance resets at the start of each billing cycle, and unused scans do not roll over. When the month's allowance is used up, the tool tells you plainly and your free on-device check keeps working."
     },
     {
-      "question": "How do I cancel?",
-      "answer": "Cancel any time from your account, and Pro stops at the end of the period you have already paid for. The free estimate keeps working as it always has, with no account at all."
+      "question": "Can I cancel anytime?",
+      "answer": "Yes. Cancel whenever you like and your plan stays active until the end of the period you already paid for; you keep your allowance until then. Full terms are on our refunds and cancellations page."
     },
     {
-      "question": "What is your refund policy?",
-      "answer": "Refunds follow the terms on [our refund policy page](/refund/). If a charge went wrong or a deep scan failed, tell us through [the contact page](/contact/) and we will sort it out."
+      "question": "Do you offer refunds?",
+      "answer": "Refunds follow the terms on our refunds and cancellations page, which states what qualifies and how to request one. If a billing result looks wrong, write to us through the contact page with the date and amount, and we will sort it out."
     },
     {
-      "question": "What happens when my monthly scans run out?",
-      "answer": "Deep scans pause until your allowance resets on your billing date. The free estimate stays available in the meantime, so you can keep checking while you wait."
-    },
-    {
-      "question": "One document, one scan — what does that mean?",
-      "answer": "One deep scan covers one document, at any length up to the shared document limit — it costs one scan whether the draft is 200 or 2,000 words."
+      "question": "Which plan should a student pick?",
+      "answer": "Most students need none of them: the free on-device check answers the question before a submission. Choose Pro if you want deeper cloud scans regularly through a term; choose Scholar if you check drafts for several people."
     }
   ],
   "schema": {
@@ -149,21 +128,39 @@
       {
         "@type": "Product",
         "name": "Turnitin AI Detector Pro",
-        "description": "A subscription that adds cloud deep scans with per-paragraph risk scores, an interpretation guide, a stored report and PDF export.",
+        "description": "Cloud deep scans for the Turnitin AI Detector free check: 30 deep scans a month at $9.99 monthly or $99 yearly.",
+        "brand": {
+          "@type": "Brand",
+          "name": "Turnitin AI Detector"
+        },
         "offers": [
           {
             "@type": "Offer",
-            "name": "Pro monthly",
+            "name": "Pro",
             "price": "9.99",
             "priceCurrency": "USD",
-            "category": "subscription"
+            "url": "https://site.example/pricing/"
           },
           {
             "@type": "Offer",
             "name": "Pro yearly",
             "price": "99.00",
             "priceCurrency": "USD",
-            "category": "subscription"
+            "url": "https://site.example/pricing/"
+          },
+          {
+            "@type": "Offer",
+            "name": "Scholar",
+            "price": "19.99",
+            "priceCurrency": "USD",
+            "url": "https://site.example/pricing/"
+          },
+          {
+            "@type": "Offer",
+            "name": "Scholar yearly",
+            "price": "199.00",
+            "priceCurrency": "USD",
+            "url": "https://site.example/pricing/"
           }
         ]
       },
@@ -172,31 +169,22 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How does billing work?",
+            "name": "What is a cloud deep scan?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Pro bills through Stripe monthly or yearly. 100 deep scans a month reset each month."
+              "text": "A scan that runs on our server instead of your device. It sends your pasted text to our server; the free on-device check never does."
             }
           },
           {
             "@type": "Question",
-            "name": "How do I cancel?",
+            "name": "Can I cancel anytime?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cancel any time from your account; Pro stops at the end of the paid period and the free estimate keeps working."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is your refund policy?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Refunds follow the refund policy page; failed scans or wrong charges are sorted through the contact page."
+              "text": "Yes. Your plan stays active until the end of the period you already paid for, and you keep your allowance until then."
             }
           }
         ]
       }
-    ],
-    "dateModified": "2026-11-28"
+    ]
   }
 }

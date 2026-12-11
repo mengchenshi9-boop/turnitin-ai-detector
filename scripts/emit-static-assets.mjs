@@ -8,20 +8,15 @@
 // Maker's home page was 824 KB of HTML, most of it inlined sheets, re-sent
 // with every page instead of fetched once (claude-seo audit, 2026-11-18).
 //
-// Runs as the site's prebuild and predev step. Fail-open per file: a module
-// this script cannot import exactly (a syntax error, no recipeStyles export,
-// a sheet with a relative url() that would resolve against the file's folder
-// instead of the page) is left out of the list, and the page inlines it as
-// before. Files are rewritten only when their bytes change, so a rebuild of
-// the same tree touches nothing.
+// Runs as the site's prebuild and predev step. Fail-open per file: a source
+// this script cannot read exactly (no string literal, a template literal with
+// substitutions, a sheet with a relative url() that would resolve against the
+// file's folder instead of the page) is left out of the list, and the page
+// inlines it as before. Files are rewritten only when their bytes change, so
+// a rebuild of the same tree touches nothing.
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
-import { execFile } from "node:child_process";
-import { promisify } from "node:util";
-import { join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { join } from "node:path";
 import process from "node:process";
-
-const execFileAsync = promisify(execFile);
 
 export const STATIC_DIR = join("public", "__shipsite", "static");
 export const STATIC_URL = "/__shipsite/static";
@@ -37,6 +32,60 @@ export function shipsiteAssetHash(text) {
     b = Math.imul(b ^ code, 0x5bd1e995) >>> 0;
   }
   return `${a.toString(16).padStart(8, "0")}${b.toString(16).padStart(8, "0")}`;
+}
+
+const TEMPLATE_ESCAPES = { n: "\n", t: "\t", r: "\r", "\\": "\\", "`": "`", $: "$", '"': '"', "'": "'", "\n": "" };
+
+/**
+ * The value of `export const <name> = <string literal>;` in a module's source,
+ * or null when the value is anything else. Reads a JSON string (what the
+ * engine writes) or a template literal without substitutions (what an
+ * engineer may write); never evaluates code.
+ */
+export function exportedStringLiteral(source, name) {
+  const head = new RegExp(`export\\s+const\\s+${name}\\s*(?::\\s*string\\s*)?=\\s*`).exec(String(source ?? ""));
+  if (!head) return null;
+  const rest = source.slice(head.index + head[0].length);
+  let value = null;
+  let end = -1;
+  if (rest.startsWith('"')) {
+    let index = 1;
+    while (index < rest.length && rest[index] !== '"') {
+      if (rest[index] === "\n") return null;
+      index += rest[index] === "\\" ? 2 : 1;
+    }
+    if (index >= rest.length) return null;
+    try {
+      value = JSON.parse(rest.slice(0, index + 1));
+    } catch {
+      return null;
+    }
+    end = index + 1;
+  } else if (rest.startsWith("`")) {
+    let out = "";
+    let index = 1;
+    while (index < rest.length && rest[index] !== "`") {
+      const char = rest[index];
+      if (char === "$" && rest[index + 1] === "{") return null;
+      if (char === "\\") {
+        const escaped = TEMPLATE_ESCAPES[rest[index + 1]];
+        if (escaped === undefined) return null;
+        out += escaped;
+        index += 2;
+        continue;
+      }
+      out += char === "\r" ? "" : char;
+      index += 1;
+    }
+    if (index >= rest.length) return null;
+    value = out;
+    end = index + 1;
+  } else {
+    return null;
+  }
+  // `"a" + b` or `"a".trim()` is not a literal value.
+  if (!/^\s*(?:;|$|\r?\n)/.test(rest.slice(end))) return null;
+  return typeof value === "string" ? value : null;
 }
 
 /** True when a sheet has a url() that would resolve against its file's folder instead of the page. */
@@ -55,37 +104,11 @@ async function readText(path) {
   }
 }
 
-/** The exact exported value of `recipeStyles`, read from the module itself.
- * Re-parsing the source text is not safe: the sheet is declared as a
- * multi-line concatenation of quoted strings, and a literal-by-literal read
- * took only the first segment (5.6 KB of a 14 KB sheet), so the manifest
- * hashed CSS no page ever rendered and every page kept inlining. */
-async function recipeStylesFromModule(root) {
-  const moduleHref = pathToFileURL(join(resolve(root), "components", "native", "recipe-styles.ts")).href;
-  const { stdout } = await execFileAsync(
-    process.execPath,
-    [
-      "--experimental-strip-types",
-      "--no-warnings",
-      "--input-type=module",
-      "--eval",
-      `import { recipeStyles } from ${JSON.stringify(moduleHref)};\nprocess.stdout.write(recipeStyles);\n`,
-    ],
-    { cwd: root, maxBuffer: 16 * 1024 * 1024 },
-  );
-  return stdout;
-}
-
 /** The texts to serve as files: [name, extension, text]. */
 export async function collectStaticAssets(root = ".") {
   const assets = [];
-  try {
-    const recipeStyles = await recipeStylesFromModule(root);
-    if (recipeStyles && !hasRelativeCssUrl(recipeStyles)) assets.push(["recipe", "css", recipeStyles]);
-  } catch (error) {
-    // Fail-open: the page inlines what has no file.
-    console.warn(`emit-static-assets: recipe module not importable (${error?.message ?? error})`);
-  }
+  const recipeStyles = exportedStringLiteral(await readText(join(root, "components", "native", "recipe-styles.ts")), "recipeStyles");
+  if (recipeStyles && !hasRelativeCssUrl(recipeStyles)) assets.push(["recipe", "css", recipeStyles]);
   return assets;
 }
 

@@ -1,11 +1,11 @@
 {
   "name": "Turnitin AI Detector",
   "short_name": "Turnitin AI Detector",
-  "description": "Run a free AI check in your browser before you submit. Get an estimated AI score, sentence-level highlights and an honest explanation — no sign-up, nothing stored.",
+  "description": "Paste your text and get an honest Turnitin AI score estimate, free and without sign-up. Runs in your browser, highlights sentences, keeps your text private.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#16203a",
-  "theme_color": "#16203a",
+  "background_color": "#131c2a",
+  "theme_color": "#131c2a",
   "icons": [
     {
       "src": "/favicon.svg",

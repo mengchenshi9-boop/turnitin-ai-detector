@@ -1,0 +1,55 @@
+{
+  "title": "Cookie Policy – Turnitin AI Detector",
+  "description": "Turnitin AI Detector sets no advertising or tracking cookies. What the free on-device check and the paid cloud scans keep in your browser, and how to clear it.",
+  "h1": "Cookie Policy",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-set",
+      "title": "Cookies this site sets",
+      "body": "This site sets no advertising, analytics or tracking cookies. Pages carry no third-party ad scripts, so no one follows you here from another site.",
+      "items": [
+        {
+          "title": "Free check: browser storage only",
+          "body": "The free check runs entirely in your browser and your text never leaves your device. It keeps nothing about you; at most your browser holds the page itself in its normal cache."
+        },
+        {
+          "title": "Paid plans: a sign-in session",
+          "body": "When you buy Pro or Scholar, the checkout and your signed-in session need a cookie so the site knows you are you between page loads. This cookie is strictly necessary, holds no reading of your pasted text, and disappears when you sign out or clear it."
+        },
+        {
+          "title": "Payments: the checkout provider",
+          "body": "Payments are handled by Stripe on its own pages, and Stripe may set its own cookies there for security and fraud prevention. Those cookies are governed by Stripe's policy, not this one."
+        }
+      ]
+    },
+    {
+      "id": "clearing-cookies",
+      "title": "Clearing cookies and controlling them",
+      "body": "Every browser lets you see and delete cookies in its settings, and blocking cookies from this site does not break the free check, because the check needs none.",
+      "items": [
+        {
+          "title": "Your choices",
+          "body": "Blocking strictly necessary cookies may sign you out of a paid plan until you sign in again. Nothing else changes: the free ai checker, the score meaning guides and the rest of the site work the same."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Turnitin AI Detector",
+      "url": "https://site.example/"
+    }
+  }
+}

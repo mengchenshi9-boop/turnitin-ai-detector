@@ -1,16 +1,16 @@
 {
-  "title": "Turnitin AI Detector – Free AI Score Before You Submit",
-  "description": "Free Turnitin AI detector estimate for students: paste up to 8,000 words, get an AI score and sentence highlights. No signup required, nothing stored.",
+  "title": "Turnitin AI Detector – Free AI Score Estimate Before You Submit",
+  "description": "Free Turnitin AI detector that runs in your browser. Paste your essay, get an estimated AI score and per-sentence highlights. No signup required, nothing uploaded.",
   "h1": "Turnitin AI Detector",
-  "heroText": "Paste your draft and see what share of it reads as AI-generated.",
+  "heroText": "Paste your essay and get an estimated AI score in seconds, with each sentence highlighted by how likely it reads as AI-generated. This free ai checker runs entirely in your browser — no signup required, nothing you paste is uploaded, and your text is never stored. It is an ai detection estimate to check yourself before you submit, not an official Turnitin result.",
   "ctas": [
     {
-      "label": "Check my essay free",
+      "label": "Check my text now",
       "href": "/",
       "primary": true
     },
     {
-      "label": "See Pro deep scan plans",
+      "label": "See what deep scans cost",
       "href": "/pricing/",
       "primary": false
     }
@@ -18,196 +18,232 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How the estimate works",
-      "body": "Three steps, no account. Rerun as often as you like.",
+      "title": "How the check works",
+      "body": "Three steps, no account and no waiting in a queue. The estimate is produced on your own device, so it works even on a slow connection.",
       "steps": [
         {
-          "title": "Paste your draft",
-          "body": "Copy your essay, research paper or literature review straight into the box — the counter under it tracks the words as you paste."
+          "title": "Paste your text",
+          "body": "Paste your essay, chapter or report into the box. Plain text is enough — you do not need to format it or remove citations first. A typical essay of a few thousand words is checked in seconds.",
+          "image": {
+            "src": "/images/how-it-works-paste.jpg",
+            "alt": "A student pasting an essay into a laptop at a desk",
+            "credit": "SHVETS production via Pexels",
+            "sourceUrl": "https://www.pexels.com/photo/a-person-sitting-at-the-table-9052125/"
+          }
         },
         {
-          "title": "It reads how the text moves",
-          "body": "The estimate measures perplexity and burstiness: AI generated text tends to choose predictable words in an even rhythm, while human writing swings between surprise and routine. Sentences that look most machine-written get flagged."
+          "title": "Your device scores every sentence",
+          "body": "A classifier running in your browser reads the text sentence by sentence and estimates how much of it reads as ai generated text. The analysis happens on your machine, so the speed depends on your device, not on a distant server."
         },
         {
-          "title": "Read your ai score",
-          "body": "The score comes with a band, so you know at a glance whether you are in low, medium or high territory, and the sentences behind it are flagged so you know where to start rewriting."
+          "title": "Read your ai score and the highlights",
+          "body": "You get one estimated AI-writing share for the whole text and an ai writing indicator on each sentence, from low to high likelihood. Long, even, predictable sentences tend to score higher — a pattern detectors describe as low perplexity and burstiness. Use the highlights to see which parts a detector would look at hardest."
         }
-      ]
-    },
-    {
-      "id": "result",
-      "title": "What your result shows",
-      "body": "Every free check returns the same three things, in the same order: an estimated percentage, a low, medium or high band, and your most AI-like sentences highlighted. Only a Pro deep scan adds per-paragraph risk scores.",
+      ],
       "table": {
-        "caption": "What each part of your result tells you",
+        "caption": "What you get free versus what a paid plan adds",
         "columns": [
-          "In your result",
-          "What it tells you"
+          "What the check gives you",
+          "Free check on this page",
+          "Cloud deep scan (paid plans)"
         ],
         "rows": [
           {
             "cells": [
-              "Estimated AI score",
-              "The share of your text that reads as AI-generated, as a percentage"
+              "Estimated AI score for the whole text",
+              "Yes",
+              "Yes"
             ],
             "status": "working",
-            "recordKey": "result-score",
-            "observedAt": "2026-11-28T00:53:19.401Z"
+            "recordKey": "free-whole-text-score",
+            "observedAt": "2026-11-28"
           },
           {
             "cells": [
-              "Risk band",
-              "Low, medium or high, so you know at a glance where you stand"
+              "Per-sentence likelihood highlights",
+              "Yes",
+              "Yes"
             ],
             "status": "working",
-            "recordKey": "result-band",
-            "observedAt": "2026-11-28T00:53:19.401Z"
+            "recordKey": "free-sentence-highlights",
+            "observedAt": "2026-11-28"
           },
           {
             "cells": [
-              "Highlighted sentences",
-              "Your most AI-like sentences, flagged so you know where to start rewriting"
+              "Runs on your device, text never uploaded",
+              "Yes",
+              "No — deep scans send your text to our server"
             ],
             "status": "working",
-            "recordKey": "result-sentences",
-            "observedAt": "2026-11-28T00:53:19.401Z"
+            "recordKey": "free-on-device",
+            "observedAt": "2026-11-28"
           },
           {
             "cells": [
-              "Paragraph risk (Pro)",
-              "Per-paragraph risk scores with an interpretation guide, on the Pro deep scan"
+              "Stronger cloud model, longer documents",
+              "No",
+              "Yes, on the paid plans"
             ],
             "status": "working",
-            "recordKey": "result-paragraphs",
-            "observedAt": "2026-11-28T00:53:19.401Z"
+            "recordKey": "deep-scan-cloud",
+            "observedAt": "2026-11-28"
           }
         ],
         "lastCheckedAt": "2026-11-28"
+      },
+      "image": {
+        "src": "/images/page-margin-marked-proof.png",
+        "alt": "A hand marking printed text with a highlighter, like the per-sentence highlights this tool produces",
+        "credit": "kaboompics via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/person-using-a-blue-highlighter-pen-6958526/"
       }
     },
     {
       "id": "limitations",
-      "title": "What an estimate can and cannot tell you",
-      "body": "Take the score seriously and take it with a grain of salt. Every AI detector, the Turnitin AI detector included, estimates rather than proves — independent studies keep finding honest writing flagged, and [Stanford HAI's review of the bias evidence](https://hai.stanford.edu/news/ai-detectors-are-biased-against-non-native-english-writers) sums up what that means for non-native writers.",
+      "title": "What the score can and cannot tell you",
+      "body": "This is an ai detection estimate, and every detector — including Turnitin's own ai writing detection — is imperfect. Read your result as a signal, not a verdict.",
       "items": [
         {
-          "title": "It is not an official score",
-          "body": "Only Turnitin's own system, which runs inside your school's subscription, produces the number your instructor sees. [Turnitin's AI writing detection page](https://www.turnitin.com/products/features/ai-writing-detection) describes that system for educators, not for individual students."
+          "title": "It is not Turnitin's official score",
+          "body": "We cannot see the model inside Turnitin's institutional system, so no independent tool can promise the same number. Treat our estimate as a preparation step: if it flags heavy AI patterns, a teacher's detector may too."
         },
         {
-          "title": "False positives happen",
-          "body": "Fully human writing can still be flagged as AI generated text. In one study, common GPT detectors misclassified more than half of TOEFL essays written by non-native English speakers ([Liang et al., 2023](https://arxiv.org/abs/2306.15666)). Reporting on detectors in classrooms, including [the Washington Post's look at Turnitin](https://www.washingtonpost.com/technology/2023/06/02/turnitin-ai-cheating-detector-accuracy/), documents how real this problem is for honest students."
+          "title": "False positives are real",
+          "body": "Turnitin itself states that its ai writing detection is not used on its own to determine academic misconduct ([Turnitin's own product page](https://www.turnitin.com/products/features/ai-writing-detection)), and journalists have documented students wrongly accused by AI detectors ([the Washington Post on detector accuracy](https://www.washingtonpost.com/technology/2023/06/02/turnitin-ai-cheating-detector-accuracy/)). Non-native English writers and very formulaic writing are flagged more often. If your text is entirely your own, a high estimate is not proof against you."
         },
         {
-          "title": "Normal academic writing can trip it",
-          "body": "Heavy quotes, citations and template phrasing push the estimate up. Academic integrity rules at your school, not any detector score, decide what counts as academic misconduct."
-        },
-        {
-          "title": "Validated on English only",
-          "body": "The estimate's validation draws on English academic writing, and the published evaluations it leans on tested English texts. Paste text in another language and you still get a score, but treat it as a rough guess until the same checks exist for that language. [OpenAI retired its own AI-text classifier over low accuracy](https://openai.com/blog/new-ai-classifier) — a useful reminder that every estimate needs calibration."
+          "title": "Detection keeps changing",
+          "body": "Detectors and AI models both evolve, so the same text can score differently over time and across tools. For how Turnitin's own indicator behaves and what its scores mean, read [how accurate the Turnitin ai detector is](/turnitin-ai-detector-accuracy/), then [what an AI score means in practice](/turnitin-ai-score-meaning/)."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/limits-false-positive.jpg",
+        "alt": "Printed text with markers, illustrating how detector highlights can mislead",
+        "credit": "Tara Winstead via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/blue-text-on-white-paper-8386759/"
+      }
     },
     {
       "id": "privacy",
       "title": "Your text stays yours",
-      "body": "Turnitin AI Detector keeps no record of what you check. Nothing here is used to train anything, and a Pro deep scan is the only check that will ever travel to our server, over an encrypted connection; it is processed for your report and keeps paragraph-level scores only."
+      "body": "The free check on this page runs in your browser. Your text is processed on your own device, never uploaded, and never stored — we could not read it even if we wanted to.",
+      "items": [
+        {
+          "title": "The only thing we never see is your essay",
+          "body": "There is no account to create, and no copy of your writing reaches our servers during a free check. Close the tab and the text is gone."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions students ask before checking",
+      "body": "Short answers to the questions that come up right before a deadline. Anything about prices and plan limits is on the pricing page, not here."
     },
     {
       "id": "not-affiliated",
-      "title": "Who we are",
-      "body": "Turnitin AI Detector is an independent site run by its owner — not Turnitin, not affiliated with or endorsed by Turnitin, and nothing here comes from Turnitin's systems. We built it for one moment: the hours before you submit, when you want to know what you are walking in with. One promise comes with it: we never rewrite your text — the site only estimates and explains, and the writing stays yours. If a result looks wrong or a feature is missing, tell us through [our contact page](/contact/)."
+      "title": "Independent, and honest about it",
+      "body": "Turnitin AI Detector is an independent site run by its owner. It is not affiliated with, endorsed by, or connected to Turnitin, LLC ([the company behind the official detector](https://www.turnitin.com/press/turnitin-announces-ai-writing-detector-and-ai-writing-resource-center-for-educators)) or any university. We do not sell anything that claims to rewrite or disguise your writing — tools that promise to beat a detector sit badly with academic integrity, and we will not take that trade. If a result here looks wrong or a feature is missing, [tell us through the message form on our contact page](/contact/) and include the text you checked and the score you expected."
     },
     {
-      "id": "faq-intro",
-      "title": "Questions students ask",
-      "body": "Short answers to what students ask before they run a check."
+      "id": "start-now",
+      "title": "Check your text before you submit",
+      "body": "One paragraph, one estimate, before your deadline."
     }
   ],
   "faq": [
     {
-      "question": "How accurate is this estimate?",
-      "answer": "No AI detector is exact, and we do not pretend otherwise. Treat the band as a smoke alarm: a low band usually means nothing to worry about, while a high band is a prompt to revise your most AI-like sentences and rerun. If you want to calibrate, paste writing you know is your own and see where it lands."
+      "question": "Will my school or teacher see that I used this checker?",
+      "answer": "No. The free check runs on your own device, no account is created, and nothing about your visit is reported anywhere. Your teacher only ever sees what you hand in, not the tools you ran beforehand."
     },
     {
-      "question": "Can I check the same essay more than once?",
-      "answer": "Yes. The free check has no account and no daily limit, so revise, rerun and compare as many times as you need before you submit. Nothing is stored or shared between visits."
+      "question": "Is this score the same number Turnitin will give me?",
+      "answer": "No, and no outside tool can honestly promise that. This is an independent estimate of how strongly your text reads as AI-generated. Use it to spot risky patterns before you submit, not as a prediction of an exact official number."
     },
     {
-      "question": "What does the Pro deep scan add?",
-      "answer": "The free deep scan re-reads your draft paragraph by paragraph, right here in your browser, and returns per-paragraph risk bands with the phrase that set each one. When the Pro plan opens at launch it adds a written interpretation guide and a stored report you can come back to — useful when you want to show an advisor how your draft evolved. You can compare it on [the pricing page](/pricing/)."
+      "question": "Does it work for languages other than English?",
+      "answer": "The classifier is trained mainly on English academic writing. Texts in other languages, or English mixed with long quotations in another language, get less reliable estimates."
     },
     {
-      "question": "Can my school see that I used this?",
-      "answer": "No. There is no account to link you to a course, and we do not pass results to schools or instructors. Your instructor only sees what you hand in."
+      "question": "My score came back high. How do I lower it honestly?",
+      "answer": "Rewrite the flagged sentences in your own words, add your own analysis and examples, and keep your drafts and notes so you can show how the work was written. If part of the text was legitimately AI-assisted, say so if your institution allows it. Be wary of sites selling an ai humanizer or rewriting to bypass turnitin ai detection — turning in disguised text is still misrepresentation, and detectors and viva questions catch it."
     },
     {
-      "question": "What should I do before I submit if my band is high?",
-      "answer": "Rewrite the highlighted sentences in your own voice, vary your rhythm, and make sure quotes and citations are properly attributed. Keep your drafts and notes — if a flag is ever questioned, your writing history is your best defence of academic integrity. Then rerun and read the new band."
+      "question": "How many checks can I run for free?",
+      "answer": "As many as you like. The on-device check has no daily count and no signup. What costs money is the cloud deep scan on the paid plans, which uses a stronger model for longer documents."
     },
     {
-      "question": "Do you offer a way to lower my score by rewriting my text for me?",
-      "answer": "No, and we never will. Cleaning up your own writing is normal work; paying someone to disguise ai generated text as yours is not something an honest detector site should sell. If you disagree with a result, [write to us](/contact/) instead."
-    },
-    {
-      "question": "Do you keep my essay?",
-      "answer": "No. Nothing from a free check is stored, and no account exists to attach it to."
+      "question": "Who runs this site?",
+      "answer": "An independent site run by its owner, with no institution behind it. It exists because students deserve a calm, honest estimate before a deadline instead of a scare or a false promise."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "SoftwareApplication",
+        "@type": "WebApplication",
         "name": "Turnitin AI Detector",
         "applicationCategory": "EducationalApplication",
-        "operatingSystem": "Any (browser)",
+        "operatingSystem": "Any (runs in the browser)",
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "A free estimate of how much academic prose reads as AI-generated, with sentence-level highlights."
+        "description": "Free browser-based ai detection estimate with per-sentence AI-likelihood highlights. No signup required; the free check never uploads your text."
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How accurate is this estimate?",
+            "name": "Will my school or teacher see that I used this checker?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No AI detector is exact. Treat the band as a smoke alarm: low usually means nothing to worry about, high means revise and rerun."
+              "text": "No. The free check runs on your own device, no account is created, and nothing about your visit is reported anywhere."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I check the same essay more than once?",
+            "name": "Is this score the same number Turnitin will give me?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The free check has no account and no daily limit."
+              "text": "No. This is an independent estimate of how strongly your text reads as AI-generated, not a prediction of an exact official number."
             }
           },
           {
             "@type": "Question",
-            "name": "What does the Pro deep scan add?",
+            "name": "Does it work for languages other than English?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Per-paragraph risk scores, an interpretation guide and a stored report on up to 8,000 words, part of the paid Pro plan — coming soon."
+              "text": "The classifier is trained mainly on English academic writing; other languages get less reliable estimates."
             }
           },
           {
             "@type": "Question",
-            "name": "Can my school see that I used this?",
+            "name": "My score came back high. How do I lower it honestly?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. There is no account to link you to a course, and results are not passed to schools."
+              "text": "Rewrite flagged sentences in your own words, add your own analysis, keep drafts and notes, and disclose legitimate AI assistance where your institution allows it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many checks can I run for free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "As many as you like. The on-device check has no daily count and no signup; cloud deep scans are on the paid plans."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who runs this site?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An independent site run by its owner, with no institution behind it."
             }
           }
         ]
       }
-    ],
-    "dateModified": "2026-11-28"
+    ]
   }
 }
