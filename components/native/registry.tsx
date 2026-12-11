@@ -8,6 +8,7 @@ import { HomePage } from "./HomePage";
 import { ContactPage } from "./ContactPage";
 import { CookiesPage } from "./CookiesPage";
 import { GptzeroVsTurnitinPage } from "./GptzeroVsTurnitinPage";
+import { HowToLowerTurnitinAiScorePage } from "./HowToLowerTurnitinAiScorePage";
 import { PricingPage } from "./PricingPage";
 import { PrivacyPage } from "./PrivacyPage";
 import { RefundPage } from "./RefundPage";
@@ -30,6 +31,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/gptzero-vs-turnitin/": GptzeroVsTurnitinPage,
+  "/how-to-lower-turnitin-ai-score/": HowToLowerTurnitinAiScorePage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/refund/": RefundPage,

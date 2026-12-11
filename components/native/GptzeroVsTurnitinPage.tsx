@@ -14,6 +14,7 @@ import {
   DataTable,
   ItemBlocks,
   FaqList,
+  renderBody,
   type DocContent,
 } from "./doc";
 
@@ -59,6 +60,12 @@ export function GptzeroVsTurnitinPage({
                   <div className="split-2">
                     <ItemBlocks items={sec.items} k={sec.id} />
                   </div>
+                  <p>
+                    {renderBody(
+                      "Whichever detector you run, a flagged draft calls for revision, not panic: the guide [How to Lower a Turnitin AI Score (Honestly)](/how-to-lower-turnitin-ai-score/) walks through each step, with a free re-check after every edit.",
+                      "related-lower-guide",
+                    )}
+                  </p>
                 </Section>
               );
             case "faq":

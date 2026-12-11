@@ -16,6 +16,7 @@ import {
   StepsList,
   FaqList,
   Figure,
+  renderBody,
   type DocContent,
 } from "./doc";
 
@@ -62,6 +63,12 @@ export function TurnitinAiDetectorAccuracyPage({
               return (
                 <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>
                   <ItemBlocks items={sec.items} k={sec.id} />
+                  <p>
+                    {renderBody(
+                      "Holding a score you want to move? The guide [How to Lower a Turnitin AI Score (Honestly)](/how-to-lower-turnitin-ai-score/) walks through the revision steps that actually lower it — and what never works.",
+                      "related-lower-guide",
+                    )}
+                  </p>
                 </Section>
               );
             case "our-methodology":
