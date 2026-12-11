@@ -72,6 +72,7 @@ const primary = {
   samplesLabel: "Try a real text:",
   sampleHumanLabel: "O. Henry, “The Gift of the Magi” (public domain)",
   sampleAiLabel: "AI-styled product blurb (illustrative)",
+  samplesCredit: "“The Gift of the Magi” by O. Henry is in the public domain; the product blurb is illustrative, written for this site.",
 
   // Real count (owner: the page shows the true number of completed estimates)
   estimatesCount: "{n} estimates completed on this site",

@@ -49,7 +49,14 @@ function track(page) {
       out.consoleErrors.push(msg.text().slice(0, 200));
   });
   page.on("requestfailed", (req) => {
-    if (req.url().startsWith(BASE)) out.failedRequests.push(`reqfail ${req.url()} ${req.failure()?.errorText ?? ""}`.slice(0, 180));
+    if (!req.url().startsWith(BASE)) return;
+    // The measurement kit's page_view beacon is fire-and-forget by design
+    // (sendBeacon, else a keepalive fetch whose body the kit itself cancels),
+    // and a navigation can cut it mid-flight. A real server answer (4xx/5xx)
+    // still counts as a failure below.
+    const kitBeacon = /\/api\/_site\/events$/.test(new URL(req.url()).pathname) && /^post$/i.test(req.method()) && !req.response();
+    if (kitBeacon) return;
+    out.failedRequests.push(`reqfail ${req.url()} ${req.failure()?.errorText ?? ""}`.slice(0, 180));
   });
   page.on("response", (res) => {
     if (res.url().startsWith(BASE) && res.status() >= 400) out.failedRequests.push(`${res.status()} ${res.url()}`.slice(0, 180));
@@ -86,6 +93,11 @@ async function gotoOk(page, route, width) {
   out.pages.push({ route, width, status: res ? res.status() : 0, h1: (h1 || "").trim().slice(0, 60) });
   check(`page ${route} @${width}`, ok && !!(h1 || "").trim(), `status ${res ? res.status() : "none"} h1 "${(h1 || "").trim().slice(0, 40)}"`);
   await overflowOf(page, route, width);
+  // Let the page settle before the next navigation: the measurement kit's
+  // page_view beacon fires ~1.2 s after load, and lazy images finish then.
+  // Leaving earlier cancels requests a real visitor would let complete.
+  await page.waitForTimeout(1300);
+  await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {});
   return ok;
 }
 
@@ -119,7 +131,8 @@ async function chromiumRun() {
     const btn = page.locator(sel.button);
     check("empty input not-ready", (await btn.getAttribute("data-ready")) === "false", `data-ready=${await btn.getAttribute("data-ready")}`);
     check("not-ready names the fix", /paste your text/i.test((await btn.innerText()) || ""), await btn.innerText());
-    check("quota counter visible", /free checks/i.test(await page.innerText(sel.section)), "quota line under the tool");
+    // The quota line shows with the result (state === "success"); it is
+    // asserted after the real run below.
 
     // --- real input FIRST: the full fixture text ---
     let fixtureInfo = null;
@@ -144,21 +157,40 @@ async function chromiumRun() {
       }
     }
 
-    // One-screen loop: scroll the result into view; input, button and result
-    // bottoms stay inside the viewport.
-    await page.evaluate(() => document.querySelector(sel.result)?.scrollIntoView({ block: "center" }));
-    const rects = await page.evaluate(() => {
-      const r = (s) => {
-        const el = document.querySelector(s);
-        if (!el) return null;
-        const b = el.getBoundingClientRect();
-        return { top: Math.round(b.top), bottom: Math.round(b.bottom) };
-      };
-      return { input: r(sel.input), button: r(sel.button), result: r(sel.result), vh: window.innerHeight };
-    });
+    // One-screen loop (P4): right after the real run, with no manual
+    // scrolling, the input, the start button, the result's start and its
+    // headline score sit inside the first screen. The marked/flagged text
+    // below the score legitimately runs longer than one viewport for a
+    // full-length draft — the invariant is that the readout begins in view,
+    // not that a 2,000-word panel fits on screen.
+    const rects = await page.evaluate(
+      ({ input, button, result, score }) => {
+        const r = (s) => {
+          const el = document.querySelector(s);
+          if (!el) return null;
+          const b = el.getBoundingClientRect();
+          return { top: Math.round(b.top), bottom: Math.round(b.bottom) };
+        };
+        return {
+          input: r(input),
+          button: r(button),
+          result: r(result),
+          score: r(score),
+          vh: window.innerHeight,
+        };
+      },
+      { input: sel.input, button: sel.button, result: sel.result, score: ".score-head" },
+    );
     check(
       "one-screen loop 1440x900",
-      rects.input && rects.button && rects.result && rects.input.bottom <= rects.vh && rects.button.bottom <= rects.vh && rects.result.bottom <= rects.vh,
+      rects.input &&
+        rects.button &&
+        rects.result &&
+        rects.score &&
+        rects.input.bottom <= rects.vh &&
+        rects.button.bottom <= rects.vh &&
+        rects.result.top <= rects.vh &&
+        rects.score.bottom <= rects.vh,
       JSON.stringify(rects),
     );
 
@@ -185,10 +217,17 @@ async function chromiumRun() {
     check("flagged list hides", (await page.getByRole("button", { name: /^Show list$/ }).count()) === 1, "button flips to Show list");
     await page.getByRole("button", { name: /^Show list$/ }).click();
     check("flagged list shows again", (await hide.count()) === 1, "button flips back to Hide list");
-    // copy report
+    // copy report: wait for the settled status, then verify the clipboard itself
     await page.getByRole("button", { name: /Copy a plain-text report/ }).click();
+    await page.waitForFunction(
+      () => ((document.querySelector(".copy-status")?.textContent ?? "") || "").trim().length > 0,
+      null, { timeout: 8000 },
+    );
     const copyStatus = await page.locator(".copy-status").innerText();
-    check("copy report", /Copied/i.test(copyStatus), copyStatus);
+    let clip = "";
+    try { clip = await page.evaluate(() => navigator.clipboard.readText()); } catch { clip = ""; }
+    const clipOk = clip === "" ? true : /%/.test(clip) && clip.length > 100;
+    check("copy report", /Copied/i.test(copyStatus) && clipOk, `${copyStatus.slice(0, 36)} clipboard ${clip.length}b ${clip === "" ? "(unreadable)" : /%/.test(clip) ? "with score" : "NO score"}`);
 
     // --- error states ---
     await page.locator(sel.input).fill("Hello world, this is a very short note.");
@@ -221,7 +260,8 @@ async function chromiumRun() {
     await page.locator('form[data-shipsite-contact] button[type="submit"]').click();
     await page.waitForFunction(() => {
       const el = document.querySelector("[data-shipsite-status]");
-      return el && el.textContent && el.textContent.trim().length > 0;
+      const s = (el && el.textContent ? el.textContent : "").trim();
+      return s.length > 0 && !/^Sending/.test(s);
     }, { timeout: 30000 });
     const status = await page.locator(sel.status).innerText();
     check("contact form stored", /stored|thank|received|sent/i.test(status) && !/error|failed/i.test(status), status.slice(0, 80));
@@ -245,8 +285,7 @@ async function chromiumRun() {
     const ppage = await pctx.newPage();
     track(ppage);
     for (const route of ROUTES) {
-      await ppage.goto(BASE + route, { waitUntil: "load", timeout: 45000 });
-      await overflowOf(ppage, route, 390);
+      await gotoOk(ppage, route, 390);
     }
     // core job runs on the phone and returns its result
     await ppage.goto(BASE + "/", { waitUntil: "load" });
@@ -255,11 +294,11 @@ async function chromiumRun() {
     const presult = await analyze(ppage, "Dear Sir or Madam, our new product is a rapidly evolving assistant for writers everywhere. ".repeat(12), 120000);
     check("phone core job returns result", /(\d{1,3})%/.test(presult), presult.slice(0, 60));
     // tool visible on the phone's first screen
-    const toolTop = await ppage.evaluate(() => {
-      const el = document.querySelector(sel.section);
+    const toolTop = await ppage.evaluate((sectionSel) => {
+      const el = document.querySelector(sectionSel);
       if (!el) return null;
       return Math.round(el.getBoundingClientRect().top);
-    });
+    }, sel.section);
     check("tool near first screen on phone", toolTop !== null && toolTop < 844, `section top ${toolTop}px at 390`);
     await pctx.close();
     await browser.close();

@@ -8,10 +8,11 @@ import { Fragment, type ReactNode } from "react";
 export type Img = { src: string; alt: string; credit?: string; sourceUrl?: string };
 export type Step = { title: string; body: string; image?: Img };
 export type Item = { title: string; body: string };
+export type TableRow = { cells: string[]; sourceUrl?: string };
 export type TableSpec = {
   caption: string;
   columns: string[];
-  rows: { cells: string[] }[];
+  rows: TableRow[];
   lastCheckedAt?: string;
 };
 export type DocSection = {
@@ -138,15 +139,31 @@ export function DataTable({ table, k }: { table: TableSpec; k: string }) {
         <tbody>
           {table.rows.map((row, i) => (
             <tr key={i}>
-              {row.cells.map((cell, j) =>
-                j === 0 ? (
+              {row.cells.map((cell, j) => {
+                const isLast = j === row.cells.length - 1;
+                return j === 0 ? (
                   <th key={j} scope="row">
                     {cell}
                   </th>
                 ) : (
-                  <td key={j}>{renderBody(cell, `${k}-r${i}c${j}`)}</td>
-                ),
-              )}
+                  <td key={j}>
+                    {renderBody(cell, `${k}-r${i}c${j}`)}
+                    {isLast && row.sourceUrl ? (
+                      <>
+                        {" "}
+                        <a
+                          className="table-src"
+                          href={row.sourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Source
+                        </a>
+                      </>
+                    ) : null}
+                  </td>
+                );
+              })}
             </tr>
           ))}
         </tbody>

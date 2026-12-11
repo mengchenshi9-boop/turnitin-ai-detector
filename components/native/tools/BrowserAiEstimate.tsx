@@ -234,7 +234,7 @@ export default function BrowserAiEstimate({ strings: t, language = "en" }: { str
         <div className="tool-label">
           <label htmlFor="ai-source">{t.pasteLabel}</label>
           <p className="tool-hint" id="ai-source-hint">
-            {t.pasteHint}
+            {t.hintLine}
           </p>
         </div>
         <div className="tool-tools">
@@ -262,7 +262,7 @@ export default function BrowserAiEstimate({ strings: t, language = "en" }: { str
           }
         }}
         placeholder={t.placeholder}
-        rows={7}
+        rows={6}
         spellCheck={false}
         aria-describedby="ai-source-hint"
       />
@@ -409,12 +409,15 @@ export default function BrowserAiEstimate({ strings: t, language = "en" }: { str
         <p className="tool-note">{t.toolNote}</p>
         <div className="tool-samples">
           <span className="samples-label">{t.samplesLabel}</span>
-          <button type="button" className="ss-link" onClick={() => loadSample(HUMAN_SAMPLE)}>
+          <button type="button" className="ss-link" data-shipsite-example onClick={() => loadSample(HUMAN_SAMPLE)}>
             {t.sampleHumanLabel}
           </button>
-          <button type="button" className="ss-link" onClick={() => loadSample(AI_SAMPLE)}>
+          <button type="button" className="ss-link" data-shipsite-example onClick={() => loadSample(AI_SAMPLE)}>
             {t.sampleAiLabel}
           </button>
+          <span className="samples-credit" data-shipsite-example-credit>
+            {t.samplesCredit}
+          </span>
         </div>
         <a className="ss-link deep-scan-link" href="/pricing/">
           {t.tryDeepScan}

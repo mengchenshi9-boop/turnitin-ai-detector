@@ -151,6 +151,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;hei
 .tool-foot{display:flex;flex-direction:column;gap:6px;border-block-start:0;padding-block-start:var(--ss-related,var(--space-s,1rem));}
 .tool-samples{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2xs,.5rem);}
 .samples-label{font-size:14px;font-weight:600;color:var(--ink);}
+.samples-credit{display:block;width:100%;font-size:13px;color:var(--ink-soft);}
 
 /* ── Sections below the tool ─────────────────────────────────────────── */
 .ss-section h2,.ss-section h1{color:var(--text);}
