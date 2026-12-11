@@ -42,7 +42,7 @@ export function TurnitinAiDetectorAccuracyPage({
 
         {c.sections.map((sec) => {
           switch (sec.id) {
-            case "official-evidence":
+            case "official-claims":
               return (
                 <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body} band>
                   {sec.table ? <DataTable table={sec.table} k={sec.id} /> : null}
@@ -52,29 +52,26 @@ export function TurnitinAiDetectorAccuracyPage({
                   {sec.image ? <Figure img={sec.image} wide /> : null}
                 </Section>
               );
-            case "false-positives":
+            case "false-positive-examples":
               return (
                 <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>
                   <ItemBlocks items={sec.items} k={sec.id} />
                   {sec.image ? <Figure img={sec.image} wide /> : null}
                 </Section>
               );
-            case "score-context":
+            case "high-score-limits":
               return (
                 <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>
                   <ItemBlocks items={sec.items} k={sec.id} />
-                  <p>
-                    {renderBody(
-                      "Holding a score you want to move? The guide [How to Lower a Turnitin AI Score (Honestly)](/how-to-lower-turnitin-ai-score/) walks through the revision steps that actually lower it — and what never works.",
-                      "related-lower-guide",
-                    )}
-                  </p>
                 </Section>
               );
-            case "our-methodology":
+            case "check-free":
               return (
                 <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body} band>
                   <StepsList steps={sec.steps} k={sec.id} />
+                  {sec.toolLine ? (
+                    <p className="tool-note">{sec.toolLine}</p>
+                  ) : null}
                   {sec.image ? <Figure img={sec.image} /> : null}
                 </Section>
               );

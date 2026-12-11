@@ -23,6 +23,8 @@ export type DocSection = {
   items?: Item[];
   table?: TableSpec;
   image?: Img;
+  /** One-line tool invitation, verbatim from the owner (may be zh-CN). */
+  toolLine?: string;
 };
 export type DocContent = {
   title: string;
