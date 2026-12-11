@@ -70,7 +70,7 @@ export function TurnitinAiDetectorAccuracyPage({
                 <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body} band>
                   <StepsList steps={sec.steps} k={sec.id} />
                   {sec.toolLine ? (
-                    <p lang="zh-CN">{sec.toolLine}</p>
+                    <p className="tool-note">{sec.toolLine}</p>
                   ) : null}
                   {sec.image ? <Figure img={sec.image} /> : null}
                 </Section>

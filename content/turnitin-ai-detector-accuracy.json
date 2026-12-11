@@ -228,7 +228,7 @@
           "body": "Rewrite the highlighted passages in your own reasoning with sources noted, paste the new draft, and compare. Most people need two passes."
         }
       ],
-      "toolLine": "文末免费自查：粘贴文本，浏览器本地出AI占比估算与逐句标色，无需注册",
+      "toolLine": "Free self-check at the end of this page: paste your text and get an estimated AI-writing share with per-sentence highlighting, right in your browser — no sign-up required.",
       "image": {
         "src": "/images/how-it-works-paste.jpg",
         "alt": "A student working on an essay at a table with a laptop",
