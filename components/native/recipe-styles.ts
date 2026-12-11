@@ -191,6 +191,9 @@ code{font-size:14px;background:var(--card);border-radius:6px;padding:2px 6px;}
 .ss-cta-primary:active{background:var(--accent-press);transform:translateY(2px);}
 .ss-cta-quiet{color:var(--text-dim);font-size:15px;text-decoration:underline;text-underline-offset:3px;padding:12px 4px;}
 .ss-cta-quiet:hover{color:var(--text);}
+/* On a cream band the quiet CTA takes the page's ink, not the ground-level grey. */
+.ss-band .ss-cta-quiet{color:var(--ink-soft);}
+.ss-band .ss-cta-quiet:hover{color:var(--ink);}
 
 /* ── Footer: darker step of the page ground ──────────────────────────── */
 .site-footer{background:var(--footer-bg);padding-block:var(--space-xl,3rem) var(--space-l,2rem);}
@@ -218,6 +221,12 @@ code{font-size:14px;background:var(--card);border-radius:6px;padding:2px 6px;}
 .page-hero-title{font-size:clamp(2.05rem,4vw,2.8rem);line-height:1.13;max-width:34ch;margin:0 0 16px;text-wrap:balance;}
 .page-hero-lead{font-size:1.06rem;line-height:1.65;color:var(--text-dim);max-width:64ch;margin:0 0 22px;text-wrap:pretty;}
 .page-hero-ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
+/* Desktop: the quiet CTA sits on the page's shared second column line (the
+   same 14rem label column + gap the section bodies use), not wherever the
+   primary button happens to end. */
+@media (min-width:64rem){.page-hero-ctas{display:grid;grid-template-columns:minmax(9rem,14rem) auto;column-gap:var(--space-l,2.25rem);align-items:center;justify-items:start;}}
+.ss-closing-action{display:flex;flex-wrap:wrap;gap:var(--ss-related,1rem);align-items:center;}
+@media (min-width:64rem){.ss-closing-action{display:grid;grid-template-columns:minmax(9rem,14rem) auto;column-gap:var(--space-l,2.25rem);align-items:center;justify-items:start;}}
 
 /* Tables anywhere in main (comparison, evidence, bands): real tables on cream. */
 main table{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);color:var(--ink);border-radius:var(--radius);overflow:hidden;font-size:15.5px;}

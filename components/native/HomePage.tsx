@@ -10,6 +10,7 @@ import { HeroTool, Section, Closing } from "../../components/Layout";
 import { SiteHeader, SiteFooter } from "../../components/site/SiteChrome";
 import BrowserAiEstimate from "./tools/BrowserAiEstimate";
 import RealCounts from "./tools/RealCounts";
+import { DataTable } from "./doc";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent, Route, SiteConfig } from "../../lib/content";
 
@@ -109,43 +110,7 @@ export function HomePage({ route, content, config }: { route: Route; content: Pa
                       ))}
                     </ol>
                   ) : null}
-                  {sec.table ? (
-                    <Fragment>
-                      <table>
-                        <caption>{sec.table.caption}</caption>
-                        <thead>
-                          <tr>
-                            {sec.table.columns.map((col) => (
-                              <th key={col} scope="col">
-                                {col}
-                              </th>
-                            ))}
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {sec.table.rows.map((row, i) => (
-                            <tr key={i}>
-                              {row.cells.map((cell, j) =>
-                                j === 0 ? (
-                                  <th key={j} scope="row">
-                                    {cell}
-                                  </th>
-                                ) : (
-                                  <td key={j}>{renderBody(cell, `${sec.id}-r${i}c${j}`)}</td>
-                                ),
-                              )}
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                      {sec.table.lastCheckedAt ? (
-                        <p className="table-note">
-                          Facts in this table last checked{" "}
-                          <time dateTime={sec.table.lastCheckedAt}>{sec.table.lastCheckedAt}</time>.
-                        </p>
-                      ) : null}
-                    </Fragment>
-                  ) : null}
+                  {sec.table ? <DataTable table={sec.table} k={sec.id} /> : null}
                   {sec.image ? <Figure img={sec.image} wide /> : null}
                 </Section>
               );
