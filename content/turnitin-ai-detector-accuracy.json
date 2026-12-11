@@ -23,7 +23,7 @@
       "items": [
         {
           "title": "Paste your text",
-          "body": "Open the free checker on our home page and paste your draft. It runs in your browser: no signup, no account. The estimate is computed by this site's own sentence-scoring code in the visitor's browser; the pasted text is never sent anywhere and nothing is stored."
+          "body": "Open the free checker on our home page and paste your draft. It runs in your browser: no signup, no account."
         },
         {
           "title": "Read your estimate and highlights",
@@ -84,7 +84,7 @@
       "items": [
         {
           "title": "An open model, running in your browser",
-          "body": "Our checker runs an open detection model entirely on your device. Your text is processed locally and never sent to a server, never stored, and never seen by us — which is also why we can show you the model itself on our methodology documentation rather than hiding it."
+          "body": "Our checker runs an open detection model entirely in your browser: the text is never uploaded and nothing is stored — which is also why we can show you the model itself on our methodology documentation rather than hiding it."
         },
         {
           "title": "Its stated limitations",
@@ -99,7 +99,7 @@
     {
       "id": "free-tier-limit",
       "title": "Where the free tier stops",
-      "body": "The browser checker is free to use, with one honest boundary: it carries a monthly limit on free checks, because each estimate costs real processing on your behalf. When you reach the limit — or when you want more than a quick pass, such as full-document checking in the cloud — the Pro deep scan takes over: your whole document checked server-side, with the same sentence-level detail. The current prices and what each tier includes are on [our pricing page](/pricing/)."
+      "body": "The browser checker is free to use, with one honest boundary: it carries a monthly limit on free checks, because each estimate costs real processing on your behalf. When you reach the limit — or when you want more than a quick pass, such as full-document checking in the cloud — the Pro deep scan is the planned next step: your whole document checked on our servers over an encrypted connection, with the same sentence-level detail. Pro is coming soon; the plans and what each tier includes are on [our pricing page](/pricing/)."
     },
     {
       "id": "start",
@@ -122,7 +122,7 @@
     },
     {
       "question": "Does the checker store my essay?",
-      "answer": "No. The estimate is computed by this site's own sentence-scoring code in the visitor's browser; the pasted text is never sent anywhere and nothing is stored — there is nothing stored to leak, sell or review. Pro deep scans process documents in the cloud, and their handling is spelled out on the pricing page."
+      "answer": "No. The estimate is computed by this site's own sentence-scoring code in the visitor's browser; the pasted text is never sent anywhere and nothing is stored — there is nothing stored to leak, sell or review. A Pro deep scan that runs on our servers is planned for launch; its handling will be spelled out on the pricing page."
     }
   ]
 }
