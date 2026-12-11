@@ -123,6 +123,7 @@ export function PageHero({ c }: { c: DocContent }) {
 export function DataTable({ table, k }: { table: TableSpec; k: string }) {
   return (
     <Fragment>
+      <div className="ss-scroll">
       <table>
         <caption>{table.caption}</caption>
         <thead>
@@ -150,6 +151,7 @@ export function DataTable({ table, k }: { table: TableSpec; k: string }) {
           ))}
         </tbody>
       </table>
+      </div>
       {table.lastCheckedAt ? (
         <p className="table-note">
           Facts in this table last checked <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>.

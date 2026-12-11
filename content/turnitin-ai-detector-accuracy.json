@@ -215,7 +215,7 @@
     },
     {
       "question": "Do I have to pay to check my essay here?",
-      "answer": "The on-device check is free, runs on your device and needs no sign-up and no count. The paid plans only add optional cloud deep scans on our server, which send your text to us. If you never need one, the free check stays free for every draft."
+      "answer": "The on-device check is free, runs on your device and needs no sign-up. It allows 40 free checks a month, counted in your own browser — enough for a month of steady drafting — and the paid plans only add optional cloud deep scans on our server, which send your text to us. The free check keeps working either way."
     }
   ],
   "schema": {
@@ -289,7 +289,7 @@
             "name": "Do I have to pay to check my essay here?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The on-device check is free, runs on your device and needs no sign-up and no count. The paid plans only add optional cloud deep scans on our server, which send your text to us."
+              "text": "The on-device check is free, runs on your device and needs no sign-up. It allows 40 free checks a month, counted in your own browser. The paid plans only add optional cloud deep scans on our server, which send your text to us."
             }
           }
         ]

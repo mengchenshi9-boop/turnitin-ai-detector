@@ -176,13 +176,10 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;hei
 .ss-scroll th{font-weight:600;color:var(--ink-soft);font-size:14px;}
 .ss-scroll td{color:var(--ink);}
 .faq-list{display:flex;flex-direction:column;gap:var(--space-xs,.75rem);}
-.faq-item{background:var(--card);border-radius:12px;padding:0;}
-.faq-item>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:14px 18px;font-weight:600;font-size:16px;color:var(--text);border-radius:12px;}
-.faq-item>summary::-webkit-details-marker{display:none;}
-.faq-item>summary::after{content:"";inline-size:8px;block-size:8px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg);flex:none;}
-.faq-item[open]>summary::after{transform:rotate(225deg);}
-.faq-item[open]>summary{color:var(--accent);}
-.faq-item>p{padding:0 18px 16px;color:var(--text-dim);font-size:15px;max-inline-size:75ch;}
+/* FAQ items are quiet open cards: the question is an h3, the answer a p. */
+.faq-item{background:var(--card);border-radius:12px;padding:16px 18px;}
+.faq-item h3{margin:0 0 8px;font-size:16px;font-weight:600;color:var(--text);line-height:1.45;}
+.faq-item>p{margin:0;padding:0;color:var(--text-dim);font-size:15px;max-inline-size:75ch;}
 blockquote{border-inline-start:3px solid var(--accent);padding-inline-start:18px;color:var(--text-dim);}
 code{font-size:14px;background:var(--card);border-radius:6px;padding:2px 6px;}
 .ss-cta-primary{display:inline-flex;align-items:center;min-height:48px;padding:13px 26px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:16px;text-decoration:none;border:2px solid var(--ink);transition:background 150ms,transform 120ms;}
@@ -214,7 +211,6 @@ code{font-size:14px;background:var(--card);border-radius:6px;padding:2px 6px;}
 
 /* Page hero: h1, one lead, the page's CTAs on the site ground. */
 .page-hero{padding:56px 0 10px;}
-.page-hero-inner{max-width:60rem;}
 .page-hero-title{font-size:clamp(2.05rem,4vw,2.8rem);line-height:1.13;max-width:34ch;margin:0 0 16px;text-wrap:balance;}
 .page-hero-lead{font-size:1.06rem;line-height:1.65;color:var(--text-dim);max-width:64ch;margin:0 0 22px;text-wrap:pretty;}
 .page-hero-ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
