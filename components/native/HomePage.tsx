@@ -214,7 +214,7 @@ export function HomePage({ route, content, config }: { route: Route; content: Pa
               );
             default:
               return (
-                <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>
+                <Section key={sec.id} id={sec.id} title={sec.title}>
                   <p>{sec.body ? renderBody(sec.body, `${sec.id}-body`) : null}</p>
                 </Section>
               );

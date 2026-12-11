@@ -2000,6 +2000,7 @@
     }
   ],
   "footerNote": "Turnitin AI Detector is an independent site run by its owner. It is not affiliated with, endorsed by or connected to Turnitin LLC, and its scores are estimates, never official Turnitin results or academic advice.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -2008,7 +2009,6 @@
       "payment_platform"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-LD2PD17M2T"
   }
