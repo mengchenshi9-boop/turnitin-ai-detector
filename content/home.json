@@ -23,13 +23,7 @@
       "steps": [
         {
           "title": "Paste your text",
-          "body": "Paste your essay, chapter or report into the box. Plain text is enough — you do not need to format it or remove citations first. A typical essay of a few thousand words is checked in seconds.",
-          "image": {
-            "src": "/images/how-it-works-paste.jpg",
-            "alt": "A student pasting an essay into a laptop at a desk",
-            "credit": "SHVETS production via Pexels",
-            "sourceUrl": "https://www.pexels.com/photo/a-person-sitting-at-the-table-9052125/"
-          }
+          "body": "Paste your essay, chapter or report into the box. Plain text is enough — no formatting or citation cleanup needed. A typical essay of a few thousand words is checked in seconds."
         },
         {
           "title": "Your device scores every sentence",
@@ -37,7 +31,7 @@
         },
         {
           "title": "Read your ai score and the highlights",
-          "body": "You get one estimated AI-writing share for the whole text and an ai writing indicator on each sentence, from low to high likelihood. Long, even, predictable sentences tend to score higher — a pattern detectors describe as low perplexity and burstiness. Use the highlights to see which parts a detector would look at hardest."
+          "body": "You get one estimated AI-writing share for the whole text and a likelihood indicator on each sentence. Long, even, predictable sentences tend to score higher; use the highlights to see which parts a detector would look at hardest."
         }
       ],
       "table": {
@@ -89,12 +83,6 @@
             "observedAt": "2026-11-28"
           }
         ]
-      },
-      "image": {
-        "src": "/images/page-margin-marked-proof.png",
-        "alt": "A hand marking printed text with a highlighter, like the per-sentence highlights this tool produces",
-        "credit": "kaboompics via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/person-using-a-blue-highlighter-pen-6958526/"
       }
     },
     {
@@ -114,49 +102,12 @@
           "title": "Detection keeps changing",
           "body": "Detectors and AI models both evolve, so the same text can score differently over time and across tools. For how Turnitin's own indicator behaves and what its scores mean, read [how accurate the Turnitin ai detector is](/turnitin-ai-detector-accuracy/), then [what an AI score means in practice](/turnitin-ai-score-meaning/)."
         }
-      ],
-      "image": {
-        "src": "/images/limits-false-positive.jpg",
-        "alt": "Printed text with markers, illustrating how detector highlights can mislead",
-        "credit": "Tara Winstead via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/blue-text-on-white-paper-8386759/"
-      }
+      ]
     },
     {
       "id": "pricing",
       "title": "Is Turnitin's AI detector free?",
-      "body": "No — you cannot buy Turnitin's AI detector as a student. Turnitin's ai writing detection is sold as part of institutional licenses that schools and universities purchase, so there is no personal plan, no per-check price and no public turnitin ai detector cost you can pay as an individual. Individual tools like ours charge for optional cloud deep scans only — see [the pricing page](/pricing/) — while the on-page check here stays free. So the honest answer to \"is turnitin ai detector free\" is: the official one is never something a student buys; a free turnitin ai checker like this one is the closest thing you can use yourself."
-    },
-    {
-      "id": "who-buys",
-      "title": "Who actually buys Turnitin",
-      "body": "Turnitin is bought by institutions, not students: universities, colleges and school districts license it alongside their learning management system, and how much does turnitin cost for students is therefore usually \"nothing directly\" — your school pays, and you meet the detector only when you submit work. That is also why you cannot sign up, pay a turnitin ai detection price or run the official check on your own draft before handing it in."
-    },
-    {
-      "id": "what-students-pay",
-      "title": "What students pay for instead",
-      "body": "Most students do not need to pay anything. A free in-browser estimate like the one on this page answers the practical question — how likely does my text read as AI-generated — before you submit. Some paid tools sell deeper cloud scans, longer documents or humanizer features; we do not sell anything that claims to rewrite or disguise your writing, and you can see what our optional plans add on [the pricing page](/pricing/). For the vast majority of checks, the free check below is enough."
-    },
-    {
-      "id": "trial-traps",
-      "title": "Free-trial traps to avoid",
-      "body": "When you search for a turnitin ai checker free, watch for these patterns: sites that call themselves \"Turnitin\" but have no connection to the company; pages that ask for an account or card before showing any score; \"free\" tools that scan only the first few sentences and paywall the rest; and humanizer or \"beat the detector\" services that claim to guarantee a low score. None of those can promise Turnitin's number, and a guarantee is a red flag. A check that runs in your browser with no signup — like the one on this page — avoids all four traps."
-    },
-    {
-      "id": "check-free-now",
-      "title": "Check yours free right now",
-      "body": "You do not need an institutional licence to get an honest signal. Use this site's free in-browser check: paste your text, and it estimates a score sentence by sentence on your own device, with sentence-level highlights — no signup, nothing uploaded. Your estimated AI score and highlights appear in seconds, right above, so you can answer the pricing question and check your draft in the same place."
-    },
-    {
-      "id": "privacy",
-      "title": "Your text stays yours",
-      "body": "The free check on this page runs in your browser. Your text is processed on your own device, never uploaded, and never stored — we could not read it even if we wanted to.",
-      "items": [
-        {
-          "title": "The only thing we never see is your essay",
-          "body": "There is no account to create, and no copy of your writing reaches our servers during a free check. Close the tab and the text is gone."
-        }
-      ]
+      "body": "No — you cannot buy Turnitin's AI detector as a student. It is sold inside institutional licenses that schools and universities purchase: there is no personal plan, no per-check price, and you never run the official check on your own draft before submitting. Individual tools like ours charge only for optional cloud deep scans — see [the pricing page](/pricing/) — while the check on this page stays free."
     },
     {
       "id": "faq",
@@ -176,10 +127,6 @@
   ],
   "faq": [
     {
-      "question": "Will my school or teacher see that I used this checker?",
-      "answer": "No. The free check runs on your own device, no account is created, and your writing is never uploaded. The page keeps one honest tally — how many free checks have run in total — with no text and nothing that identifies you. Your teacher only ever sees what you hand in, not the tools you ran beforehand."
-    },
-    {
       "question": "Is this score the same number Turnitin will give me?",
       "answer": "No, and no outside tool can honestly promise that. This is an independent estimate of how strongly your text reads as AI-generated. Use it to spot risky patterns before you submit, not as a prediction of an exact official number."
     },
@@ -194,10 +141,6 @@
     {
       "question": "How many checks can I run for free?",
       "answer": "40 free checks a month, with no signup — the count is kept in your own browser and resets at the start of each month. What costs money is the cloud deep scan on the paid plans, which uses a stronger model for longer documents; those plans open for purchase soon."
-    },
-    {
-      "question": "Who runs this site?",
-      "answer": "An independent site run by its owner, with no institution behind it. It exists because students deserve a calm, honest estimate before a deadline instead of a scare or a false promise."
     }
   ],
   "schema": {
@@ -218,14 +161,6 @@
       {
         "@type": "FAQPage",
         "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Will my school or teacher see that I used this checker?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The free check runs on your own device, no account is created, and your writing is never uploaded."
-            }
-          },
           {
             "@type": "Question",
             "name": "Is this score the same number Turnitin will give me?",
@@ -256,14 +191,6 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "40 free checks a month with no signup, counted in your own browser; cloud deep scans are on the paid plans."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Who runs this site?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "An independent site run by its owner, with no institution behind it."
             }
           }
         ]

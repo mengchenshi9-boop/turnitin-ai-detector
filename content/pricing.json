@@ -125,6 +125,10 @@
     {
       "question": "Which plan should a student pick?",
       "answer": "Most students need none of them: the free on-device check answers the question before a submission. Choose Pro if you want deeper cloud scans regularly through a term; choose Scholar if you check drafts for several people."
+    },
+    {
+      "question": "Free checkers: what should I watch out for?",
+      "answer": "Four patterns come up again and again: sites calling themselves \"Turnitin\" with no connection to the company, pages that demand an account or card before showing any score, \"free\" tools that check only the first sentences and paywall the rest, and humanizer sellers guaranteeing a low score. A check that runs in your browser with no signup — like the free one on our home page — avoids all four."
     }
   ],
   "schema": {
@@ -186,6 +190,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes. Your plan stays active until the end of the period you already paid for, and you keep your allowance until then."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Free checkers: what should I watch out for?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Four patterns come up again and again: sites calling themselves \"Turnitin\" with no connection to the company, pages that demand an account or card before showing any score, \"free\" tools that check only the first sentences and paywall the rest, and humanizer sellers guaranteeing a low score. A check that runs in your browser with no signup — like the free one on our home page — avoids all four."
             }
           }
         ]

@@ -44,36 +44,44 @@ export function TurnitinAiDetectorAccuracyPage({
           switch (sec.id) {
             case "official-claims":
               return (
-                <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body} band>
-                  {sec.table ? <DataTable table={sec.table} k={sec.id} /> : null}
-                  <div className="evidence-extras">
-                    <ItemBlocks items={sec.items} k={sec.id} />
-                  </div>
-                  {sec.image ? <Figure img={sec.image} wide /> : null}
-                </Section>
+                <div key={sec.id} id="official-evidence" className="ss-anchor">
+                  <Section id={sec.id} title={sec.title} lead={sec.body} band>
+                    {sec.table ? <DataTable table={sec.table} k={sec.id} /> : null}
+                    <div className="evidence-extras">
+                      <ItemBlocks items={sec.items} k={sec.id} />
+                    </div>
+                    {sec.image ? <Figure img={sec.image} wide /> : null}
+                  </Section>
+                </div>
               );
             case "false-positive-examples":
               return (
-                <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>
-                  <ItemBlocks items={sec.items} k={sec.id} />
-                  {sec.image ? <Figure img={sec.image} wide /> : null}
-                </Section>
+                <div key={sec.id} id="false-positives" className="ss-anchor">
+                  <Section id={sec.id} title={sec.title} lead={sec.body}>
+                    <ItemBlocks items={sec.items} k={sec.id} />
+                    {sec.image ? <Figure img={sec.image} wide /> : null}
+                  </Section>
+                </div>
               );
             case "high-score-limits":
               return (
-                <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>
-                  <ItemBlocks items={sec.items} k={sec.id} />
-                </Section>
+                <div key={sec.id} id="score-context" className="ss-anchor">
+                  <Section id={sec.id} title={sec.title} lead={sec.body}>
+                    <ItemBlocks items={sec.items} k={sec.id} />
+                  </Section>
+                </div>
               );
             case "check-free":
               return (
-                <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body} band>
-                  <StepsList steps={sec.steps} k={sec.id} />
-                  {sec.toolLine ? (
-                    <p className="tool-note">{sec.toolLine}</p>
-                  ) : null}
-                  {sec.image ? <Figure img={sec.image} /> : null}
-                </Section>
+                <div key={sec.id} id="our-methodology" className="ss-anchor">
+                  <Section id={sec.id} title={sec.title} lead={sec.body} band>
+                    <StepsList steps={sec.steps} k={sec.id} />
+                    {sec.toolLine ? (
+                      <p className="tool-note">{sec.toolLine}</p>
+                    ) : null}
+                    {sec.image ? <Figure img={sec.image} /> : null}
+                  </Section>
+                </div>
               );
             case "faq":
               return (

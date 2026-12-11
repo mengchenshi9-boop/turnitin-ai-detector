@@ -44,3 +44,6 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+
+/* In-page anchor targets: land a jump a little above the section it names. */
+.ss-anchor { scroll-margin-block-start: var(--space-xl); }
