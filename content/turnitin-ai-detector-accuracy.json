@@ -2,7 +2,7 @@
   "title": "How Accurate Is the Turnitin AI Detector? Evidence and Limits",
   "description": "What Turnitin's AI detection claims, what independent evidence shows, and why false positives happen. Check your own essay free before you submit.",
   "h1": "How accurate is the Turnitin AI detector?",
-  "heroText": "Short answer: Turnitin reports a false positive rate under 1% at the document level and cites independent research finding very high accuracy, yet no AI detector, including Turnitin's, can prove who wrote a text. Scores are evidence, not verdicts, and real students have been flagged wrongly. This page lays out what Turnitin itself claims, the gap between those numbers and real classrooms, the documented false positives on human and ESL writing, and why the same essay can score differently twice. You can check your own draft with our free AI detector before you submit: it runs on your device, and nothing you paste leaves it.",
+  "heroText": "Short answer: Turnitin reports a false positive rate under 1% at the document level, yet no AI detector — including Turnitin's — can prove who wrote a text. Below: Turnitin's official claims, the documented false positives, and a free on-device check for your draft.",
   "ctas": [
     {
       "label": "Run a free AI score check",
@@ -116,34 +116,24 @@
           }
         ],
         "lastCheckedAt": "2026-12-12"
-      },
-      "image": {
-        "src": "/images/page-margin-marked-proof.png",
-        "alt": "A student marking a printed essay draft with a highlighter",
-        "credit": "kaboompics via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/person-using-a-blue-highlighter-pen-6958526/"
       }
     },
     {
       "id": "classroom-gap",
       "title": "The gap between the 98% claim and real classrooms",
-      "body": "The figure most often quoted in coverage is 98% accuracy. Turnitin's own launch announcement was more measured: 97% of AI writing identified “in its lab,” with a false positive rate under 1 in 100. Whichever number you use, both were measured in lab conditions Turnitin controlled — not in the classrooms where the detector now runs.",
+      "body": "The figure most often quoted in coverage is 98% accuracy; Turnitin's own launch announcement was more measured (the launch figures are in the evidence table above). Both numbers were measured in lab conditions Turnitin controlled — not in the classrooms where the detector now runs.",
       "items": [
         {
           "title": "Lab conditions are not classroom conditions",
-          "body": "A lab test runs clean samples: untouched AI output and straightforward human writing. A real submission can be part-edited AI text, heavily paraphrased writing, template prose, or a group draft — the situations where detection accuracy drops are exactly the situations classrooms are full of."
+          "body": "A lab test runs clean samples: untouched AI output and straightforward human writing. Real submissions — part-edited AI text, heavily paraphrased prose, group drafts — are exactly where accuracy drops."
         },
         {
           "title": "The official rate is small but not zero",
-          "body": "Turnitin's own number — under one false positive per 100 documents in its testing — still predicts roughly one wrongly flagged paper in a course of a hundred. At a school or university grading thousands of papers, the vendor's best-case figure is still thousands of students walking into a conversation they did nothing to deserve."
-        },
-        {
-          "title": "Independent reporting found the same gap",
-          "body": "National reporting on Turnitin's launch, including the Washington Post's June 2023 investigation, questioned whether AI writing can be reliably detected at all. No independent researcher can verify the headline number, because Turnitin's model is proprietary and cannot be re-run on a shared dataset."
+          "body": "Turnitin's own number — under one false positive per 100 documents — still predicts one wrongly flagged paper in a course of a hundred, and thousands across a university's yearly grading."
         },
         {
           "title": "Turnitin itself designs the score as a first step, not a verdict",
-          "body": "Turnitin's chief product officer framed the launch score as “information to help them decide how to best handle work” — guidance for a conversation between teacher and student. A number that needs a human conversation after it is, by design, not the last word on accuracy."
+          "body": "Turnitin's chief product officer framed the launch score as “information to help them decide how to best handle work.” A number designed to start a conversation is, by design, not the last word on accuracy."
         }
       ]
     },
@@ -154,23 +144,17 @@
       "items": [
         {
           "title": "Human writing that reads as AI",
-          "body": "Formal, evenly structured prose statistically resembles AI output: uniform sentence length, predictable phrasing, quote-heavy literature reviews and template-style method sections all raise a detector's estimate. Fully human essays written this way get flagged — which is why a high score on polished academic prose is the least surprising false positive there is."
+          "body": "Formal, evenly structured prose statistically resembles AI output: uniform sentence length, predictable phrasing, quote-heavy literature reviews — a high score on polished academic prose is the least surprising false positive there is."
         },
         {
           "title": "ESL writing flagged hardest",
-          "body": "A 2023 Stanford study tested seven popular AI detectors on 91 TOEFL essays written by real non-native English students. The same detectors scored near-perfect on essays by US eighth-graders, yet they classified 61.22% of the TOEFL essays as AI-generated; 97% were flagged by at least one detector, and 19% by all seven unanimously ([Stanford HAI summary](https://hai.stanford.edu/news/ai-detectors-biased-against-non-native-english-writers), [full study](https://arxiv.org/abs/2304.02819)). Detectors lean on how predictable the writing is, and predictable prose is a feature of writing done in a second language — not evidence of AI."
+          "body": "A 2023 Stanford study ran seven popular AI detectors on 91 TOEFL essays by non-native English students: near-perfect scores on US eighth-graders, yet 61.22% of the TOEFL essays classified as AI-generated — 97% flagged by at least one detector, 19% by all seven ([Stanford HAI summary](https://hai.stanford.edu/news/ai-detectors-biased-against-non-native-english-writers), [full study](https://arxiv.org/abs/2304.02819)). Predictable prose is a feature of second-language writing, not evidence of AI."
         },
         {
           "title": "If you are flagged wrongly",
-          "body": "Ask for the sentence-level report, walk through your drafts, and offer to discuss the passages — Turnitin explicitly says its data should inform an educator's decision, never decide it. Keep drafts, outline notes and version history as you write: they are the evidence that settles a wrong flag in minutes. If a passage did score high, our [how to lower a Turnitin AI score](/how-to-lower-turnitin-ai-score/) guide walks through the honest rewrite-and-recheck loop."
+          "body": "Ask for the sentence-level report, walk through your drafts, and keep outline notes and version history as you write — they settle a wrong flag in minutes. If a passage did score high, our [how to lower a Turnitin AI score](/how-to-lower-turnitin-ai-score/) guide walks through the honest rewrite-and-recheck loop."
         }
-      ],
-      "image": {
-        "src": "/images/limits-false-positive.jpg",
-        "alt": "Printed text with highlighted lines, illustrating a flagged passage under review",
-        "credit": "Tara Winstead via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/blue-text-on-white-paper-8386759/"
-      }
+      ]
     },
     {
       "id": "score-variation",
@@ -179,22 +163,22 @@
       "items": [
         {
           "title": "Different tools, different models",
-          "body": "Each detector trains on different data, weighs different signals and sets its own threshold, so two AI detectors rarely agree on the same text. We compared the two students most often ask about in our GPTZero vs Turnitin guide."
+          "body": "Each detector trains on its own data and sets its own threshold, so two AI detectors rarely agree. Our [GPTZero vs Turnitin guide](/gptzero-vs-turnitin/) compares the two students ask about most."
         },
         {
           "title": "The same tool changes over time",
-          "body": "Turnitin has updated its model and thresholds repeatedly since the 2023 launch. A score from an earlier semester and today's score on the identical text can differ, because the model behind the number is not the same model."
+          "body": "Turnitin has updated its model and thresholds repeatedly since the 2023 launch; the model behind today's number is not the one behind last semester's score."
         },
         {
           "title": "Small input changes move the number",
-          "body": "The estimate runs over the text you submit, so added quotations, reformatted references, or a rewritten paragraph all shift it. Read the sentence-level highlights for where the model was unsure rather than treating the headline percentage as a fixed property of your essay."
+          "body": "Added quotations, reformatted references or a rewritten paragraph all shift the estimate — the sentence-level highlights show where the model was unsure."
         }
       ]
     },
     {
       "id": "high-score-limits",
       "title": "What a high score can and cannot prove",
-      "body": "A high score is a signal: it points at passages whose wording statistically resembles AI writing, and reading those highlighted sentences is the useful part. It is not a verdict: no detector can prove who wrote a text, and Turnitin states its score does not determine misconduct — the data feeds an educator's own decision under institutional policy. Treat any estimate the same way, including the one our tool gives you. For what each score band means and what to do about it, read [What Your Turnitin AI Score Means — A Plain Guide](/turnitin-ai-score-meaning/).",
+      "body": "A high score is a signal: it points at passages whose wording statistically resembles AI writing — reading the highlighted sentences is the useful part. It is not a verdict: no detector can prove who wrote a text, and Turnitin's own guidance is that the score informs an educator's decision. For what each band means, read [What Your Turnitin AI Score Means](/turnitin-ai-score-meaning/).",
       "items": [
         {
           "title": "What a high score can do",
@@ -209,7 +193,7 @@
     {
       "id": "check-free",
       "title": "Check your draft free before you submit",
-      "body": "This site is not Turnitin and does not claim its numbers. It is an independent essay checker you can use before a submission, built to answer one question fast: which parts of this draft read as AI generated text?",
+      "body": "This site is not Turnitin and does not claim its numbers. It is an independent checker that answers one question fast: which parts of this draft read as AI-generated?",
       "steps": [
         {
           "title": "Paste your draft",
@@ -221,20 +205,14 @@
         },
         {
           "title": "Read the sentence highlights",
-          "body": "You get an overall estimated AI-writing share plus the sentences that scored highest. Treat them as a list of places a reviewer might pause, not a proof of anything."
+          "body": "You get an overall estimated AI-writing share plus the sentences that scored highest. Treat them as places a reviewer might pause, not proof."
         },
         {
           "title": "Revise, then re-check",
           "body": "Rewrite the highlighted passages in your own reasoning with sources noted, paste the new draft, and compare. Most people need two passes."
         }
       ],
-      "toolLine": "Free self-check at the end of this page: paste your text and get an estimated AI-writing share with per-sentence highlighting, right in your browser — no sign-up required.",
-      "image": {
-        "src": "/images/how-it-works-paste.jpg",
-        "alt": "A student working on an essay at a table with a laptop",
-        "credit": "SHVETS production via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/a-person-sitting-at-the-table-9052125/"
-      }
+      "toolLine": "Free self-check at the end of this page: paste your text and get an estimated AI-writing share with per-sentence highlighting, right in your browser — no sign-up required."
     },
     {
       "id": "faq",
@@ -248,24 +226,12 @@
       "answer": "No. Turnitin AI Detector is an independent site run by its owner, and it is not affiliated with, endorsed by, or connected to Turnitin, LLC. We publish evidence about Turnitin's accuracy claims and offer our own free on-device estimate. For official claims, always read Turnitin's own pages, which we link to in the table above."
     },
     {
-      "question": "Did Turnitin really claim its AI detector is 98% accurate?",
-      "answer": "The figure most often quoted in coverage is 98%, but Turnitin's February 2023 launch announcement said the detector identifies 97% of AI writing “in its lab,” with a false positive rate under 1 in 100. Both numbers come from lab tests Turnitin ran on samples it selected — not from a public benchmark, which cannot exist while the model is proprietary. The gap between those lab numbers and real classrooms is what the second section above covers."
-    },
-    {
-      "question": "Can AI detectors wrongly flag non-native English writers?",
-      "answer": "Yes, and the documented rate is high. A 2023 Stanford study found seven popular detectors scored near-perfect on essays by US eighth-graders but classified 61.22% of TOEFL essays written by non-native English students as AI-generated; 97% were flagged by at least one detector and 19% by all seven unanimously. Predictable, even prose — a feature of second-language writing, not of cheating — is what the detectors read as AI."
-    },
-    {
       "question": "Is my essay Turnitin's score if I check it here?",
-      "answer": "No. Our free check runs a different model on your own device and gives an estimated AI-writing share with sentence highlights. Turnitin's score comes only from its product inside your institution's workflow. Use our estimate to find weak passages before a submission, not as a prediction of Turnitin's exact number."
+      "answer": "No. The free check above runs a different model on your own device and shows sentence highlights, not Turnitin's number — that comes only from its product inside your institution's workflow. Use the estimate to find weak passages before a submission."
     },
     {
       "question": "Which detector should I trust before I submit?",
       "answer": "None of them alone. Run more than one, read the sentence-level detail instead of the headline percentage, and judge against your own drafts. If two tools flag the same passages, those are the sections to rework in your own words. Our GPTZero vs Turnitin comparison explains how the leading tools differ."
-    },
-    {
-      "question": "Is checking my essay here free?",
-      "answer": "Yes. The check on this page is free, runs entirely in your browser and needs no sign-up or account. Nothing you paste is uploaded — the estimate is computed on your own device."
     }
   ],
   "schema": {
@@ -304,22 +270,6 @@
           },
           {
             "@type": "Question",
-            "name": "Did Turnitin really claim its AI detector is 98% accurate?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The figure most often quoted in coverage is 98%, but Turnitin's February 2023 launch announcement said the detector identifies 97% of AI writing in its lab, with a false positive rate under 1 in 100. Both numbers come from lab tests Turnitin ran on samples it selected."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can AI detectors wrongly flag non-native English writers?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. A 2023 Stanford study found seven popular detectors classified 61.22% of TOEFL essays written by non-native English students as AI-generated; 97% were flagged by at least one detector and 19% by all seven unanimously."
-            }
-          },
-          {
-            "@type": "Question",
             "name": "Is my essay Turnitin's score if I check it here?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -332,14 +282,6 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "None of them alone. Run more than one, read the sentence-level detail instead of the headline percentage, and judge against your own drafts."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is checking my essay here free?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The check on this page is free, runs entirely in your browser and needs no sign-up or account. Nothing you paste is uploaded."
             }
           }
         ]
