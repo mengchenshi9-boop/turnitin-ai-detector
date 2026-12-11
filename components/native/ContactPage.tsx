@@ -55,9 +55,7 @@ export function ContactPage({
               );
             case "how-to-write":
               return (
-                <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>
-                  <Prose text={sec.body} k={`${sec.id}-body`} />
-                </Section>
+                <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body} />
               );
             default:
               return (
