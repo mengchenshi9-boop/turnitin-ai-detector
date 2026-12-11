@@ -98,6 +98,16 @@
       "body": "Most comparison pages restate marketing claims about both detectors. We do something more useful: we run real sample essays — fully human writing, fully AI-drafted text, and mixed drafts — through this site's own tool and show you the actual results. You see the estimate band each sample lands in and exactly which sentences get highlighted, with the raw text alongside so you can judge the calls yourself. And because the tool on the home page is the same one, you can paste the same samples or your own draft and check our evidence firsthand in under a minute. What we will never do is quote a match rate between our estimates and Turnitin's official scores: we have no way to verify one, and any site claiming a figure is asking you to take it on faith. For what is actually known about the detector behind these scores, read [how accurate the Turnitin AI detector really is](/turnitin-ai-detector-accuracy/)."
     },
     {
+      "id": "false-positives-evidence",
+      "title": "The complaint that matters most: human writing flagged as AI",
+      "body": "Human-written text getting flagged as AI is the loudest complaint about AI detectors in general — and GPTZero is a frequent name in those reports. Students have documented fully original, non-native English essays scored as high AI risk, and even classic, obviously human-written books from decades ago have been run through detectors and returned AI-leaning scores. Our own caveat stands too: every detector, including the free tool on this site, can misread formal or non-native prose. That is exactly why every score here should be read with the sentence highlights, never acted on alone."
+    },
+    {
+      "id": "billing-complaints",
+      "title": "Complaints about GPTZero's billing and cancellation",
+      "body": "Beyond detection quality, students report practical traps on GPTZero's paid side: a free trial advertised at €0 that charged the full annual price on day one, and a cancellation flow with many confirmation screens where charges reportedly continued after a cancellation was confirmed. We verify none of these cases ourselves, but they are widely and repeatedly reported, and they matter if you are deciding whether to pay for a detector at all. Our own tool keeps that decision simple: the estimate on the home page is free, needs no account, and stores nothing."
+    },
+    {
       "id": "start",
       "title": "Do the check now",
       "body": "Here is the whole path, start to finish. Open the free tool on the home page, paste your draft, and read the result: an ai estimate, a band, and the sentences driving it. If you want more than a quick pass — paragraph-level risk scores, a stored report and a PDF you can bring to an advisor — that is the Pro deep scan, offered right after your result. The plan details, including what each tier costs, are on [our pricing page](/pricing/). Either way, nothing is stored and no account is needed to start."
@@ -115,6 +125,14 @@
     {
       "question": "Which one should I run before submitting?",
       "answer": "The one you can actually run yourself — and since Turnitin only scores a submission after your institution processes it, a self-serve check is the only pre-submission option that exists. Use our free tool on the home page for the estimate and sentence highlights, rewrite anything you want to stand as your own voice, and accept that the official number, if your school shares it, may differ. That gap is why we frame our result as an estimate and tell you how to read it, not as a guarantee."
+    },
+    {
+      "question": "What are the most common GPTZero complaints from students?",
+      "answer": "Yes — well-documented student complaints about GPTZero include a so-called free trial that charged the full annual price on day one, repeated charges continuing after a cancellation was confirmed, and paid credits consumed for a scan that still ended in an upgrade prompt. None of that changes how its detector reads text, but if you are picking a subscription, read the cancellation steps carefully. Our own free estimate on the home page has no account and nothing to cancel."
+    },
+    {
+      "question": "Does a 20% AI score mean 20% of my text is AI?",
+      "answer": "No — and this is the most common misreading of any AI score, Turnitin's included. The number is the share of the text the detector estimates reads as AI-written, not a probability that the whole document is AI. A 20% score on a 2,000-word essay can mean a few flagged passages, not that one fifth of your ideas came from a chatbot. Read which sentences are flagged, not just the headline percentage."
     }
   ]
 }
