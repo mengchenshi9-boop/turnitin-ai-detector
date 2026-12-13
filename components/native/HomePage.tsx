@@ -35,11 +35,21 @@ type HomeContent = {
   description?: string;
   h1?: string;
   heroText?: string;
+  lastUpdated?: string;
   ctas?: { label: string; href: string; primary?: boolean }[];
   sections: HomeSection[];
   faq?: { question: string; answer: string }[];
   schema?: unknown;
 };
+
+/** Visible last-updated marker: "13 December 2026" from an ISO date. */
+function lastCheckedLabel(iso: string | undefined): string {
+  if (!iso) return "";
+  const d = new Date(`${iso}T00:00:00Z`);
+  return Number.isNaN(d.getTime())
+    ? iso
+    : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+}
 
 /** Copy bodies carry [markdown links](url); render them as anchors. */
 function renderBody(text: string, keyPrefix: string): ReactNode[] {
@@ -91,6 +101,13 @@ export function HomePage({ route, content, config }: { route: Route; content: Pa
           <BrowserAiEstimate strings={t} />
           <RealCounts strings={t} />
         </HeroTool>
+
+        {c.lastUpdated ? (
+          <p className="table-note">
+            Facts on this page last checked{" "}
+            <time dateTime={c.lastUpdated}>{lastCheckedLabel(c.lastUpdated)}</time>.
+          </p>
+        ) : null}
 
         {c.sections.map((sec) => {
           switch (sec.id) {

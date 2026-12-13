@@ -397,7 +397,7 @@ export default function BrowserAiEstimate({ strings: t, language = "en" }: { str
               )}
             </div>
             <div className="score-actions">
-              <button type="button" className="ss-secondary copy-btn" onClick={copyReport}>
+              <button type="button" className="ss-secondary copy-btn" onClick={copyReport} data-shipsite-export="report">
                 {t.copyReport}
               </button>
               <p className="copy-status" role="status" aria-live="polite">

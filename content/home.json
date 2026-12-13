@@ -1,6 +1,7 @@
 {
   "title": "Turnitin AI Detector – Free AI Score Check",
   "description": "Free Turnitin AI detector that runs in your browser. Paste your essay, get an estimated AI score and per-sentence highlights. No signup required, nothing uploaded.",
+  "lastUpdated": "2026-12-13",
   "h1": "Turnitin AI Detector",
   "heroText": "Paste your essay and get an estimated AI score in seconds, with each sentence highlighted by how likely it reads as AI-generated. This free ai checker runs entirely in your browser — no signup required, nothing you paste is uploaded, and your text is never stored. It is an ai detection estimate to check yourself before you submit, not an official Turnitin result.",
   "ctas": [
@@ -31,7 +32,7 @@
         },
         {
           "title": "Read your ai score and the highlights",
-          "body": "You get one estimated AI-writing share for the whole text and a likelihood indicator on each sentence. Long, even, predictable sentences tend to score higher; use the highlights to see which parts a detector would look at hardest."
+          "body": "You get one estimated AI-writing share for the whole text and a likelihood indicator on each sentence. Use the highlights to see which parts a detector would look at hardest."
         }
       ],
       "table": {
@@ -103,6 +104,11 @@
           "body": "Detectors and AI models both evolve, so the same text can score differently over time and across tools. For how Turnitin's own indicator behaves and what its scores mean, read [how accurate the Turnitin ai detector is](/turnitin-ai-detector-accuracy/), then [what an AI score means in practice](/turnitin-ai-score-meaning/)."
         }
       ]
+    },
+    {
+      "id": "privacy",
+      "title": "Your text stays yours",
+      "body": "The free check on this page runs in your browser. Your text is processed on your own device, never uploaded, and never stored — we could not read it even if we wanted to."
     },
     {
       "id": "pricing",
@@ -240,7 +246,7 @@
     },
     {
       "question": "How many checks can I run for free?",
-      "answer": "40 free checks a month, with no signup — the count is kept in your own browser and resets at the start of each month. What costs money is the cloud deep scan on the paid plans, which uses a stronger model for longer documents; those plans open for purchase soon."
+      "answer": "The check on this page is free with no signup. What costs money is the cloud deep scan on the paid plans, which uses a stronger model for longer documents; those plans open for purchase soon."
     }
   ],
   "schema": {
@@ -256,7 +262,8 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Free browser-based ai detection estimate with per-sentence AI-likelihood highlights. No signup required; the free check never uploads your text."
+        "description": "Free browser-based ai detection estimate with per-sentence AI-likelihood highlights. No signup required; the free check never uploads your text.",
+        "dateModified": "2026-12-13"
       },
       {
         "@type": "FAQPage",
@@ -290,7 +297,7 @@
             "name": "How many checks can I run for free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "40 free checks a month with no signup, counted in your own browser; cloud deep scans are on the paid plans."
+              "text": "The check on this page is free with no signup; cloud deep scans are on the paid plans."
             }
           }
         ]
