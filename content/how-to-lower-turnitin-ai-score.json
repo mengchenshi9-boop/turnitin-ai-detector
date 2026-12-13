@@ -16,160 +16,141 @@
   ],
   "sections": [
     {
-      "id": "why-your-score-came-out-high",
-      "title": "Why your score came out high",
-      "body": "AI writing detectors do not read for meaning. They measure how your sentences are built: if every sentence is roughly the same length, every word choice is the most predictable one, and the rhythm never surprises the reader, the whole passage looks machine-made — even when you wrote every word of it. That is why a high score is an estimate, not evidence of misconduct: Turnitin's own guidance tells educators to treat the number as the start of a conversation, and its design goal is a very low false positive rate, not zero false positives. False positives happen to honest students for exactly the reason above — clean, formulaic academic prose reads as AI.\n\nOne thing to keep straight before we start: this site is not affiliated with Turnitin, and every score on it, including the official-style percentage, is an estimate from a detector model — not a match for the number your university sees. We say it once here and let the steps speak for the rest.",
+      "id": "which-sentences-move-the-number",
+      "title": "Which sentences move the number — and why",
+      "body": "A high score almost always comes from a specific stretch of writing, not the whole paper: the classifier flags sentences it finds predictable — short, formal, evenly rhythmed lines with few surprises. Honest writing gets flagged because human prose can share those signals too, especially in formulaic subjects. Turnitin designed the score to start a conversation with the student first, not as automatic proof; this site is independent and not affiliated with Turnitin, and its estimate reads the same texture so you can find those sentences before your instructor does.",
       "items": [
         {
-          "title": "Uniform rhythm is the trigger",
-          "body": "The detector reads statistical texture, not authorship. Consistent sentence length and predictable word patterns raise the score; varied, uneven writing lowers it."
+          "title": "The flagged sentences carry the score",
+          "body": "Detectors score the text in stretches and combine them into one number. A few predictable paragraphs can lift the whole paper into a middle or high band, while the rest of your writing reads as human."
         },
         {
-          "title": "An estimate, not a verdict",
-          "body": "A percentage is the model's best guess about how much text looks AI-written. It can be wrong in both directions, which is why institutions are told not to act on it alone."
+          "title": "Find them by their highlights, not by guessing",
+          "body": "Paste the draft into [the free homepage estimator](/) and read the sentence-level highlights: they show exactly which stretches read as AI, so you rewrite the right paragraphs instead of grinding through the whole essay."
         },
         {
-          "title": "Where false positives come from",
-          "body": "Formal templates, heavily edited prose and non-native phrasing can all produce even, predictable rhythm. If your draft scored high, that texture — not cheating — is usually the cause."
+          "title": "Rewrite from your own notes, not from a paraphraser",
+          "body": "Close the AI tab, open your notes or outline, and restate each flagged stretch the way you would explain it to a classmate. Rewriting through another tool just swaps one machine texture for another."
         }
       ]
     },
     {
-      "id": "rewrite-the-flagged-sentences",
-      "title": "Step 1: Rewrite the flagged sentences first",
-      "body": "Do not rewrite the whole paper. The score concentrates where the detector flags specific stretches, so start there. Paste your draft into the [free checker](/) and look at the sentence-level highlights: they show which sentences carry the AI-like pattern, not just how much of the paper does.",
+      "id": "own-evidence-back-into-every-claim",
+      "title": "Put your own evidence back into every claim",
+      "body": "AI-flavoured writing sounds authoritative because it commits to nothing specific. Your own reading is the opposite, and putting it back is both the honest fix and the one that changes the score.",
       "items": [
         {
-          "title": "Find the flagged stretches",
-          "body": "Read each highlighted sentence and ask: does it say anything I could not say myself? Flagged sentences are usually the generic ones — the ones that could appear in anyone's paper."
+          "title": "Make one claim your own",
+          "body": "In every paragraph, land on a point only someone who did the reading would make: a detail from your source, a contrast two authors miss, a number with its context. Generic filler is exactly what the classifier was built to recognise."
         },
         {
-          "title": "Restate the point in your own words",
-          "body": "Close the draft, say the point aloud the way you would explain it to a classmate, and type that. This is honest revision of your own writing — you are making your argument clearer, not disguising anything."
+          "title": "Quote and cite deliberately",
+          "body": "When a source says it best, quote it exactly and cite it — quotation with attribution is normal academic writing and does not raise your score the way vague paraphrase does. Citing deliberately also removes the temptation to let a tool blur the line between your words and someone else's."
         },
         {
-          "title": "This is not paraphrase-for-detection",
-          "body": "Swapping words to fool a detector changes nothing about the writing. Restating a point because you now understand it better changes everything. The first lowers nothing honestly; the second is the whole method."
+          "title": "Write better, not sneakier",
+          "body": "The same habits that lower an AI score make a stronger paper: specific evidence, a clear point per paragraph, and sentences that sound like you. You are not gaming a detector; you are taking the writing back."
         }
       ]
     },
     {
-      "id": "vary-sentence-length-and-rhythm",
-      "title": "Step 2: Vary sentence length and rhythm",
-      "body": "Two words explain most of what detectors measure, and neither is as technical as it sounds. Perplexity is how predictable each word is: AI models pick the likeliest next word, so their text is easy to predict. Burstiness is how much sentence rhythm varies: humans write a short punchy sentence, then a long winding one; AI writes sentences of similar shape back to back.",
+      "id": "break-even-rhythm",
+      "title": "Break the even rhythm of AI-sounding prose",
+      "body": "The clearest signal a classifier reads is rhythm: sentences of similar length, each with the same subject-verb-object shape, one after another. Human writing breathes. Break the pattern in the flagged stretches and the score follows.",
       "items": [
         {
-          "title": "Mix short and long on purpose",
-          "body": "Take a flagged paragraph and break one long sentence into a short one. Then combine two short ones into a longer sentence with a clause in the middle. Read it aloud: if every sentence takes the same time to say, it still reads as machine-made."
+          "title": "Mix long and short sentences",
+          "body": "Follow a long, layered sentence with a short one that lands the point. Varied length — burstiness — is the strongest human signal there is, and it is entirely under your control."
         },
         {
-          "title": "Lead with the point, sometimes",
-          "body": "Human writers sometimes open with the conclusion and then justify it, and sometimes build up to it. Machines almost always follow the same order. Varying the order of a paragraph changes its texture more than any word swap."
+          "title": "Start sentences differently",
+          "body": "If five sentences in a row open with the same phrase or the same clause shape, vary the openings: lead with the point sometimes, put a clause first other times. Template openings read as machine-made even when you typed every word."
         },
         {
-          "title": "Let some sentences be imperfect",
-          "body": "A sentence that starts with 'And' or ends on a short word is not a flaw. Perfectly balanced prose is exactly what the detector is looking for."
+          "title": "Let imperfect sentences live",
+          "body": "Polished, frictionless prose is what AI produces. A sentence that starts with \"And\", a parenthetical aside, a deliberate emphasis — these are your voice, and detectors read them as human because they are."
         }
       ]
     },
     {
-      "id": "add-your-own-evidence-and-voice",
-      "title": "Step 3: Add your own evidence and voice",
-      "body": "The previous steps fix how the writing sounds. This one fixes what it is. A paper is genuinely yours when it contains things only you could have put there: the example from your own seminar discussion, the source your lecturer mentioned in week three, the objection you raised while reading.",
+      "id": "writing-in-english-as-a-second-language",
+      "title": "Writing in English as a second language",
+      "body": "If you write in English as a second language, you carry a double risk: formulaic, carefully formal prose — the register many students are taught to aim for — shares signals with AI writing, and research and reporting have documented that non-native writing is flagged more often than native writing. The [accuracy page](/turnitin-ai-detector-accuracy/) collects that evidence. None of it means you should hide how you write; it means you should protect it.",
       "items": [
         {
-          "title": "Bring in your own reading",
-          "body": "Add one or two sources beyond the required list and engage with them — agree, disagree, connect them. Cited, integrated evidence gives the text substance no rewrite of generic prose can supply."
+          "title": "Do not over-polish into a template",
+          "body": "Resist flattening your draft into textbook formality. The sentence patterns that feel safest — rigid connectors, uniform paragraph shapes — are the ones the classifier reads as AI. Write the way you actually explain things; your phrasing, even when imperfect, is a human signal."
         },
         {
-          "title": "Make one claim that is yours",
-          "body": "Somewhere in the paper, take a position a generic answer would not take: which interpretation you find stronger and why. Generic papers are the ones that score high."
+          "title": "Check the highlights, then check them again",
+          "body": "Sentence highlights do the localising for you: instead of rewriting your whole essay, work only on the stretches the estimator marks, and re-check after each pass. Draft by draft, the flagged set shrinks while your voice stays intact."
         },
         {
-          "title": "This is writing better, not gaming a detector",
-          "body": "Everything in this step is what your instructor asked for in the first place. You are not hiding AI traces — you are producing work that deserves the grade, which is the only version of this task worth doing."
+          "title": "Keep drafts, and use your writing centre",
+          "body": "Keep every version of the essay from the first outline onward: if a flag is ever questioned, your version history is evidence of authorship no score can argue with. Your university's writing centre can also review the draft with you — a human reader beats any tool for second-language prose."
         }
       ]
     },
     {
-      "id": "what-never-works",
-      "title": "What never works (and backfires)",
-      "body": "Every tool that promises to beat the detector fails in one of two ways: either it damages the text, or it creates the exact evidence an integrity review looks for. We name them so you can skip them, not use them.",
+      "id": "free-recheck-between-drafts",
+      "title": "One free re-check between drafts",
+      "body": "Rewriting blind is the slowest way to lower a score. The loop that works: revise the flagged sentences, re-check, compare highlights, revise again. The [homepage estimator](/) makes that loop free and instant.",
       "items": [
         {
-          "title": "AI humanizers",
-          "body": "These run your text through another AI model to disguise its patterns. The output is still AI-written, still detectable by improved models, and — if your course allows no AI writing — now dishonest on top of the original problem."
+          "title": "Revise one section, then re-check it",
+          "body": "Paste the revised draft into the estimator and watch the whole-document share drop and the highlights move. You see within seconds whether the rewrite worked, before the next drafting session."
+        },
+        {
+          "title": "Nothing uploaded, no account",
+          "body": "The estimator runs in your browser: your text never leaves your device, there is no sign-up, and re-checks are unlimited. English only — other languages get a rough score."
+        },
+        {
+          "title": "Keep what changed",
+          "body": "Each re-check leaves you with a before-and-after: the draft you revised, the highlights that disappeared. Keep both. Version history is the evidence of authorship that settles any later question about the paper, and it costs you nothing to keep."
+        }
+      ]
+    },
+    {
+      "id": "humanizer-tools-not-recommended",
+      "title": "Humanizer tools: why we don't recommend them",
+      "body": "Every route that edits the text to fool a detector rather than to improve the writing eventually costs more than it saves. This is what never works, and why.",
+      "items": [
+        {
+          "title": "Humanizer tools",
+          "body": "\"Humanizers\" run your text through a rewriting model to disguise AI patterns. The output is still AI-generated, so submitting it is academic dishonesty under most policies — and detectors are trained to catch exactly these rewrites, so the score often comes back higher."
         },
         {
           "title": "Character swapping and synonym spinners",
-          "body": "Zero-width characters break the detector's parser but can corrupt your file and are trivially flagged in a document inspection. Synonym spinning produces sentences that no human would write, which is its own red flag."
+          "body": "Invisible characters, homoglyphs and aggressive synonym swapping sometimes beat a detector by corrupting the text. They also corrupt it for your instructor and for plagiarism checks, and several universities treat the attempt itself as misconduct."
         },
         {
-          "title": "Bypass tricks and 'guaranteed score reduction' services",
-          "body": "Any paid service promising a guaranteed lower score is selling something no one can guarantee a statistical estimate will do. You pay, the text comes back degraded, and you have no recourse before your deadline."
+          "title": "\"Undetectable\" bypass services",
+          "body": "Paid bypass services sell the same false promise with your draft as the input: unverifiable claims, no accountability, and a paper that still has to survive a human reader. If the writing is yours, the honest loop above lowers the score without putting your enrolment at risk."
         }
       ]
     },
     {
-      "id": "re-check-free-after-each-edit",
-      "title": "Step 4: Re-check free after each edit",
-      "body": "Work in a loop: rewrite one flagged section, re-check, read the new highlights, move on. The [free checker](/) runs entirely in your browser — no signup, and your text is not stored — so you can re-score a revision in seconds and see exactly which sentences still read as AI.",
-      "items": [
-        {
-          "title": "One section per pass",
-          "body": "Rewrite the flagged sentences of one section, paste it back, compare the highlights. Small loops keep you oriented; rewriting everything at once loses track of what changed."
-        },
-        {
-          "title": "Watch the highlights move, not just the number",
-          "body": "The percentage tells you the direction; the sentence highlights tell you what remains. Your last pass should end with highlights only on sentences you have deliberately chosen to keep as they are."
-        },
-        {
-          "title": "Need the whole document deep-checked?",
-          "body": "For a full-document cloud scan with faster results and saved history across drafts, that is what the paid plans on [our pricing page](/pricing/) add. The browser checker stays free either way."
-        }
-      ]
-    },
-    {
-      "id": "when-to-talk-to-your-instructor",
-      "title": "When to talk to your instructor",
-      "body": "If the score stays high after honest revision, or if the deadline has passed and you were flagged anyway, the next move is a conversation — not another tool. The official stance across institutions and from Turnitin itself is that a score alone is not a misconduct finding, and false positives are a documented, expected part of how these detectors work.",
-      "items": [
-        {
-          "title": "Document your process as you go",
-          "body": "Keep your drafts, outline, notes and source list from today onward. Version history is the cheapest, strongest evidence of authorship you can own — and it only exists if you keep it before the question comes up."
-        },
-        {
-          "title": "What to say if flagged",
-          "body": "Ask for a meeting, bring the drafts and sources, and walk through how the paper was written. Explain what you changed after checking your draft and why. A demonstrated process answers a statistical estimate."
-        },
-        {
-          "title": "The appeal path",
-          "body": "If your institution treats a score as proof, ask what the formal appeal process is and what evidence of authorship it accepts. Most academic misconduct procedures require more than one detector number — and where they do not, your documentation is what moves them."
-        }
-      ]
-    },
-    {
-      "id": "where-to-read-next",
-      "title": "Where to read next",
-      "body": "Two pages on this site go deeper on the number you are trying to move: [what each score band means](/turnitin-ai-score-meaning/) and [how accurate AI detectors actually are](/turnitin-ai-detector-accuracy/) — including why two detectors can disagree about the same paper. If you want to see how a general-purpose detector compares before you rely on one, the [GPTZero vs Turnitin comparison](/gptzero-vs-turnitin/) covers where their judgments diverge."
+      "id": "faq",
+      "title": "Lowering questions, answered briefly",
+      "body": "Short answers on what works, what does not, and how the free re-check fits in."
     }
   ],
   "faq": [
     {
-      "question": "Can a Turnitin AI score really be lowered honestly?",
-      "answer": "Yes — by changing the writing itself, not disguising it. Rewriting flagged sentences in your own words, mixing sentence lengths, and adding your own sources and reasoning all change the statistical texture the detector measures. The bands page explains what movement between ranges actually means."
+      "question": "How long does it take to lower an AI score honestly?",
+      "answer": "Most drafts need one focused pass: rewrite the flagged sentences, rebuild the rhythm, re-check. For a typical essay that is an evening of work, not a week. Scores in the middle band usually drop fastest because only part of the text carries the flags."
     },
     {
-      "question": "Do AI humanizers work on Turnitin?",
-      "answer": "They work briefly, then they stop working: detectors are updated specifically against humanizer output, and the text they produce is still AI-written. If your course does not allow AI writing, using one is a second integrity problem layered on the first. Nothing on this page needs one."
+      "question": "How many times can I re-check for free?",
+      "answer": "As many times as you like. The browser checker is free with no account and nothing is uploaded; re-check after every round of edits until the highlights are quiet. Very long documents are processed in segments with a per-check limit, so split a thesis-length draft into chapters when you re-check."
     },
     {
-      "question": "Why did my fully human-written text get flagged?",
-      "answer": "Because the detector measures predictability, not authorship. Formulaic academic prose, template-style paragraphs and heavily edited text can all read as AI even when every word is yours. The accuracy page goes into how often detectors are wrong and why."
+      "question": "Is lowering my AI score cheating?",
+      "answer": "No, when the writing is yours. Rewriting flagged sentences in your own voice is editing, and the score was never a grade. What is cheating: submitting AI-generated text passed through a humanizer, or buying a bypass service. This page recommends only the first path."
     },
     {
-      "question": "How many times can I re-check my text for free?",
-      "answer": "The browser checker is free to use with no signup, so you can re-run it after every edit during your revision — there is no count to keep track of. For long documents it processes text in segments with a per-check limit; the paid cloud plans handle full documents in one pass."
+      "question": "My score is high but I wrote everything myself. What do I do?",
+      "answer": "First, rewrite the highlighted sentences — formal, formulaic prose is what the classifier reads as AI, whatever wrote it. Second, keep your drafts, notes and version history: they are evidence of authorship. Third, if your institution questions the paper, ask for a conversation and bring the drafts; Turnitin designed the score to prompt exactly that conversation, not to serve as automatic proof."
     }
   ]
 }

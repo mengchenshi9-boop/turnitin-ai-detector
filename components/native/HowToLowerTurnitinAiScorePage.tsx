@@ -42,7 +42,7 @@ export function HowToLowerTurnitinAiScorePage({
           // render through Lead (markdown resolved), not Section's lead prop.
           const body = sec.body ? <Lead text={sec.body} k={sec.id} /> : null;
           switch (sec.id) {
-            case "re-check-free-after-each-edit":
+            case "free-recheck-between-drafts":
               // The page's named advantage: the free loop, on the band.
               return (
                 <Section key={sec.id} id={sec.id} title={sec.title} band>

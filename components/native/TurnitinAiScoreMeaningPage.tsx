@@ -41,28 +41,33 @@ export function TurnitinAiScoreMeaningPage({
 
         {c.sections.map((sec) => {
           switch (sec.id) {
-            case "what-the-percentage-means":
+            case "score-as-range":
+              // The reworked opener: read the number as a range, with the
+              // marked-margin figure beside it.
               return (
                 <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>
                   <ItemBlocks items={sec.items} k={sec.id} />
                   {sec.image ? <Figure img={sec.image} wide /> : null}
                 </Section>
               );
-            case "score-ranges":
+            case "score-bands":
+              // The band table, low / middle / high, on the cream band.
               return (
                 <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body} band>
                   {sec.table ? <DataTable table={sec.table} k={sec.id} /> : null}
                 </Section>
               );
-            case "lower-your-score-honestly":
+            case "next-step-band-by-band":
+              // Band-by-band interpretation: one concrete action per band.
               return (
                 <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>
                   <StepsList steps={sec.steps} k={sec.id} />
                 </Section>
               );
-            case "official-context":
+            case "recheck-revised-free":
+              // Hands the visitor to the homepage browser estimator.
               return (
-                <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>
+                <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body} band>
                   <ItemBlocks items={sec.items} k={sec.id} />
                 </Section>
               );
@@ -77,6 +82,7 @@ export function TurnitinAiScoreMeaningPage({
                 <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>
                   {sec.items ? <ItemBlocks items={sec.items} k={sec.id} /> : null}
                   {sec.table ? <DataTable table={sec.table} k={sec.id} /> : null}
+                  {sec.steps ? <StepsList steps={sec.steps} k={sec.id} /> : null}
                 </Section>
               );
           }
