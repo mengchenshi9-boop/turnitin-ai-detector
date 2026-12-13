@@ -15,6 +15,7 @@ import { Section, Closing } from "../../components/Layout";
 import { SiteHeader, SiteFooter } from "../../components/site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
 import PriceView from "./tools/PriceView";
+import SevenDayCount from "./tools/SevenDayCount";
 import {
   PageHero,
   Prose,
@@ -84,15 +85,37 @@ export function PricingPage({
                           ) : (
                             <div className="tier-soon">
                               <p className="soon-pill">{t.tierComingSoon}</p>
+                              {/* Each paid card's CTA leads with the entry
+                                  price — never a price-less label
+                                  (orq_r1y7nelee7); checkout comes back with
+                                  the platform change that turns payments on. */}
                               <a className="ss-cta-quiet tier-cta" href="/contact/">
-                                {t.tierAsk}
+                                {tier.id === "pro"
+                                  ? t.tierAskPro
+                                  : tier.id === "pro-annual"
+                                    ? t.tierAskProYearly
+                                    : tier.id === "scholar"
+                                      ? t.tierAskScholar
+                                      : t.tierAskScholarYearly}
                               </a>
+                              {/* Refund and cancellation terms beside each
+                                  paid price, in the refund copy's own wording
+                                  (orq_r1xno77g1i). */}
+                              <p className="tier-refund">
+                                {t.tierRefundLead}{" "}
+                                <a href="/refund/">{t.tierRefundPage}</a>.
+                              </p>
                             </div>
                           )}
                         </article>
                       );
                     })}
                   </div>
+                  {/* Real proof beside the offer (orq_r1xno77g1i): the true
+                      count of checks completed in the past 7 days, counted
+                      server-side from the site's own event record — the
+                      honest zero line when it is 0. */}
+                  <SevenDayCount strings={t} language="en" />
                 </Section>
               ) : null;
             case "comparison":

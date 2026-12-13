@@ -143,12 +143,22 @@ export default function BrowserAiEstimate({ strings: t, language = "en" }: { str
         const est = estimateText(source);
         setResult(est);
         setState("success");
+        // The conversion funnel's real steps (orq_r1xdolih1y): the visitor
+        // used the tool, then the result was shown. One row each, on a real
+        // completed run — never a claimed purchase (that stays server-side).
+        track("used_tool", { tool: "browser-ai-estimate", attempt_id: attempt });
         // One backend record per completed estimate (P28): no text, only the
         // counters — this is what the home page's real count reports.
         track("tool_use", {
           tool: "browser-ai-estimate",
           attempt_id: attempt,
           words: est.words,
+          pct: est.pct,
+          band: est.band.key,
+        });
+        track("got_result", {
+          tool: "browser-ai-estimate",
+          attempt_id: attempt,
           pct: est.pct,
           band: est.band.key,
         });

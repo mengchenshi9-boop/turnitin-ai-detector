@@ -105,14 +105,26 @@ export async function estimateStats(env, request) {
     // same attempt (a retried batch) collapse on attempt_id.
     const estimates = await env.DB.prepare(
       `SELECT COUNT(DISTINCT COALESCE(json_extract(props, '$.attempt_id'), id)) AS n FROM shipsite_events
-       WHERE name IN ('tool_use', 'task_complete') AND props LIKE '%"tool":"browser-ai-estimate"%'`,
+       WHERE name IN ('tool_use', 'task_complete', 'used_tool', 'got_result') AND props LIKE '%"tool":"browser-ai-estimate"%'`,
     ).first();
     const deepScans = await env.DB.prepare(
       `SELECT COUNT(DISTINCT COALESCE(json_extract(props, '$.attempt_id'), id)) AS n FROM shipsite_events
-       WHERE name IN ('tool_use', 'task_complete') AND props LIKE '%"tool":"pro-cloud-deep-scan"%'`,
+       WHERE name IN ('tool_use', 'task_complete', 'used_tool', 'got_result') AND props LIKE '%"tool":"pro-cloud-deep-scan"%'`,
     ).first();
+    // Results produced in the past 7 days (orq_r1xno77g1i): the same real
+    // completed runs, windowed to the week. Both tools count — a produced
+    // result is a result. The cutoff is the same ISO form the rows carry.
+    const cutoff = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+    const last7 = await env.DB.prepare(
+      `SELECT COUNT(DISTINCT COALESCE(json_extract(props, '$.attempt_id'), id)) AS n FROM shipsite_events
+       WHERE name IN ('tool_use', 'task_complete', 'used_tool', 'got_result') AND occurred_at >= ?`,
+    ).bind(cutoff).first();
     return json(
-      { estimates: estimates?.n ?? 0, deepScans: deepScans?.n ?? 0 },
+      {
+        estimates: estimates?.n ?? 0,
+        deepScans: deepScans?.n ?? 0,
+        last7days: last7?.n ?? 0,
+      },
       200,
       { "Cache-Control": "public, max-age=60" },
     );

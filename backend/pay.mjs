@@ -321,6 +321,19 @@ export async function checkout(env, request) {
   await env.DB.prepare(
     "INSERT INTO shipsite_orders (id, user_sub, tier, status, provider, provider_session_id, amount_usd, created_at, updated_at) VALUES (?, ?, ?, 'pending', 'stripe', ?, ?, ?, ?)",
   ).bind(id("ord"), session.user_sub, tier, checkoutSession.id, (price.unit_amount ?? 0) / 100, nowIso(), nowIso()).run();
+  // Funnel step "opened payment page": the visitor is about to reach the
+  // payment platform's hosted page. A server-written row (the browser's event
+  // route refuses reserved names — backend/engage.mjs); the payment itself
+  // stays with the existing purchase / checkout_completed rows at
+  // /api/pay/return, so nothing is counted twice.
+  await env.DB.prepare(
+    "INSERT INTO shipsite_events (id, name, path, props, visitor, occurred_at) VALUES (?, 'checkout_started', ?, ?, 'server', ?)",
+  ).bind(
+    id("evs"),
+    "/api/pay/checkout",
+    JSON.stringify({ plan: tier, test: mode(env) !== "live" }),
+    nowIso(),
+  ).run();
   return redirect(checkoutSession.url);
 }
 
