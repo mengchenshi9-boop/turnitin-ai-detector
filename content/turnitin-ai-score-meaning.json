@@ -17,9 +17,9 @@
   ],
   "sections": [
     {
-      "id": "what-the-percentage-means",
-      "title": "What the percentage means",
-      "body": "Turnitin reports one number: the share of the text it estimates was AI-written, the ai score. It is an ai detection estimate made by a classifier, the same kind of on-device classifier our free tool runs on every sentence you paste. An estimate carries uncertainty, so the number tells you where to look, never what to conclude. [Our free checker](/) gives you that estimate before your university does.",
+      "id": "score-as-range",
+      "title": "Read the number as a range, not a verdict",
+      "body": "Turnitin reports one number: the share of the text it estimates was AI-written — the AI score. It is an estimate made by a classifier, the same kind of on-device classifier our free tool runs on every sentence you paste, and an estimate carries uncertainty. So read the number as a range, not a verdict: it tells you where to look, never what to conclude. [Our free checker](/) gives you that estimate before your university does.",
       "items": [
         {
           "title": "It reads whole documents",
@@ -42,39 +42,13 @@
       }
     },
     {
-      "id": "lower-your-score-honestly",
-      "title": "Lowering a high score without cheating tools",
-      "body": "If your honest draft scored high, the fix is to make the writing demonstrably yours. Nothing below needs a humanizer or a bypass tool, and using one is exactly what integrity checks are built to catch.",
-      "steps": [
-        {
-          "title": "Write your next draft from your own notes",
-          "body": "Type it yourself, in your own voice, without opening an AI chat window in another tab. Work written by you, in one sitting with your sources open, is the only version that is safe to submit."
-        },
-        {
-          "title": "Quote and cite deliberately",
-          "body": "Short quotations with citations, and paraphrases in your own sentence patterns, give the text the uneven rhythm that human writing has. Copied AI text reads as smooth and predictable."
-        },
-        {
-          "title": "Keep your drafts",
-          "body": "Version history, notes and outlines are your evidence of authorship. If a flag is questioned, drafts settle it in minutes; a polished file with no history does not."
-        },
-        {
-          "title": "Ask your instructor to re-review",
-          "body": "If the score is high and the work is yours, ask for a conversation and bring your drafts and sources. Most institutions treat the score as one signal among several, and Turnitin says it is designed to prompt exactly that conversation."
-        },
-        {
-          "title": "Never use a humanizer",
-          "body": "Rewriting tools that disguise AI text are academic dishonesty on top of the original problem, and detectors keep improving against them. If part of the draft is genuinely AI-written, the honest move is to rewrite that part yourself or disclose it if your course allows AI use."
-        }
-      ]
-    },
-    {
-      "id": "score-ranges",
-      "title": "Reading the ranges",
-      "body": "Turnitin does not publish an official meaning for each percentage, so the bands below are practical guidance drawn from how the estimate behaves, not official thresholds. Use them to decide how much attention the number deserves.",
+      "id": "score-bands",
+      "title": "Score bands at a glance: low, middle, high",
+      "body": "Turnitin does not publish an official meaning for each percentage, so the bands below are practical guidance drawn from how the estimate behaves, not official thresholds. Grouped low, middle and high, they tell you at a glance how much attention the number deserves.",
       "table": {
         "caption": "Practical reading of a Turnitin AI score (guidance, not official thresholds)",
         "columns": [
+          "Band",
           "AI score",
           "What it usually means",
           "What to do"
@@ -82,6 +56,7 @@
         "rows": [
           {
             "cells": [
+              "Low",
               "0%",
               "No part of the text was estimated as AI-written",
               "Submit as you would any paper"
@@ -92,6 +67,7 @@
           },
           {
             "cells": [
+              "Low",
               "1–19%",
               "Mostly human; small stretches may read as AI even when you wrote them",
               "Usually ignored on its own; keep drafts if your course is strict"
@@ -102,6 +78,7 @@
           },
           {
             "cells": [
+              "Middle",
               "20–49%",
               "Part of the paper reads as AI-written to the classifier",
               "Check the highlighted sentences; rewrite flagged parts in your own voice"
@@ -112,6 +89,7 @@
           },
           {
             "cells": [
+              "Middle",
               "50–79%",
               "Large parts read as AI-written; a conversation with your instructor is likely",
               "Rewrite the flagged sections yourself before submitting"
@@ -122,6 +100,7 @@
           },
           {
             "cells": [
+              "High",
               "80–100%",
               "Nearly the whole text reads as AI-written",
               "If you wrote it, bring drafts and sources to the review; if not, rewrite it honestly"
@@ -134,9 +113,47 @@
       }
     },
     {
-      "id": "official-context",
-      "title": "What Turnitin says about its own numbers",
-      "body": "The claims that matter come from Turnitin and from independent reporting on the detector, and both are worth reading before you panic about a number.",
+      "id": "band-meanings",
+      "title": "What each band means for your submission",
+      "body": "The same percentage reads differently depending on where it falls. Here is what each band means for the paper you are about to submit.",
+      "items": [
+        {
+          "title": "Low band (0–19%): submit with confidence",
+          "body": "Your text does not trip the classifier. Small stretches flagged inside an otherwise human paper are usually ignored on their own — instructors read the whole number against the writing in front of them. Submit as you would any paper."
+        },
+        {
+          "title": "Middle band (20–79%): the highlights decide",
+          "body": "Part of the paper reads as machine-made to the classifier, honestly written or not. Before you submit, look at which sentences carry the score: generic, evenly rhythmed passages are the usual cause, and rewriting those in your own voice is what moves the number."
+        },
+        {
+          "title": "High band (80–100%): act before you submit",
+          "body": "Nearly the whole text reads as AI-written. If you wrote it, this is almost always a style signal — formal, formulaic prose is exactly what the classifier is tuned to — but it is also the band where a conversation with your instructor becomes likely, so fix the texture and document your process before the deadline."
+        }
+      ]
+    },
+    {
+      "id": "why-numbers-move",
+      "title": "Same essay, different day: why the number moves",
+      "body": "Re-score the same essay a day later, or after a light edit, and the number can move. That movement is built into how the estimate works, not a sign that your draft changed behind your back.",
+      "items": [
+        {
+          "title": "The score is summed from segments",
+          "body": "Detectors score the text in stretches and combine the results, so a small change near a boundary — one sentence reworded, a paragraph break added — can shift which stretch crosses the flag line. A few points of movement between runs is noise, not a trend."
+        },
+        {
+          "title": "Wording edits change the estimate",
+          "body": "The classifier reads texture, not meaning. Swapping to a more common word or smoothing a sentence raises its predictability; breaking an even rhythm lowers it. Two drafts that argue the same point can therefore score differently."
+        },
+        {
+          "title": "Detectors get updated — and disagree",
+          "body": "Detector models are revised over time, and different detectors do not agree with each other about the same paper. Never compare a number from one tool with a number from another, or from an older version of the same one. [The accuracy page](/turnitin-ai-detector-accuracy/) goes deeper on why estimates vary."
+        }
+      ]
+    },
+    {
+      "id": "high-band-not-proof",
+      "title": "A high band is not proof: what schools actually do",
+      "body": "The claims that matter come from Turnitin and from independent reporting on the detector, and both are worth reading before you panic about a number. A high band starts a review; it does not end one.",
       "items": [
         {
           "title": "Turnitin's lab figures",
@@ -151,14 +168,52 @@
           "body": "Turnitin built the detector on a large dataset of academic writing, which is why essays and reports score most reliably and unusual formats can behave oddly. [Turnitin's launch blog](https://www.turnitin.com/blog/sneak-preview-of-turnitins-ai-writing-and-chatgpt-detection-capability)"
         },
         {
-          "title": "Compare before you submit",
-          "body": "Detectors disagree with each other. If a number decides whether you submit, run a second estimate, such as [GPTZero compared with Turnitin](/gptzero-vs-turnitin/), and read [what detectors can and cannot measure](/turnitin-ai-detector-accuracy/)."
+          "title": "What schools do with the number",
+          "body": "Most institutions treat the score as one signal among several: they read the paper, talk to the student, and look at evidence of process before any finding. If a flag is questioned, your drafts, notes and version history settle it in minutes — a polished file with no history does not."
+        }
+      ]
+    },
+    {
+      "id": "next-step-band-by-band",
+      "title": "Your next step, band by band",
+      "body": "Whatever your number says, the next move is concrete. Find your band below and do that one thing.",
+      "steps": [
+        {
+          "title": "Low band: submit, keep your drafts",
+          "body": "Hand the paper in as you would any other, but keep your notes, outline and version history from today onward. Drafts cost nothing to keep and are the evidence of authorship that answers any later question."
+        },
+        {
+          "title": "Middle band: rewrite the flagged sentences in your own voice",
+          "body": "Paste the draft into [the free checker](/), read the sentence highlights, and restate each flagged stretch the way you would explain it to a classmate. The [full honest method](/how-to-lower-turnitin-ai-score/) walks through every step."
+        },
+        {
+          "title": "High band: rework the flagged sections and document your process",
+          "body": "Rewrite the flagged sections yourself — no humanizer, no bypass tool — and keep every draft along the way. If the deadline is tight or the score stays high after honest revision, ask your instructor for a conversation and bring your drafts and sources: Turnitin designed the score to prompt exactly that conversation."
+        }
+      ]
+    },
+    {
+      "id": "recheck-revised-free",
+      "title": "Re-check a revised draft free, in your browser",
+      "body": "Rewrite a section, then see what changed before you submit. The [homepage estimator](/) runs the same kind of estimate in your browser: paste your text and get a whole-document AI share, with nothing uploaded and no account.",
+      "items": [
+        {
+          "title": "Paste text, see the whole-document share",
+          "body": "Paste the revised draft and the estimator returns one number — the share of the text it estimates was AI-written — the same reading as the bands above, before your university ever sees the paper."
+        },
+        {
+          "title": "Sentence-level highlights show what to fix",
+          "body": "Below the number, each sentence is highlighted by how much it reads as AI. The highlights tell you which stretch to rewrite next, instead of guessing from the total alone."
+        },
+        {
+          "title": "Re-check free after every edit",
+          "body": "There is no count to keep track of: re-check after each round of edits, as many times as your revision needs. English only — other languages get a rough score."
         }
       ]
     },
     {
       "id": "faq",
-      "title": "Questions students ask",
+      "title": "Questions about cutoffs, 0% and 100%",
       "body": "The answers below cover what students ask after seeing a number: proof, false positives, thresholds and what this site's estimate adds. Each one stands on its own; the sections above explain the score itself."
     }
   ],
