@@ -236,7 +236,7 @@
     },
     {
       "question": "How is this site's free estimate different from Turnitin's score?",
-      "answer": "This site runs a sentence-level classifier in your browser: paste text, get an estimated AI-writing share and per-sentence highlighting, and nothing is uploaded. It gives you the same kind of estimate before submission so you can fix flagged passages early. It is not the official Turnitin product and does not see your university's account."
+      "answer": "It gives you the same kind of estimate before submission, so you can fix flagged passages early — run it in the free check below. It is not the official Turnitin product and does not see your university's account."
     },
     {
       "question": "Does the number measure plagiarism too?",
@@ -304,7 +304,7 @@
             "name": "How is this site's free estimate different from Turnitin's score?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "This site runs a sentence-level classifier in your browser with nothing uploaded, giving an estimated AI-writing share before submission. It is not the official Turnitin product."
+              "text": "It gives an estimated AI-writing share before submission so you can fix flagged passages early. It is not the official Turnitin product."
             }
           },
           {
