@@ -60,12 +60,22 @@ const primary = {
   errorTooShort:
     "That is too little text to estimate. Paste at least 150 words — a paragraph or two — for a score you can trust.",
   errorTooLarge: "This is over the 3,000-word limit. Split it and check the part you care about.",
-  overLimitPlansLink: "See what deep scans on the paid plans add",
+  overLimitPlansLink: "Get Pro — $9.99/mo · deep scans for long drafts, coming soon",
   quotaLine: "{used} of {total} free checks used this month",
   quotaExhausted: "You've used all {total} free checks for this month. The count resets next month.",
-  quotaPlansLink: "See the plans — deep scans are coming soon",
+  quotaPlansLink: "Get Pro — $9.99/mo · deep scans coming soon",
   tierComingSoon: "Deep scans coming soon",
-  tierAsk: "Ask about deep scans",
+  // Paid plans are not purchasable yet (free-first launch), so each paid
+  // card's CTA asks — but it leads with the entry price, never a price-less
+  // label (conversion review orq_r1y7nelee7).
+  tierAskPro: "Get Pro — $9.99/mo · coming soon",
+  tierAskProYearly: "Get Pro — $99/yr · coming soon",
+  tierAskScholar: "Get Scholar — $19.99/mo · coming soon",
+  tierAskScholarYearly: "Get Scholar — $199/yr · coming soon",
+  // Refund and cancellation terms beside each paid price: the refund copy's
+  // own wording, one plain line linking /refund/ (orq_r1xno77g1i).
+  tierRefundLead: "Cancel at any time — refund terms on our",
+  tierRefundPage: "refunds and cancellations page",
   errorGeneric: "Something went wrong while scoring. Try again.",
 
   // Samples (real, credited texts; CC0/public domain)
@@ -78,8 +88,15 @@ const primary = {
   estimatesCount: "{n} estimates completed on this site",
   estimatesCountOne: "1 estimate completed on this site",
 
+  // The pricing page's real proof (orq_r1xno77g1i): checks completed in the
+  // past 7 days, counted server-side from the site's own event record. The
+  // zero line is the honest one — never a fabricated count.
+  checks7d: "{n} real checks in the past 7 days",
+  checks7dOne: "1 real check in the past 7 days",
+  checks7dZero: "No checks completed here in the past 7 days yet — this count only ever shows checks actually completed on this site.",
+
   // Small links under the tool
-  tryDeepScan: "What a deep scan adds",
+  tryDeepScan: "Get Pro — $9.99/mo · see what deep scans add",
   clearLabel: "Clear",
 
   // Chrome nav labels
@@ -114,7 +131,7 @@ const primary = {
   // Paywall moments on the home tool (offer = the pricing contract's entry
   // offer, Pro monthly; limit = the contract's free/paid word ceilings)
   paywallOfferButton: "Get Pro — $9.99/mo",
-  paywallOfferTerms: "30 deep scans a month · cancel anytime",
+  paywallOfferTerms: "30 deep scans a month · cancel at any time",
   paywallOfferTitle: "Your estimate ran on your device. A deep scan adds paragraph-level detail.",
   paywallOfferBullet1: "Cloud deep scans on our server with paragraph-level scores",
   paywallOfferBullet2: "Up to 10,000 words per scan — more than 3× the free check",
