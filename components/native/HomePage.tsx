@@ -3,7 +3,10 @@
 // content/home.json in their array order, each composed for its own job:
 // how-it-works as steps + the free-vs-deep table + the highlighter proof,
 // limitations on a band with the false-positive figure, privacy, FAQ,
-// the not-affiliated note, and the closing that ends back at the tool.
+// the not-affiliated note, the closing, then the free-first record's
+// sections (why it's free → where it runs → what it looks at → not
+// Turnitin's score → who uses it → free FAQ → check your draft now),
+// each handing back to the on-device tool.
 
 import { Fragment, type ReactNode } from "react";
 import { HeroTool, Section, Closing } from "../../components/Layout";
@@ -155,6 +158,49 @@ export function HomePage({ route, content, config }: { route: Route; content: Pa
                 <Section key={sec.id} id={sec.id} title={sec.title}>
                   <p>{sec.body ? renderBody(sec.body, `${sec.id}-body`) : null}</p>
                 </Section>
+              );
+            case "why-free":
+            case "where-it-runs":
+            case "what-it-looks-at":
+            case "who-uses-it":
+              return (
+                <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>
+                  {sec.items?.map((item, i) => (
+                    <div key={i} className="limit-item">
+                      <h3>{item.title}</h3>
+                      <p>{renderBody(item.body, `${sec.id}-item-${i}`)}</p>
+                    </div>
+                  ))}
+                </Section>
+              );
+            case "not-turnitin-score":
+              return (
+                <Section key={sec.id} id={sec.id} title={sec.title}>
+                  <p>{sec.body ? renderBody(sec.body, `${sec.id}-body`) : null}</p>
+                </Section>
+              );
+            case "free-faq":
+              return (
+                <Section key={sec.id} id={sec.id} title={sec.title}>
+                  <div className="faq-list">
+                    {sec.items?.map((q, i) => (
+                      <div key={i} className="faq-item">
+                        <h3>{q.title}</h3>
+                        <p>{renderBody(q.body, `${sec.id}-faq-${i}`)}</p>
+                      </div>
+                    ))}
+                  </div>
+                </Section>
+              );
+            case "check-now":
+              return (
+                <Closing
+                  key={sec.id}
+                  id={sec.id}
+                  title={sec.title}
+                  line={sec.body}
+                  action={<a className="ss-cta-primary" href="/#tool">{ctas[0]?.label}</a>}
+                />
               );
             case "start-now":
               return (

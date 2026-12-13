@@ -123,6 +123,106 @@
       "id": "start-now",
       "title": "Check your text before you submit",
       "body": "One paragraph, one estimate, before your deadline."
+    },
+    {
+      "id": "why-free",
+      "title": "Why it's free: no upload, no sign-up, no charge at all",
+      "body": "The check on this page costs nothing, asks for no account, and never sends your text anywhere. That is the whole deal — there is no trial waiting to become a bill.",
+      "items": [
+        {
+          "title": "No upload",
+          "body": "Your draft is scored on your own device. Nothing you paste leaves the browser, so there is no copy of your essay sitting on a server — nothing to leak, nothing to sell, nothing to keep."
+        },
+        {
+          "title": "No sign-up",
+          "body": "No email address, no student ID, no password. Open the page, paste your text, read the estimate. We never learn who you are, because we never need to."
+        },
+        {
+          "title": "No charge — and no trial that quietly becomes one",
+          "body": "Plenty of 'free' AI detectors run you into a trial that silently rolls into a full year's subscription, and still flag purely human writing as AI. This site does neither: the check is free, permanently, there is no card to enter, and we say plainly what an estimate can and cannot tell you."
+        }
+      ]
+    },
+    {
+      "id": "where-it-runs",
+      "title": "Where the estimate runs: your browser, not a server",
+      "body": "The classifier is JavaScript running in this tab. Your text never travels.",
+      "items": [
+        {
+          "title": "Scoring happens on your machine",
+          "body": "The sentence-level classifier is downloaded with the page and runs locally. The speed you see is your device's speed — there is no distant server, no queue, and no rate limit imposed from outside."
+        },
+        {
+          "title": "Nothing is stored anywhere",
+          "body": "No log, no database, no analytics on what you pasted. Even your monthly check count is kept in your own browser's storage, not in an account on ours."
+        },
+        {
+          "title": "Free use needs no account",
+          "body": "Because the estimate runs where you are, there is nothing to sign in to. The tool works the same on the first visit and the hundredth."
+        }
+      ]
+    },
+    {
+      "id": "what-it-looks-at",
+      "title": "What it looks at: whole-document estimate plus sentence-level highlighting",
+      "body": "One result, two levels: a share for the whole document, and a likelihood indicator on every sentence inside it.",
+      "items": [
+        {
+          "title": "One score for the whole document",
+          "body": "The estimate reads as a percentage — the share of the text that this classifier reads as AI-generated. Treat it as a range and a signal, not a verdict."
+        },
+        {
+          "title": "A highlight on every sentence",
+          "body": "Each sentence gets its own likelihood indicator, so you can see which paragraphs a detector would look at hardest instead of guessing where a single number came from."
+        },
+        {
+          "title": "What the classifier reads",
+          "body": "It reads how the sentences are built: long, even, predictable passages tend to score higher; varied rhythm and your own analysis tend to score lower. The highlights show you exactly where that pattern lives in your draft."
+        }
+      ]
+    },
+    {
+      "id": "not-turnitin-score",
+      "title": "What it can't tell you: this is not Turnitin's score",
+      "body": "No independent tool can see inside Turnitin's institutional model, so no outside site — this one included — can promise the number your school's check will show. Read the estimate as preparation: it flags the patterns that detectors tend to punish, and a high estimate is your cue to revise, not a prophecy. If you want to see how another popular detector approaches the same question, our [gptzero vs turnitin](/gptzero-vs-turnitin/) comparison walks through what each one detects and where they disagree."
+    },
+    {
+      "id": "who-uses-it",
+      "title": "Who uses it before submitting",
+      "body": "The same thirty-second habit, at three different desks:",
+      "items": [
+        {
+          "title": "Students before an essay deadline",
+          "body": "Paste the draft the night before, read the highlights, rewrite the flagged sentences in your own words, and submit something you can defend."
+        },
+        {
+          "title": "Thesis and dissertation writers",
+          "body": "Chapters accumulate over months and borrow phrasing from many sources. A whole-document estimate catches the accumulated pattern one chapter at a time, before the final submission."
+        },
+        {
+          "title": "Non-native English writers",
+          "body": "Formal, evenly structured academic English is exactly what detectors flag most — sometimes for writing that is entirely your own. Checking before submission shows you which passages read as risky, so you can add your own analysis where it counts."
+        }
+      ]
+    },
+    {
+      "id": "free-faq",
+      "title": "Common questions: is it really free, and how many checks?",
+      "items": [
+        {
+          "title": "Is it really free?",
+          "body": "Yes. No card, no trial, no meter that flips to a paywall after three checks. The whole-document estimate, the per-sentence highlights and the download of your results all cost nothing, on every visit."
+        },
+        {
+          "title": "How many times can I check?",
+          "body": "40 checks a month, counted in your own browser and reset at the start of each month. No account is involved — the count is yours, kept on your device, and signing up for one would change nothing about the estimate."
+        }
+      ]
+    },
+    {
+      "id": "check-now",
+      "title": "Check your draft now",
+      "body": "Paste the full text and run the sentence-level estimate right here on the page — it runs locally in your browser, nothing is uploaded, and no sign-up is needed."
     }
   ],
   "faq": [
