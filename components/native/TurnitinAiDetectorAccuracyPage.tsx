@@ -63,14 +63,6 @@ export function TurnitinAiDetectorAccuracyPage({
                   </Section>
                 </div>
               );
-            case "high-score-limits":
-              return (
-                <div key={sec.id} id="score-context" className="ss-anchor">
-                  <Section id={sec.id} title={sec.title} lead={sec.body}>
-                    <ItemBlocks items={sec.items} k={sec.id} />
-                  </Section>
-                </div>
-              );
             case "check-free":
               return (
                 <div key={sec.id} id="our-methodology" className="ss-anchor">

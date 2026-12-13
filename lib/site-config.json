@@ -9,7 +9,7 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Turnitin AI Detector – Free AI Score Estimate Before You Submit",
+      "title": "Turnitin AI Detector – Free AI Score Check",
       "description": "Free Turnitin AI detector that runs in your browser. Paste your essay, get an estimated AI score and per-sentence highlights. No signup required, nothing uploaded.",
       "index": true,
       "canonical": "/",
@@ -76,7 +76,7 @@
     {
       "path": "/turnitin-ai-detector-accuracy/",
       "contentKey": "turnitin-ai-detector-accuracy",
-      "title": "How Accurate Is the Turnitin AI Detector? Evidence and Limits",
+      "title": "How Accurate Is the Turnitin AI Detector?",
       "description": "What Turnitin's AI detection claims, what independent evidence shows, and why false positives happen. Check your own essay free before you submit.",
       "index": true,
       "canonical": "/turnitin-ai-detector-accuracy/",
@@ -104,7 +104,7 @@
     {
       "path": "/turnitin-ai-score-meaning/",
       "contentKey": "turnitin-ai-score-meaning",
-      "title": "What Your Turnitin AI Score Means – Bands and False Positives",
+      "title": "Turnitin AI Score Meaning – Bands and False Positives",
       "description": "A Turnitin AI score is a percentage estimate, not a verdict. See what each band means, why honest work gets flagged, and how to lower the score without cheating tools.",
       "index": true,
       "canonical": "/turnitin-ai-score-meaning/",
@@ -132,7 +132,7 @@
     {
       "path": "/gptzero-vs-turnitin/",
       "contentKey": "gptzero-vs-turnitin",
-      "title": "GPTZero vs Turnitin: Which AI Detector to Use Before You Submit",
+      "title": "GPTZero vs Turnitin: Which to Use Before You Submit",
       "description": "GPTZero and Turnitin serve different jobs. Compare free access, privacy, pricing and accuracy, and pick the right AI check before you submit your essay.",
       "index": true,
       "canonical": "/gptzero-vs-turnitin/",
@@ -1439,8 +1439,8 @@
       "attribution": "Abdelrahman Ahmed via Pexels",
       "kind": "decorative",
       "role": "section-media",
-      "route": "/",
-      "sectionId": "privacy",
+      "route": "/privacy/",
+      "sectionId": "free-check",
       "recordKey": null,
       "generatedSvg": null,
       "generationPrompt": null,
