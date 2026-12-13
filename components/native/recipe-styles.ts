@@ -12,7 +12,8 @@ export const recipeStyles: string = `/* Self-hosted fonts (public/fonts/), loade
 
 :root{--background:#131C2A;--panel:#F6F1E4;--panel-alt:#E9E2CF;--surface:var(--panel);--surface-alt:var(--panel-alt);--text:#EDF1F5;--text-dim:#B9C1CE;--ink:#1C2433;--ink-soft:#43506B;--accent:#F2B33D;--accent-deep:#DD9C1E;--accent-press:#C7891A;--gold-ink:#8F6205;--accent-ink:var(--gold-ink);--accent-muted:#AD955F;--paper:#FFFFFF;--on-accent:#1C2433;--mark:rgba(242,179,61,.32);--radius:14px;--radius-small:10px;--radius-control:10px;--line:#5F6B7E;--line-soft:#B9B29C;--text-muted:var(--text-dim);--band:#1A2434;--card:#1A2434;--footer-bg:#0F1622;color-scheme:dark;}
 body{background:var(--background);color:var(--text);font-family:'Public Sans',system-ui,sans-serif;line-height:1.6;font-size:16px;}
-h1,h2,h3{font-family:'Bitter',Georgia,serif;font-weight:600;letter-spacing:-0.01em;}
+h1,h2,h3{font-family:'Bitter',Georgia,serif;font-weight:600;letter-spacing:-0.01em;text-wrap:balance;}
+p,li{text-wrap:pretty;}
 ::selection{background:var(--accent);color:var(--on-accent);}
 
 /* Base: the reset the look assumes (the page ships no utility framework). */
@@ -108,7 +109,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;hei
 @media (max-width:63.99rem){.header-links,.header-guides{display:none;}.header-end{margin-inline-start:auto;}}
 
 /* ── Hero and the real counter ───────────────────────────────────────── */
-.ss-hero-lead,.ss-head .ss-lead{color:var(--text-dim);}
+.ss-hero-lead,.ss-head .ss-lead{color:var(--text-dim);max-inline-size:55rem;text-wrap:balance;}
 .ss-count{margin:0;font-size:14px;color:var(--text-dim);font-variant-numeric:tabular-nums;}
 
 /* ── Tool internals (on the cream card) ──────────────────────────────── */

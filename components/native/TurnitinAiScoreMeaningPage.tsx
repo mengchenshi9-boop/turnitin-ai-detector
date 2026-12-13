@@ -43,26 +43,46 @@ export function TurnitinAiScoreMeaningPage({
           switch (sec.id) {
             case "score-as-range":
               // The reworked opener: read the number as a range, with the
-              // marked-margin figure beside it.
+              // marked-margin figure beside it. Carries the frozen copy's
+              // anchor: what-the-percentage-means.
               return (
-                <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>
-                  <ItemBlocks items={sec.items} k={sec.id} />
-                  {sec.image ? <Figure img={sec.image} wide /> : null}
-                </Section>
+                <div key={sec.id} id="what-the-percentage-means" className="ss-anchor">
+                  <Section id={sec.id} title={sec.title} lead={sec.body}>
+                    <ItemBlocks items={sec.items} k={sec.id} />
+                    {sec.image ? <Figure img={sec.image} wide /> : null}
+                  </Section>
+                </div>
               );
             case "score-bands":
               // The band table, low / middle / high, on the cream band.
+              // Carries the frozen copy's anchor: score-ranges.
               return (
-                <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body} band>
-                  {sec.table ? <DataTable table={sec.table} k={sec.id} /> : null}
-                </Section>
+                <div key={sec.id} id="score-ranges" className="ss-anchor">
+                  <Section id={sec.id} title={sec.title} lead={sec.body} band>
+                    {sec.table ? <DataTable table={sec.table} k={sec.id} /> : null}
+                  </Section>
+                </div>
               );
             case "next-step-band-by-band":
               // Band-by-band interpretation: one concrete action per band.
+              // Carries the frozen copy's anchor: lower-your-score-honestly
+              // (the honest rewrite method, no humanizer).
               return (
-                <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>
-                  <StepsList steps={sec.steps} k={sec.id} />
-                </Section>
+                <div key={sec.id} id="lower-your-score-honestly" className="ss-anchor">
+                  <Section id={sec.id} title={sec.title} lead={sec.body}>
+                    <StepsList steps={sec.steps} k={sec.id} />
+                  </Section>
+                </div>
+              );
+            case "high-band-not-proof":
+              // Turnitin's and the press's own published numbers, with
+              // sources — the frozen official-context anchor.
+              return (
+                <div key={sec.id} id="official-context" className="ss-anchor">
+                  <Section id={sec.id} title={sec.title} lead={sec.body}>
+                    <ItemBlocks items={sec.items} k={sec.id} />
+                  </Section>
+                </div>
               );
             case "recheck-revised-free":
               // Hands the visitor to the homepage browser estimator.

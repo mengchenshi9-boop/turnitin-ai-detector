@@ -36,7 +36,6 @@
       ],
       "table": {
         "caption": "What you get free versus what a paid plan adds",
-        "lastCheckedAt": "2026-12-13",
         "columns": [
           "What the check gives you",
           "Free check on this page",
@@ -111,11 +110,6 @@
       "body": "No — you cannot buy Turnitin's AI detector as a student. It is sold inside institutional licenses that schools and universities purchase: there is no personal plan, no per-check price, and you never run the official check on your own draft before submitting. Individual tools like ours charge only for optional cloud deep scans — see [the pricing page](/pricing/) — while the check on this page stays free."
     },
     {
-      "id": "faq",
-      "title": "Questions students ask before checking",
-      "body": "Short answers to the questions that come up right before a deadline. Anything about prices and plan limits is on the pricing page, not here."
-    },
-    {
       "id": "not-affiliated",
       "title": "Independent, and honest about it",
       "body": "Turnitin AI Detector is an independent site run by its owner. It is not affiliated with, endorsed by, or connected to Turnitin, LLC ([the company behind the official detector](https://www.turnitin.com/press/turnitin-announces-ai-writing-detector-and-ai-writing-resource-center-for-educators)) or any university. We do not sell anything that claims to rewrite or disguise your writing — tools that promise to beat a detector sit badly with academic integrity, and we will not take that trade. If a result here looks wrong or a feature is missing, [tell us through the message form on our contact page](/contact/) and include the text you checked and the score you expected."
@@ -128,7 +122,7 @@
     {
       "id": "why-free",
       "title": "Why it's free: no upload, no sign-up, no charge at all",
-      "body": "The check on this page costs nothing, asks for no account, and never sends your text anywhere. That is the whole deal — there is no trial waiting to become a bill.",
+      "body": "The check on this page costs nothing and asks for no account. That is the whole deal — there is no trial waiting to become a bill.",
       "items": [
         {
           "title": "No upload",
@@ -207,6 +201,11 @@
       ]
     },
     {
+      "id": "faq",
+      "title": "Questions students ask before checking",
+      "body": "Short answers to the questions that come up right before a deadline. Anything about prices and plan limits is on the pricing page, not here."
+    },
+    {
       "id": "free-faq",
       "title": "Common questions: is it really free, and how many checks?",
       "items": [
@@ -223,7 +222,7 @@
     {
       "id": "check-now",
       "title": "Check your draft now",
-      "body": "Paste the full text and run the sentence-level estimate right here on the page — it runs locally in your browser, nothing is uploaded, and no sign-up is needed."
+      "body": "Paste the full text and run the sentence-level estimate right here on the page — free, with no sign-up needed."
     }
   ],
   "faq": [

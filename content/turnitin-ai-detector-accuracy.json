@@ -12,6 +12,26 @@
   ],
   "sections": [
     {
+      "id": "score-context",
+      "title": "Reading the number a detector gives you",
+      "body": "A percentage alone hides what it measures. Two detectors can disagree on the same essay and both be honestly reporting different things.",
+      "items": [
+        {
+          "title": "Document level versus sentence level",
+          "body": "The headline percentage is the share of text the model flags. The sentence-level highlight is where the model was unsure, and it is the part worth reading before you change anything."
+        },
+        {
+          "title": "A score is evidence, not a verdict",
+          "body": "Turnitin states it does not determine misconduct and that its data feeds an educator's own decision under institutional policy. Treat any estimate the same way, including ours."
+        },
+        {
+          "title": "Different detectors, different answers",
+          "body": "Models, training data and thresholds differ, so scores from two AI detector tools rarely match. We compared the two students most often ask about in our GPTZero vs Turnitin guide."
+        }
+      ],
+      "image": null
+    },
+    {
       "id": "official-claims",
       "title": "What Turnitin officially says about its accuracy",
       "body": "Turnitin's published numbers come from its own team and from research it chooses to cite. Both are listed here with their sources so you can judge them yourself.",
