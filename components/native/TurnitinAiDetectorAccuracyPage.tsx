@@ -42,6 +42,17 @@ export function TurnitinAiDetectorAccuracyPage({
 
         {c.sections.map((sec) => {
           switch (sec.id) {
+            case "score-context":
+              // The frozen key-context note beside the headline (site-config
+              // places it as the hero's aside): rendered as its own anchored
+              // section so #score-context jumps land.
+              return (
+                <div key={sec.id} id="score-context" className="ss-anchor">
+                  <Section id={sec.id} title={sec.title} lead={sec.body}>
+                    {sec.items ? <ItemBlocks items={sec.items} k={sec.id} /> : null}
+                  </Section>
+                </div>
+              );
             case "official-claims":
               return (
                 <div key={sec.id} id="official-evidence" className="ss-anchor">

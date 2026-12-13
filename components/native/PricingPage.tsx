@@ -36,6 +36,18 @@ const TIERS: { id: string; price: string; per: "month" | "year" }[] = [
   { id: "scholar-annual", price: "$199", per: "year" },
 ];
 
+const MONTHS = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+// "2026-12-13" → "December 13, 2026". Formatted from the string's own
+// parts so the static build shows the same date in every timezone.
+function formatDate(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  return y && m && d ? `${MONTHS[m - 1]} ${d}, ${y}` : iso;
+}
+
 export function PricingPage({
   route,
   content,
@@ -48,12 +60,20 @@ export function PricingPage({
   const t = uiStringsFor("en");
   const c = content as unknown as PricingContent;
   const plansSec = c.sections.find((s) => s.id === "plans");
+  const updated = (route as { lastModified?: string }).lastModified;
 
   return (
     <Fragment>
       <SiteHeader config={config} route={route} />
       <main id="main">
         <PageHero c={c} />
+        {/* The strategy commits show_last_updated: the date the plans were
+            last reviewed, as a real <time> element. */}
+        {updated ? (
+          <p className="table-note plans-updated">
+            Plans last updated <time dateTime={updated}>{formatDate(updated)}</time>
+          </p>
+        ) : null}
         <PriceView />
 
         {c.sections.map((sec) => {
