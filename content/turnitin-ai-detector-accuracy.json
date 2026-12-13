@@ -1,8 +1,8 @@
 {
-  "title": "How Accurate Is the Turnitin AI Detector? Evidence and Limits",
-  "description": "What Turnitin's AI detection claims, what independent evidence shows, and why false positives happen. Check your own essay free before you submit.",
+  "title": "How Accurate Is the Turnitin AI Detector?",
+  "description": "Is turnitin ai detection accurate? What Turnitin officially claims, the classroom data and turnitin false positives behind the headline turnitin ai detection accuracy percentage, and a free self-check for your draft.",
   "h1": "How accurate is the Turnitin AI detector?",
-  "heroText": "Short answer: Turnitin reports a false positive rate under 1% at the document level, yet no AI detector — including Turnitin's — can prove who wrote a text. Below: Turnitin's official claims, the documented false positives, and a free on-device check for your draft.",
+  "heroText": "Short answer: Turnitin reports a false positive rate under 1% at the document level, yet no AI detector — including Turnitin's — can prove who wrote a text. Below: what Turnitin says about turnitin ai detector accuracy, the classroom data that falls short of the official numbers, documented turnitin false positives, and a free on-device check for your draft.",
   "ctas": [
     {
       "label": "Run a free AI score check",
@@ -13,7 +13,7 @@
   "sections": [
     {
       "id": "official-claims",
-      "title": "What Turnitin officially says about its AI detector",
+      "title": "What Turnitin officially says about its accuracy",
       "body": "Turnitin's published numbers come from its own team and from research it chooses to cite. Both are listed here with their sources so you can judge them yourself.",
       "items": [
         {
@@ -22,7 +22,7 @@
         },
         {
           "title": "No published public benchmark exists",
-          "body": "Turnitin's model is proprietary, so independent researchers cannot re-run it on a shared dataset. Any accuracy figure you read, including ours, is an estimate."
+          "body": "Turnitin's model is proprietary, so independent researchers cannot re-run it on a shared dataset. Any turnitin ai detection accuracy percentage you read, including ours, is an estimate."
         }
       ],
       "table": {
@@ -120,12 +120,16 @@
     },
     {
       "id": "classroom-gap",
-      "title": "The gap between the 98% claim and real classrooms",
-      "body": "The figure most often quoted in coverage is 98% accuracy; Turnitin's own launch announcement was more measured (the launch figures are in the evidence table above). Both numbers were measured in lab conditions Turnitin controlled — not in the classrooms where the detector now runs.",
+      "title": "The classroom data gap versus the official numbers",
+      "body": "The figure most often quoted is 98% accuracy; Turnitin's own launch announcement was more measured (the launch figures are in the evidence table above). Both were measured in lab conditions Turnitin controlled — not in the classrooms where the detector now runs. Asked plainly, is turnitin ai detection accurate? The classroom record below is the honest evidence, and it sits well short of the headline.",
       "items": [
         {
           "title": "Lab conditions are not classroom conditions",
           "body": "A lab test runs clean samples: untouched AI output and straightforward human writing. Real submissions — part-edited AI text, heavily paraphrased prose, group drafts — are exactly where accuracy drops."
+        },
+        {
+          "title": "Vanderbilt University pulled the tool from its classrooms",
+          "body": "In August 2023 Vanderbilt's Center for Teaching removed Turnitin's AI detector from the university LMS after faculty trials, saying it could not verify the vendor's accuracy claims and that the tool was not ready for high-stakes use ([Vanderbilt CFT statement](https://cft.vanderbilt.edu/are-you-using-turnitins-ai-detection/)). A university that ran the detector on real coursework, then withdrew it, is classroom evidence no lab claim answers."
         },
         {
           "title": "The official rate is small but not zero",
@@ -139,8 +143,8 @@
     },
     {
       "id": "false-positive-examples",
-      "title": "False positives: human and ESL text flagged as AI",
-      "body": "Turnitin defines a false positive as fully human-written text incorrectly flagged as AI-generated, and it tells instructors to apply professional judgment because its rate is not zero. The two best-documented patterns are formal human prose and writing by non-native English speakers.",
+      "title": "Human writing flagged as AI: documented false positives and what they cost",
+      "body": "Turnitin defines a false positive as fully human-written text incorrectly flagged as AI-generated, and it tells instructors to apply professional judgment because its rate is not zero. The documented examples below are real turnitin false positives and near-identical cases, and each carries its source.",
       "items": [
         {
           "title": "Human writing that reads as AI",
@@ -151,48 +155,68 @@
           "body": "A 2023 Stanford study ran seven popular AI detectors on 91 TOEFL essays by non-native English students: near-perfect scores on US eighth-graders, yet 61.22% of the TOEFL essays classified as AI-generated — 97% flagged by at least one detector, 19% by all seven ([Stanford HAI summary](https://hai.stanford.edu/news/ai-detectors-biased-against-non-native-english-writers), [full study](https://arxiv.org/abs/2304.02819)). Predictable prose is a feature of second-language writing, not evidence of AI."
         },
         {
+          "title": "The real cost of a wrong flag",
+          "body": "A false positive is never just a number: reported cases describe students pulled into misconduct meetings, grades held back pending an investigation, and reputations questioned on the strength of a detector score alone — while Vanderbilt's decision above shows universities concluding the tool itself cannot carry that weight. Turnitin's own guidance tells instructors to treat the score as one input with drafts and judgment, not as proof."
+        },
+        {
           "title": "If you are flagged wrongly",
           "body": "Ask for the sentence-level report, walk through your drafts, and keep outline notes and version history as you write — they settle a wrong flag in minutes. If a passage did score high, our [how to lower a Turnitin AI score](/how-to-lower-turnitin-ai-score/) guide walks through the honest rewrite-and-recheck loop."
         }
       ]
     },
     {
-      "id": "score-variation",
-      "title": "Why the same essay can get different scores",
-      "body": "An accuracy claim implies a stable number, but the same essay routinely scores differently — across tools, across weeks, and across small edits. None of that is a malfunction; it is what a statistical estimate is.",
+      "id": "which-sentences-flag",
+      "title": "Which sentences draw the false flags",
+      "body": "False positives are not random: they cluster in sentences whose statistics — length, rhythm, predictability — look like AI output regardless of who typed them. These are the patterns detectors score highest.",
       "items": [
         {
-          "title": "Different tools, different models",
-          "body": "Each detector trains on its own data and sets its own threshold, so two AI detectors rarely agree. Our [GPTZero vs Turnitin guide](/gptzero-vs-turnitin/) compares the two students ask about most."
+          "title": "Uniform sentence length",
+          "body": "A paragraph where every sentence runs 20–25 words with the same clause order is the single strongest AI-shaped pattern in human writing, because it reads as low burstiness."
         },
         {
-          "title": "The same tool changes over time",
-          "body": "Turnitin has updated its model and thresholds repeatedly since the 2023 launch; the model behind today's number is not the one behind last semester's score."
+          "title": "Predictable transitions and phrasing",
+          "body": "Formulaic openers (“Furthermore”, “In conclusion”, “It is important to note”) and stock connective phrases raise the estimate: the model has seen the next words a thousand times."
         },
         {
-          "title": "Small input changes move the number",
-          "body": "Added quotations, reformatted references or a rewritten paragraph all shift the estimate — the sentence-level highlights show where the model was unsure."
+          "title": "“Safe” second-language phrasing",
+          "body": "The careful, rule-following sentences ESL writers are taught to produce are exactly the low-perplexity text classifiers read as AI — the Stanford TOEFL finding above is this pattern at scale."
+        },
+        {
+          "title": "Quote-heavy literature reviews",
+          "body": "Long paraphrase chains around borrowed structure — summarising sources in neutral academic register — scores high even when every sentence is your own."
+        },
+        {
+          "title": "Generic claims with no anchors",
+          "body": "Sentences that could appear in any essay on the topic (“Technology has changed education in many ways”) carry no personal specificity, and unspecific prose is what the model is trained to expect from AI."
         }
       ]
     },
     {
-      "id": "high-score-limits",
-      "title": "What a high score can and cannot prove",
-      "body": "A high score is a signal: it points at passages whose wording statistically resembles AI writing — reading the highlighted sentences is the useful part. It is not a verdict: no detector can prove who wrote a text, and Turnitin's own guidance is that the score informs an educator's decision. For what each band means, read [What Your Turnitin AI Score Means](/turnitin-ai-score-meaning/).",
+      "id": "lower-false-positive-risk",
+      "title": "How to lower your false-positive risk before you submit",
+      "body": "You cannot change the detector, but you can change the two things a wrong flag turns on: how your sentences read, and what evidence you can show if one is questioned.",
       "items": [
         {
-          "title": "What a high score can do",
-          "body": "Show you which specific passages a reviewer might pause on, so you can rewrite them in your own voice with sources noted before you submit."
+          "title": "Vary the rhythm",
+          "body": "Mix short and long sentences, lead some paragraphs with your own claim instead of a transition, and let a little unevenness in — it is the honest texture of human writing."
         },
         {
-          "title": "What it cannot do",
-          "body": "Prove authorship in either direction, distinguish AI text from predictable human prose, or survive as sole evidence in a misconduct case — the documented false positives above are the reason."
+          "title": "Anchor every claim in specifics",
+          "body": "Replace generic statements with your exact sources, page numbers, data points and reasoning. Specificity is both better writing and the pattern classifiers score lowest."
+        },
+        {
+          "title": "Keep the writing trail",
+          "body": "Drafts, outline notes, version history and reference-manager logs turn a false accusation into a ten-minute meeting. Save them as you write, not after a flag."
+        },
+        {
+          "title": "Self-check before the deadline, not after a flag",
+          "body": "Run a free check on the finished draft, read which sentences score highest, and rework them in your own voice — the same loop, with days to spare. For how the number behaves band by band, read [What Your Turnitin AI Score Means](/turnitin-ai-score-meaning/)."
         }
       ]
     },
     {
       "id": "check-free",
-      "title": "Check your draft free before you submit",
+      "title": "Not sure? Run the free self-check",
       "body": "This site is not Turnitin and does not claim its numbers. It is an independent checker that answers one question fast: which parts of this draft read as AI-generated?",
       "steps": [
         {
@@ -212,11 +236,11 @@
           "body": "Rewrite the highlighted passages in your own reasoning with sources noted, paste the new draft, and compare. Most people need two passes."
         }
       ],
-      "toolLine": "Free self-check at the end of this page: paste your text and get an estimated AI-writing share with per-sentence highlighting, right in your browser — no sign-up required."
+      "toolLine": "Free self-check on the home page: paste your text and get an estimated AI-writing share with per-sentence highlighting that pinpoints the paragraphs most likely to be judged AI — right in your browser, no sign-up required."
     },
     {
       "id": "faq",
-      "title": "Accuracy questions, answered briefly",
+      "title": "Common questions",
       "body": "The questions students ask most about detector accuracy and false positives."
     }
   ],
@@ -231,7 +255,7 @@
     },
     {
       "question": "Which detector should I trust before I submit?",
-      "answer": "None of them alone. Run more than one, read the sentence-level detail instead of the headline percentage, and judge against your own drafts. If two tools flag the same passages, those are the sections to rework in your own words. Our GPTZero vs Turnitin comparison explains how the leading tools differ."
+      "answer": "None of them alone. Run more than one, read the sentence-level detail instead of the headline percentage, and judge against your own drafts. If two tools flag the same passages, those are the sections to rework in your own words. Our [gptzero vs turnitin](/gptzero-vs-turnitin/) comparison explains how the leading tools differ."
     }
   ],
   "schema": {

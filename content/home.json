@@ -1,5 +1,5 @@
 {
-  "title": "Turnitin AI Detector – Free AI Score Estimate Before You Submit",
+  "title": "Turnitin AI Detector – Free AI Score Check",
   "description": "Free Turnitin AI detector that runs in your browser. Paste your essay, get an estimated AI score and per-sentence highlights. No signup required, nothing uploaded.",
   "h1": "Turnitin AI Detector",
   "heroText": "Paste your essay and get an estimated AI score in seconds, with each sentence highlighted by how likely it reads as AI-generated. This free ai checker runs entirely in your browser — no signup required, nothing you paste is uploaded, and your text is never stored. It is an ai detection estimate to check yourself before you submit, not an official Turnitin result.",
@@ -36,6 +36,7 @@
       ],
       "table": {
         "caption": "What you get free versus what a paid plan adds",
+        "lastCheckedAt": "2026-12-13",
         "columns": [
           "What the check gives you",
           "Free check on this page",

@@ -47,3 +47,5 @@
 
 /* In-page anchor targets: land a jump a little above the section it names. */
 .ss-anchor { scroll-margin-block-start: var(--space-xl); }
+/* Narrow screens: never crush a table column below its words (QA: "AI score" wrapped at 71px on 390px); the .ss-scroll wrapper scrolls instead. */
+.ss-scroll > table :where(th, td) { min-inline-size: 9ch; }

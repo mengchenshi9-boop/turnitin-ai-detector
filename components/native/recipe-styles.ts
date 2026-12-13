@@ -290,6 +290,8 @@ main table a:not([class]):hover,main .tier a:not([class]):hover,main .contact-fo
 .legal-doc>h2{counter-increment:legal;}
 .legal-doc>h2::before{content:counter(legal) ". ";color:var(--accent-deep);}
 .split-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:16px;}
+/* An item in a split cell has no room for a side title column: stack it, or the body collapses to a sliver. */
+.split-2 .limit-item{grid-template-columns:minmax(0,1fr);}
 .evidence-extras{display:grid;gap:12px;margin-top:16px;}
 @media (max-width:47.99rem){.doc-cols{grid-template-columns:minmax(0,1fr);}.doc-index{position:static;}}
 
