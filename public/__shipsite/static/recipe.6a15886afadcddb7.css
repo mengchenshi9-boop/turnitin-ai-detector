@@ -104,7 +104,14 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;hei
 @media (max-width:63.99rem){.header-links,.header-guides{display:none;}.header-end{margin-inline-start:auto;}}
 
 /* ── Hero and the real counter ───────────────────────────────────────── */
-.ss-hero-lead,.ss-head .ss-lead{color:var(--text-dim);max-inline-size:55rem;text-wrap:balance;}
+.ss-hero-lead,.ss-head .ss-lead{color:var(--text-dim);max-inline-size:70ch;text-wrap:balance;}
+/* Reading prose keeps a 45–90 character line (QA A30): an 880px column ran ~95–111 characters
+   a line at the 18px body size, so flow paragraphs — including item bodies in .limit-item and
+   .faq-item — cap at 64ch (≈700px ≈ 87 characters at 18px). Tool internals, tables, point and
+   step cards already sit in their own narrower columns and are excluded. */
+.ss-body :where(p){max-inline-size:64ch;}
+.ss-hero-intro>p{max-inline-size:64ch;}
+.ss-body :where(.ss-tool,.ss-scroll,.ss-points,.step,.tier-body) :where(p){max-inline-size:none;}
 .ss-count{margin:0;font-size:14px;color:var(--text-dim);font-variant-numeric:tabular-nums;}
 
 /* ── Tool internals (on the cream card) ──────────────────────────────── */
