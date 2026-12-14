@@ -60,6 +60,7 @@
     "@type": "WebPage",
     "name": "Contact Turnitin AI Detector",
     "description": "Message the owner of Turnitin AI Detector about a wrong result, a feature request, a billing question or a privacy request.",
-    "inLanguage": "en"
+    "inLanguage": "en",
+    "dateModified": "2026-12-11"
   }
 }
