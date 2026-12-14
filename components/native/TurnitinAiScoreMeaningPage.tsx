@@ -18,6 +18,7 @@ import {
   Figure,
   type DocContent,
 } from "./doc";
+import BrowserAiEstimate from "./tools/BrowserAiEstimate";
 
 type ScoreContent = DocContent;
 
@@ -54,12 +55,14 @@ export function TurnitinAiScoreMeaningPage({
                 </div>
               );
             case "score-bands":
-              // The band table, low / middle / high, on the cream band.
-              // Carries the frozen copy's anchor: score-ranges.
+              // The band table, low / middle / high, on the cream band, with
+              // a per-band reading under it. Carries the frozen copy's
+              // anchor: score-ranges.
               return (
                 <div key={sec.id} id="score-ranges" className="ss-anchor">
                   <Section id={sec.id} title={sec.title} lead={sec.body} band>
                     {sec.table ? <DataTable table={sec.table} k={sec.id} /> : null}
+                    {sec.items ? <ItemBlocks items={sec.items} k={sec.id} /> : null}
                   </Section>
                 </div>
               );
@@ -84,12 +87,16 @@ export function TurnitinAiScoreMeaningPage({
                   </Section>
                 </div>
               );
-            case "recheck-revised-free":
-              // Hands the visitor to the homepage browser estimator.
+            case "recheck-free":
+              // The page's own free re-test: the same on-device estimator the
+              // homepage runs, embedded after the band guidance so a visitor
+              // can re-score a revised draft without leaving the page.
               return (
-                <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body} band>
-                  <ItemBlocks items={sec.items} k={sec.id} />
-                </Section>
+                <div key={sec.id} id="recheck-anchor" className="ss-anchor">
+                  <Section id={sec.id} title={sec.title} lead={sec.body} band>
+                    <BrowserAiEstimate strings={t} language="en" />
+                  </Section>
+                </div>
               );
             case "faq":
               return (

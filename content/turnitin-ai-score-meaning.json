@@ -2,11 +2,11 @@
   "title": "Turnitin AI Score Meaning – Bands and False Positives",
   "description": "A Turnitin AI score is a percentage estimate, not a verdict. See what each band means, why honest work gets flagged, and how to lower the score without cheating tools.",
   "h1": "What Your Turnitin AI Score Means",
-  "heroText": "Your Turnitin AI score is an estimate of how much of a paper was written by AI, shown as a percentage. It is not proof that you cheated: false positives happen, and Turnitin itself designed the score to start a conversation, not to end one. This page explains what each range means, why honest writing can score high, and the honest steps that lower a score before you submit.",
+  "heroText": "Your Turnitin AI score is an estimate of how much of a paper was written by AI, shown as a percentage. It is not proof that you cheated: false positives happen, and Turnitin itself designed the score to start a conversation, not to end one. This page reads the number band by band, explains why honest writing can score high, and gives the honest steps that lower a score before you submit.",
   "ctas": [
     {
       "label": "Check my text free",
-      "href": "/",
+      "href": "#recheck-free",
       "primary": true
     },
     {
@@ -18,8 +18,8 @@
   "sections": [
     {
       "id": "score-as-range",
-      "title": "Read the number as a range, not a verdict",
-      "body": "Turnitin reports one number: the share of the text it estimates was AI-written — the AI score. It is an estimate made by a classifier, the same kind of on-device classifier our free tool runs on every sentence you paste, and an estimate carries uncertainty. So read the number as a range, not a verdict: it tells you where to look, never what to conclude. [Our free checker](/) gives you that estimate before your university does.",
+      "title": "Read the score as a range, not a verdict",
+      "body": "Turnitin reports one number: the share of the text it estimates was AI-written — the AI score. It is an estimate made by a classifier, and an estimate carries uncertainty. So read it as a range, not a verdict: it tells you where to look, never what to conclude. [Our free checker](/) gives you that estimate before your university does.",
       "items": [
         {
           "title": "It reads whole documents",
@@ -43,23 +43,21 @@
     },
     {
       "id": "score-bands",
-      "title": "Score bands at a glance: low, middle, high",
-      "body": "Turnitin does not publish an official meaning for each percentage, so the bands below are practical guidance drawn from how the estimate behaves, not official thresholds. Grouped low, middle and high, they tell you at a glance how much attention the number deserves.",
+      "title": "Low, middle, high: how to read each band",
+      "body": "Turnitin does not publish an official meaning for each percentage, so the bands below are practical guidance drawn from how the estimate behaves, not official thresholds. The table gives the range; the three readings below give what to do in each.",
       "table": {
         "caption": "Practical reading of a Turnitin AI score (guidance, not official thresholds)",
         "columns": [
           "Band",
           "AI score",
-          "What it usually means",
-          "What to do"
+          "What it usually means"
         ],
         "rows": [
           {
             "cells": [
               "Low",
               "0%",
-              "No part of the text was estimated as AI-written",
-              "Submit as you would any paper"
+              "No part of the text was estimated as AI-written"
             ],
             "status": "unconfirmed",
             "recordKey": "band-0",
@@ -69,8 +67,7 @@
             "cells": [
               "Low",
               "1–19%",
-              "Mostly human; small stretches may read as AI even when you wrote them",
-              "Usually ignored on its own; keep drafts if your course is strict"
+              "Mostly human; small stretches may read as AI even when you wrote them"
             ],
             "status": "unconfirmed",
             "recordKey": "band-low",
@@ -80,8 +77,7 @@
             "cells": [
               "Middle",
               "20–49%",
-              "Part of the paper reads as AI-written to the classifier",
-              "Check the highlighted sentences; rewrite flagged parts in your own voice"
+              "Part of the paper reads as AI-written to the classifier"
             ],
             "status": "unconfirmed",
             "recordKey": "band-mid",
@@ -91,8 +87,7 @@
             "cells": [
               "Middle",
               "50–79%",
-              "Large parts read as AI-written; a conversation with your instructor is likely",
-              "Rewrite the flagged sections yourself before submitting"
+              "Large parts read as AI-written; a conversation with your instructor is likely"
             ],
             "status": "unconfirmed",
             "recordKey": "band-high",
@@ -102,28 +97,22 @@
             "cells": [
               "High",
               "80–100%",
-              "Nearly the whole text reads as AI-written",
-              "If you wrote it, bring drafts and sources to the review; if not, rewrite it honestly"
+              "Nearly the whole text reads as AI-written"
             ],
             "status": "unconfirmed",
             "recordKey": "band-top",
             "observedAt": "2026-11-28"
           }
         ]
-      }
-    },
-    {
-      "id": "band-meanings",
-      "title": "What each band means for your submission",
-      "body": "The same percentage reads differently depending on where it falls. Here is what each band means for the paper you are about to submit.",
+      },
       "items": [
         {
           "title": "Low band (0–19%): submit with confidence",
-          "body": "Your text does not trip the classifier. Small stretches flagged inside an otherwise human paper are usually ignored on their own — instructors read the whole number against the writing in front of them. Submit as you would any paper."
+          "body": "Your text does not trip the classifier. Small stretches flagged inside an otherwise human paper are usually ignored on their own — instructors read the whole number against the writing in front of them. Submit as you would any paper, and keep your drafts if your course is strict."
         },
         {
           "title": "Middle band (20–79%): the highlights decide",
-          "body": "Part of the paper reads as machine-made to the classifier, honestly written or not. Before you submit, look at which sentences carry the score: generic, evenly rhythmed passages are the usual cause, and rewriting those in your own voice is what moves the number."
+          "body": "Part of the paper reads as machine-made to the classifier, honestly written or not. Look at which sentences carry the score: generic, evenly rhythmed passages are the usual cause, and rewriting those in your own voice is what moves the number."
         },
         {
           "title": "High band (80–100%): act before you submit",
@@ -133,7 +122,7 @@
     },
     {
       "id": "why-numbers-move",
-      "title": "Same essay, different day: why the number moves",
+      "title": "Why the same paper scores differently on different days",
       "body": "Re-score the same essay a day later, or after a light edit, and the number can move. That movement is built into how the estimate works, not a sign that your draft changed behind your back.",
       "items": [
         {
@@ -152,24 +141,35 @@
     },
     {
       "id": "high-band-not-proof",
-      "title": "A high band is not proof: what schools actually do",
-      "body": "The claims that matter come from Turnitin and from independent reporting on the detector, and both are worth reading before you panic about a number. A high band starts a review; it does not end one.",
+      "title": "A high score is not evidence: what schools actually do",
+      "body": "The claims that matter come from Turnitin itself and from how institutions handle the number in practice. A high band starts a review; it does not end one.",
       "items": [
         {
           "title": "Turnitin's lab figures",
           "body": "Turnitin says its detector identified 97% of AI-written text in its lab, with a false positive rate below 1 in 100, when it launched in April 2023. Lab performance is not the same as performance on every real paper. [Turnitin announcement](https://www.turnitin.com/press/turnitin-announces-ai-writing-detector-and-ai-writing-resource-center-for-educators)"
         },
         {
-          "title": "Why false positives still happen",
-          "body": "Reporting on the detector has documented the risk that honest students get flagged, because no statistical estimate can be perfect on every kind of writing. [The Washington Post on Turnitin accuracy](https://www.washingtonpost.com/technology/2023/06/02/turnitin-ai-cheating-detector-accuracy/)"
-        },
-        {
-          "title": "Trained on academic writing",
-          "body": "Turnitin built the detector on a large dataset of academic writing, which is why essays and reports score most reliably and unusual formats can behave oddly. [Turnitin's launch blog](https://www.turnitin.com/blog/sneak-preview-of-turnitins-ai-writing-and-chatgpt-detection-capability)"
-        },
-        {
           "title": "What schools do with the number",
           "body": "Most institutions treat the score as one signal among several: they read the paper, talk to the student, and look at evidence of process before any finding. If a flag is questioned, your drafts, notes and version history settle it in minutes — a polished file with no history does not."
+        }
+      ]
+    },
+    {
+      "id": "false-positive-causes",
+      "title": "Why false positives happen — the full breakdown, only here",
+      "body": "Honest work does get flagged, and this page is the only place on this site that explains the causes in detail: the homepage states the fact, here is the mechanism behind it. [Reporting on the detector](https://www.washingtonpost.com/technology/2023/06/02/turnitin-ai-cheating-detector-accuracy/) has documented the risk that honest students get flagged, because no statistical estimate can be perfect on every kind of writing.",
+      "items": [
+        {
+          "title": "It was trained on academic writing",
+          "body": "Turnitin built the detector on a large dataset of academic writing, so formulaic essays — five-paragraph structures, stock transitions, even sentence rhythm — share the exact signals the model learned to call AI, whether or not a machine wrote them. [Turnitin's launch blog](https://www.turnitin.com/blog/sneak-preview-of-turnitins-ai-writing-and-chatgpt-detection-capability)"
+        },
+        {
+          "title": "Non-native English writing",
+          "body": "Writers working in a second language tend toward shorter, more predictable sentences with narrower vocabulary — the same low-perplexity profile that reads as AI. Detector vendors themselves have acknowledged this group is at higher risk of a false flag."
+        },
+        {
+          "title": "Short or list-heavy passages",
+          "body": "Abstracts, bullet lists and short answers give the classifier little rhythm to read, so each individual sentence leans harder on its word choices. A short technical passage can flag on its own where the same content inside a longer essay would not."
         }
       ]
     },
@@ -193,28 +193,14 @@
       ]
     },
     {
-      "id": "recheck-revised-free",
-      "title": "Re-check a revised draft free, in your browser",
-      "body": "Rewrite a section, then see what changed before you submit. The [homepage estimator](/) runs the same kind of estimate in your browser: paste your text and get a whole-document AI share, with nothing uploaded and no account.",
-      "items": [
-        {
-          "title": "Paste text, see the whole-document share",
-          "body": "Paste the revised draft and the estimator returns one number — the share of the text it estimates was AI-written — the same reading as the bands above, before your university ever sees the paper."
-        },
-        {
-          "title": "Sentence-level highlights show what to fix",
-          "body": "Below the number, each sentence is highlighted by how much it reads as AI. The highlights tell you which stretch to rewrite next, instead of guessing from the total alone."
-        },
-        {
-          "title": "Re-check free after every edit",
-          "body": "There is no count to keep track of: re-check after each round of edits, as many times as your revision needs. English only — other languages get a rough score."
-        }
-      ]
+      "id": "recheck-free",
+      "title": "Re-test free after you revise",
+      "body": "You do not need to leave this page to see whether a rewrite worked: paste your revised text below and the check runs in your browser — an estimated AI score plus a highlight on every sentence, nothing uploaded, no account."
     },
     {
       "id": "faq",
-      "title": "Questions about cutoffs, 0% and 100%",
-      "body": "The answers below cover what students ask after seeing a number: proof, false positives, thresholds and what this site's estimate adds. Each one stands on its own; the sections above explain the score itself."
+      "title": "Common questions",
+      "body": "The answers below cover what students ask after seeing a number. Each one stands on its own; the sections above explain the score itself."
     }
   ],
   "faq": [
@@ -236,11 +222,11 @@
     },
     {
       "question": "How is this site's free estimate different from Turnitin's score?",
-      "answer": "It gives you the same kind of estimate before submission, so you can fix flagged passages early — run it in the free check below. It is not the official Turnitin product and does not see your university's account."
+      "answer": "It gives you the same kind of estimate before submission, so you can fix flagged passages early — run it in the free check above. It is not the official Turnitin product and does not see your university's account."
     },
     {
       "question": "Does the number measure plagiarism too?",
-      "answer": "No. The AI score only estimates AI-written text. Similarity to published sources is a separate Turnitin report with its own percentage. A paper can score 0% on AI writing and still have a high similarity score, so check both reports separately if your university shows them."
+      "answer": "No. Similarity to published sources is a separate Turnitin report with its own percentage. A paper can score 0% on AI writing and still have a high similarity score, so check both reports separately if your university shows them."
     }
   ],
   "schema": {
@@ -312,7 +298,7 @@
             "name": "Does the number measure plagiarism too?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The AI score only estimates AI-written text; similarity to published sources is a separate Turnitin report."
+              "text": "No; similarity to published sources is a separate Turnitin report with its own percentage."
             }
           }
         ]
