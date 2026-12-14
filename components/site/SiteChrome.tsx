@@ -19,6 +19,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { SiteEvents } from "../SiteEvents";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 const t = uiStringsFor("en");
@@ -66,6 +67,7 @@ export function SiteHeader({
   const brandHref = "/";
   return (
     <header className="site-header">
+      <SiteEvents />
       <a className="skip-link" href="#main">
         {t.skipToContent}
       </a>
@@ -146,6 +148,7 @@ export function SiteFooter({
   const groups = config.footerGroups ?? [];
   return (
     <footer className="site-footer">
+      <SiteEvents />
       <div className="shell footer-grid">
         <div className="footer-brand">
           <div className="brand footer-brand-row">
