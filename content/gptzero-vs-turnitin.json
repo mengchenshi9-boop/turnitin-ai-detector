@@ -2,11 +2,11 @@
   "title": "GPTZero vs Turnitin: Which to Use Before You Submit",
   "description": "GPTZero and Turnitin serve different jobs. Compare free access, privacy, pricing and accuracy, and pick the right AI check before you submit your essay.",
   "h1": "GPTZero vs Turnitin: Which AI Detector to Use Before You Submit",
-  "heroText": "Short answer: they are not rivals in the same race. Turnitin's AI writing indicator is an institutional tool your school runs after you submit; GPTZero is a standalone detector anyone can use. If you are a student who wants a private estimate before submitting, the free check on this site runs entirely in your browser, needs no sign-up, and shows an estimated AI-writing share plus a per-sentence highlight.",
+  "heroText": "Short answer: they are not rivals in the same race. Turnitin's AI writing indicator is an institutional tool your school runs after you submit; GPTZero is a standalone detector anyone can use. If you are a student who wants a private estimate before submitting, the free self-check on this page runs entirely in your browser, needs no sign-up, and shows an estimated AI-writing share plus a per-sentence highlight.",
   "ctas": [
     {
-      "label": "Run a free AI score check",
-      "href": "/",
+      "label": "Run the free self-check",
+      "href": "#free-self-check",
       "primary": true
     },
     {
@@ -17,8 +17,108 @@
   ],
   "sections": [
     {
+      "id": "one-line-verdict",
+      "title": "The one-line verdict: one runs at school, one is a quick self-check",
+      "body": "Turnitin's AI writing indicator is institutional — your school runs it after you submit, inside its LMS. GPTZero is a standalone detector anyone can open. A third option sits at the bottom of this page: the free self-check runs entirely in your browser — paste text, get an estimated AI-writing share and a per-sentence highlight — so you can try it here and then compare it against the two of them."
+    },
+    {
+      "id": "comparison-table",
+      "title": "The comparison table: who can use it, where your text goes, price",
+      "body": "The differences that decide it — who can use each tool, where your text goes and what it costs — in one table. Scores are estimates, and every detector's [accuracy limits](/turnitin-ai-detector-accuracy/) apply to all three columns.",
+      "table": {
+        "caption": "Turnitin vs GPTZero vs the free check on this site",
+        "columns": [
+          "What decides it",
+          "Turnitin (institutional)",
+          "GPTZero",
+          "Turnitin AI Detector (this site)"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Who can use it",
+              "Institutions via LMS only",
+              "Anyone, free tier plus paid plans",
+              "Anyone, free, no account"
+            ],
+            "status": "working",
+            "recordKey": "who-can-use",
+            "evidenceRefs": [
+              "ev_069",
+              "ev_072"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://www.turnitin.com/solutions/topics/ai-writing/"
+          },
+          {
+            "cells": [
+              "Price",
+              "Institutional subscription, no published self-serve price",
+              "Free tier; paid individual and team plans (annual saves 45%)",
+              "Free — $0 with no account; Pro $9.99/mo or $99/yr and Scholar $19.99/mo or $199/yr, on the [pricing page](/pricing/)"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "pricing",
+            "evidenceRefs": [
+              "ev_072"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://www.gptzero.me/pricing"
+          },
+          {
+            "cells": [
+              "Where your text goes",
+              "Uploaded to the school's Turnitin system",
+              "Uploaded to GPTZero's service",
+              "Nowhere — the check runs in your browser and the text never leaves your device"
+            ],
+            "status": "working",
+            "recordKey": "privacy",
+            "evidenceRefs": [
+              "ev_069"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://www.turnitin.com/products/feedback-studio/originality/"
+          },
+          {
+            "cells": [
+              "Output",
+              "AI writing indicator percentage in the Originality report",
+              "AI probability with sentence-level signals",
+              "Estimated AI-writing share plus a per-sentence highlight"
+            ],
+            "status": "working",
+            "recordKey": "output",
+            "evidenceRefs": [
+              "ev_070",
+              "ev_072"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://www.turnitin.com/products/feedback-studio/originality/"
+          },
+          {
+            "cells": [
+              "Best for",
+              "Educators grading coursework at scale",
+              "Teachers and writers outside an LMS",
+              "Students who want a private pre-check of their own draft"
+            ],
+            "status": "working",
+            "recordKey": "best-for",
+            "evidenceRefs": [
+              "ev_069",
+              "ev_072"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://www.turnitin.com/solutions/topics/ai-writing/"
+          }
+        ],
+        "lastCheckedAt": "2026-11-28"
+      }
+    },
+    {
       "id": "where-gptzero-stronger",
-      "title": "Where GPTZero is stronger",
+      "title": "Three things GPTZero really does better",
       "body": "GPTZero has built the widest standalone detection product, and three of its strengths matter if you compare it with Turnitin.",
       "items": [
         {
@@ -36,93 +136,61 @@
       ]
     },
     {
-      "id": "comparison-table",
-      "title": "Side-by-side comparison",
-      "body": "The differences that decide it, in one table. Scores are estimates, and every detector's [accuracy limits](/turnitin-ai-detector-accuracy/) apply to all three columns.",
-      "table": {
-        "caption": "Turnitin vs GPTZero vs the free check on this site",
-        "columns": [
-          "Turnitin (institutional)",
-          "GPTZero",
-          "Turnitin AI Detector (this site)"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Who can use it",
-              "Institutions via LMS only",
-              "Anyone, free tier plus paid plans"
-            ],
-            "status": "working",
-            "recordKey": "who-can-use",
-            "evidenceRefs": [
-              "ev_069",
-              "ev_072"
-            ],
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://www.turnitin.com/solutions/topics/ai-writing/"
-          },
-          {
-            "cells": [
-              "Price",
-              "Institutional subscription, no published self-serve price",
-              "Free tier; paid individual and team plans (annual saves 45%)"
-            ],
-            "status": "unconfirmed",
-            "recordKey": "pricing",
-            "evidenceRefs": [
-              "ev_072"
-            ],
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://www.gptzero.me/pricing"
-          },
-          {
-            "cells": [
-              "Where your text goes",
-              "Uploaded to the school's Turnitin system",
-              "Uploaded to GPTZero's service"
-            ],
-            "status": "working",
-            "recordKey": "privacy",
-            "evidenceRefs": [
-              "ev_069"
-            ],
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://www.turnitin.com/products/feedback-studio/originality/"
-          },
-          {
-            "cells": [
-              "Output",
-              "AI writing indicator percentage in the Originality report",
-              "AI probability with sentence-level signals"
-            ],
-            "status": "working",
-            "recordKey": "output",
-            "evidenceRefs": [
-              "ev_070",
-              "ev_072"
-            ],
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://www.turnitin.com/products/feedback-studio/originality/"
-          },
-          {
-            "cells": [
-              "Best for",
-              "Educators grading coursework at scale",
-              "Teachers and writers outside an LMS"
-            ],
-            "status": "working",
-            "recordKey": "best-for",
-            "evidenceRefs": [
-              "ev_069",
-              "ev_072"
-            ],
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://www.turnitin.com/solutions/topics/ai-writing/"
-          }
-        ],
-        "lastCheckedAt": "2026-11-28"
-      }
+      "id": "real-false-positives",
+      "title": "Real false positives: human-written essays flagged as AI",
+      "body": "Both detectors estimate, and both sometimes flag writing that a human wrote. That is not a rare edge case — it is the first thing to understand before you trust any score, theirs or ours.",
+      "items": [
+        {
+          "title": "It happens, on both sides",
+          "body": "Independent reviews have documented false positives on human-written text, and Turnitin's own guidance tells educators not to act on an AI writing indicator alone. GPTZero publishes a similar caution for its scores. A detector estimates style signals; it cannot know who typed the words."
+        },
+        {
+          "title": "Why honest writing gets caught",
+          "body": "Short, formal, evenly structured sentences share signals with machine-generated text, so an honestly written paragraph can read as AI. The full mechanics — predictability, uniform rhythm, segment sums — are explained once, in detail, on [why false positives happen](/turnitin-ai-score-meaning/#false-positive-causes)."
+        },
+        {
+          "title": "What it means for the choice",
+          "body": "Because any detector can flag honest work, a pre-check is for revision, not for reassurance. If a paragraph is flagged, rewrite it in your own voice — [the honest guide](/how-to-lower-turnitin-ai-score/) walks through each step — and keep your drafts and notes as your record."
+        }
+      ]
+    },
+    {
+      "id": "billing-pitfalls",
+      "title": "Billing and cancellation pitfalls: checked on both sides",
+      "body": "Both sides were checked on 28 Nov 2026. If you ever pay for a detector, these are the things to verify before the first charge, not after.",
+      "items": [
+        {
+          "title": "GPTZero: subscriptions that auto-renew",
+          "body": "GPTZero's paid individual and team plans are subscriptions that renew automatically, with annual billing saving 45% over monthly. Its pricing page does not publish the paid prices in plain text, so check the current figures and the renewal terms there before you subscribe, and cancel through its own account settings."
+        },
+        {
+          "title": "This site: free stays free",
+          "body": "The self-check on this page is $0 with no account, and there is no trial that quietly turns into a charge. Paid plans exist for people who want more volume: Pro is $9.99/mo or $99/yr and Scholar is $19.99/mo or $199/yr, cancel at any time, with the refund terms stated on the [pricing page](/pricing/)."
+        },
+        {
+          "title": "Before you pay for any detector",
+          "body": "Whatever the product, read three things first: the renewal price after any intro period, where the cancellation control lives, and whether your text is uploaded or checked locally. The free check here needs none of that — nothing is charged and nothing is uploaded."
+        }
+      ]
+    },
+    {
+      "id": "school-gap",
+      "title": "At school, the gap between claim and measurement",
+      "body": "Turnitin's advertised figures come from its own lab conditions. What educators measure in real classrooms sits lower, and that gap is why the two tools above behave differently from the score your school sees.",
+      "items": [
+        {
+          "title": "The claim",
+          "body": "In launch communications Turnitin advertised about 97% accuracy with a roughly one-in-a-hundred false-positive rate on its lab data set — its own numbers, on writing its own model was tuned against."
+        },
+        {
+          "title": "The measurement",
+          "body": "Independent testing and educators' classroom reports since then show the indicator flagging honest student writing more often than that claim suggests, and the same gap applies to standalone detectors such as GPTZero. The evidence table with sources is on [how accurate is the Turnitin AI detector](/turnitin-ai-detector-accuracy/)."
+        },
+        {
+          "title": "What it means for you",
+          "body": "A high school score is the start of a conversation, not a verdict: Turnitin tells educators to review writing in context before acting. That is also why a free pre-check — here, in your browser — is worth running before submission, on every detector's own terms."
+        }
+      ]
     },
     {
       "id": "when-to-use-which",
@@ -148,9 +216,9 @@
       ]
     },
     {
-      "id": "faq",
-      "title": "Frequently asked questions",
-      "body": "Questions this page answers that no section above does."
+      "id": "free-self-check",
+      "title": "Run the free self-check right here",
+      "body": "You do not need to leave this page: paste your text below and the check runs in your browser — an estimated AI-writing share plus a per-sentence highlight, nothing uploaded, no account. Try it with a paragraph you are unsure about, then weigh it against the verdict and the table above."
     }
   ],
   "faq": [

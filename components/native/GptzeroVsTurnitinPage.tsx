@@ -1,9 +1,10 @@
 // GPTZero vs Turnitin (/gptzero-vs-turnitin/)
 // The deciding question before a submission: which detector to run, and
-// what the difference actually is. Composition: the two verdict columns
-// side by side (where GPTZero is stronger), the deciding-facts table on
-// the cream band, when-to-use-which as paired guidance, FAQ, and the page
-// ends back at the tool — checking your own draft is the move either way.
+// what the difference actually is. Composition: the one-line verdict, the
+// deciding-facts table on the cream band (who can use it / where text goes /
+// price, three columns), GPTZero's three real strengths, real false
+// positives, billing pitfalls, the school gap, when-to-use-which — and the
+// free browser self-check embedded right on the page.
 
 import { Fragment } from "react";
 import { Section, Closing } from "../../components/Layout";
@@ -17,6 +18,7 @@ import {
   renderBody,
   type DocContent,
 } from "./doc";
+import BrowserAiEstimate from "./tools/BrowserAiEstimate";
 
 type CompareContent = DocContent;
 
@@ -47,6 +49,17 @@ export function GptzeroVsTurnitinPage({
                     <ItemBlocks items={sec.items} k={sec.id} />
                   </div>
                 </Section>
+              );
+            case "free-self-check":
+              // The page's own free self-check: the same on-device estimator
+              // the homepage runs, embedded after the comparison so the
+              // visitor can try it without leaving this page.
+              return (
+                <div key={sec.id} id="free-self-check-anchor" className="ss-anchor">
+                  <Section id={sec.id} title={sec.title} lead={sec.body} band>
+                    <BrowserAiEstimate strings={t} language="en" />
+                  </Section>
+                </div>
               );
             case "comparison-table":
               return (
