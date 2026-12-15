@@ -21,8 +21,8 @@
           "body": "The headline percentage is the share of text the model flags. The sentence-level highlight is where the model was unsure, and it is the part worth reading before you change anything."
         },
         {
-          "title": "A score is evidence, not a verdict",
-          "body": "Turnitin states it does not determine misconduct and that its data feeds an educator's own decision under institutional policy. Treat any estimate the same way, including ours."
+          "title": "What one piece of evidence can and cannot prove",
+          "body": "One score is one piece of evidence, and one piece of evidence proves little on its own. It can show that the text carries patterns the model reads as AI — enough to justify a closer look. It cannot show who typed the text, that anyone meant to cheat, or that misconduct happened: Turnitin itself states it does not determine misconduct and that its data feeds an educator's own decision under institutional policy. Treat any single estimate that way, including ours."
         },
         {
           "title": "Different detectors, different answers",
@@ -168,7 +168,7 @@
       "items": [
         {
           "title": "Human writing that reads as AI",
-          "body": "Formal, evenly structured prose statistically resembles AI output: uniform sentence length, predictable phrasing, quote-heavy literature reviews — a high score on polished academic prose is the least surprising false positive there is."
+          "body": "Formal, evenly structured academic prose statistically resembles AI output, so a high score on polished writing is the least surprising false positive there is — the specific sentence signals it trips are in the next section."
         },
         {
           "title": "ESL writing flagged hardest",
@@ -187,12 +187,8 @@
     {
       "id": "which-sentences-flag",
       "title": "Which sentences draw the false flags",
-      "body": "False positives are not random: they cluster in sentences whose statistics — length, rhythm, predictability — look like AI output regardless of who typed them. These are the patterns detectors score highest.",
+      "body": "False positives are not random: they cluster in sentences whose statistics — length, rhythm, predictability — look like AI output regardless of who typed them. The single strongest signal is uniform sentence length: a paragraph where every sentence runs 20–25 words with the same clause order reads as low burstiness, and low burstiness is exactly what the model scores as AI. The signals and the evidence behind them are below.",
       "items": [
-        {
-          "title": "Uniform sentence length",
-          "body": "A paragraph where every sentence runs 20–25 words with the same clause order is the single strongest AI-shaped pattern in human writing, because it reads as low burstiness."
-        },
         {
           "title": "Predictable transitions and phrasing",
           "body": "Formulaic openers (“Furthermore”, “In conclusion”, “It is important to note”) and stock connective phrases raise the estimate: the model has seen the next words a thousand times."
@@ -214,25 +210,7 @@
     {
       "id": "lower-false-positive-risk",
       "title": "How to lower your false-positive risk before you submit",
-      "body": "You cannot change the detector, but you can change the two things a wrong flag turns on: how your sentences read, and what evidence you can show if one is questioned.",
-      "items": [
-        {
-          "title": "Vary the rhythm",
-          "body": "Mix short and long sentences, lead some paragraphs with your own claim instead of a transition, and let a little unevenness in — it is the honest texture of human writing."
-        },
-        {
-          "title": "Anchor every claim in specifics",
-          "body": "Replace generic statements with your exact sources, page numbers, data points and reasoning. Specificity is both better writing and the pattern classifiers score lowest."
-        },
-        {
-          "title": "Keep the writing trail",
-          "body": "Drafts, outline notes, version history and reference-manager logs turn a false accusation into a ten-minute meeting. Save them as you write, not after a flag."
-        },
-        {
-          "title": "Self-check before the deadline, not after a flag",
-          "body": "Run a free check on the finished draft, read which sentences score highest, and rework them in your own voice — the same loop, with days to spare. For how the number behaves band by band, read [What Your Turnitin AI Score Means](/turnitin-ai-score-meaning/)."
-        }
-      ]
+      "body": "You cannot change the detector, but you can change the two things a wrong flag turns on: how your sentences read, and what evidence you can show if one is questioned. The full honest method — varying sentence rhythm, anchoring every claim in specifics, keeping your writing trail, and self-checking the finished draft before the deadline — is the four-step loop in [How to Lower a Turnitin AI Score — Honest Ways](/how-to-lower-turnitin-ai-score/), and the steps live only there. For how the number reads band by band, see [What Your Turnitin AI Score Means](/turnitin-ai-score-meaning/)."
     },
     {
       "id": "check-free",

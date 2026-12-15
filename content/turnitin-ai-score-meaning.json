@@ -22,8 +22,8 @@
       "body": "Turnitin reports one number: the share of the text it estimates was AI-written — the AI score. It is an estimate made by a classifier, and an estimate carries uncertainty. So read it as a range, not a verdict: it tells you where to look, never what to conclude. [Our free checker](/) gives you that estimate before your university does.",
       "items": [
         {
-          "title": "It reads whole documents",
-          "body": "Turnitin scores the submission as a whole, so one clearly AI-written paragraph can raise the score for the entire paper. Read which sentences are highlighted, not just the total."
+          "title": "Whole-document scoring decides where you look",
+          "body": "Because Turnitin scores the whole submission, the report answers two different questions, and whole-document scoring decides which one you read first: the percentage says how much of the paper trips the classifier, but only the sentence highlights say where. On a 3,000-word lab report scored 12%, the total cannot tell you whether your own methods chapter or the AI-drafted abstract is carrying the flag — the highlights will show those 150 abstract words accounting for nearly the whole number, and that abstract, not the chapters you wrote yourself, is what to read and rewrite first."
         },
         {
           "title": "It is a classifier, not a fact",
@@ -142,12 +142,8 @@
     {
       "id": "high-band-not-proof",
       "title": "A high score is not evidence: what schools actually do",
-      "body": "The claims that matter come from Turnitin itself and from how institutions handle the number in practice. A high band starts a review; it does not end one.",
+      "body": "The official numbers come from Turnitin itself. At launch, in April 2023, Turnitin reported that its detector identified 97% of AI-written text in lab testing, with a false positive rate below 1 in 100 ([Turnitin announcement](https://www.turnitin.com/press/turnitin-announces-ai-writing-detector-and-ai-writing-resource-center-for-educators)). For reading your own score, those lab figures mean one thing: the rate that concerns you — an honest paper wrongly flagged — is small but not zero, and lab performance on samples Turnitin chose is not a promise about your paper. No percentage in your report is proof on its own: a high band starts a review; it does not end one.",
       "items": [
-        {
-          "title": "Turnitin's lab figures",
-          "body": "Turnitin says its detector identified 97% of AI-written text in its lab, with a false positive rate below 1 in 100, when it launched in April 2023. Lab performance is not the same as performance on every real paper. [Turnitin announcement](https://www.turnitin.com/press/turnitin-announces-ai-writing-detector-and-ai-writing-resource-center-for-educators)"
-        },
         {
           "title": "What schools do with the number",
           "body": "Most institutions treat the score as one signal among several: they read the paper, talk to the student, and look at evidence of process before any finding. If a flag is questioned, your drafts, notes and version history settle it in minutes — a polished file with no history does not."
@@ -156,20 +152,20 @@
     },
     {
       "id": "false-positive-causes",
-      "title": "Why false positives happen — the full breakdown, only here",
-      "body": "Honest work does get flagged, and this page is the only place on this site that explains the causes in detail: the homepage states the fact, here is the mechanism behind it. [Reporting on the detector](https://www.washingtonpost.com/technology/2023/06/02/turnitin-ai-cheating-detector-accuracy/) has documented the risk that honest students get flagged, because no statistical estimate can be perfect on every kind of writing.",
+      "title": "Why your document might be falsely flagged",
+      "body": "Honest work does get flagged: [reporting on the detector](https://www.washingtonpost.com/technology/2023/06/02/turnitin-ai-cheating-detector-accuracy/) has documented honest students being flagged, because no statistical estimate can be perfect on every kind of writing. Whether it could be yours comes down to what your document looks like to the classifier — the three situations below are where an honest document most often reads as AI.",
       "items": [
         {
-          "title": "It was trained on academic writing",
-          "body": "Turnitin built the detector on a large dataset of academic writing, so formulaic essays — five-paragraph structures, stock transitions, even sentence rhythm — share the exact signals the model learned to call AI, whether or not a machine wrote them. [Turnitin's launch blog](https://www.turnitin.com/blog/sneak-preview-of-turnitins-ai-writing-and-chatgpt-detection-capability)"
+          "title": "If your document follows a set structure",
+          "body": "If you wrote to a template — a five-paragraph essay, an introduction–methods–results–discussion report — your document shares the exact signals the model was trained on academic writing to call AI: stock transitions and even sentence rhythm, whether or not a machine wrote them. [Turnitin's launch blog](https://www.turnitin.com/blog/sneak-preview-of-turnitins-ai-writing-and-chatgpt-detection-capability)"
         },
         {
-          "title": "Non-native English writing",
-          "body": "Writers working in a second language tend toward shorter, more predictable sentences with narrower vocabulary — the same low-perplexity profile that reads as AI. Detector vendors themselves have acknowledged this group is at higher risk of a false flag."
+          "title": "If you write in English as a second language",
+          "body": "Your careful, rule-following sentences — shorter, more predictable, with narrower vocabulary — are the same low-perplexity profile that reads as AI, so your document runs a higher false-flag risk through no fault of its own. Detector vendors themselves have acknowledged this group is at higher risk."
         },
         {
-          "title": "Short or list-heavy passages",
-          "body": "Abstracts, bullet lists and short answers give the classifier little rhythm to read, so each individual sentence leans harder on its word choices. A short technical passage can flag on its own where the same content inside a longer essay would not."
+          "title": "If your document is short or list-heavy",
+          "body": "If you are submitting an abstract, a bulleted report or short answers, your document gives the classifier little rhythm to read, so each sentence leans harder on its word choices — it can flag on its own where the same content inside a longer essay would not."
         }
       ]
     },
