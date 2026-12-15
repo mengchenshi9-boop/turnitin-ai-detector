@@ -18,7 +18,6 @@ import {
   Figure,
   type DocContent,
 } from "./doc";
-import BrowserAiEstimate from "./tools/BrowserAiEstimate";
 
 type ScoreContent = DocContent;
 
@@ -88,13 +87,15 @@ export function TurnitinAiScoreMeaningPage({
                 </div>
               );
             case "recheck-free":
-              // The page's own free re-test: the same on-device estimator the
-              // homepage runs, embedded after the band guidance so a visitor
-              // can re-score a revised draft without leaving the page.
+              // A guide teaches; it does not embed the working tool. Hand the
+              // reader to the tool's own page (the homepage, /#tool), where
+              // the estimator lives in one place.
               return (
                 <div key={sec.id} id="recheck-anchor" className="ss-anchor">
                   <Section id={sec.id} title={sec.title} lead={sec.body} band>
-                    <BrowserAiEstimate strings={t} language="en" />
+                    <a className="ss-cta-primary" href="/#tool">
+                      {t.headerCta}
+                    </a>
                   </Section>
                 </div>
               );
