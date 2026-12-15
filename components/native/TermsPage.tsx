@@ -9,7 +9,6 @@ import { SiteHeader, SiteFooter } from "../../components/site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
 import {
   PageHero,
-  Prose,
   ItemBlocks,
   type DocContent,
 } from "./doc";
@@ -46,7 +45,6 @@ export function TermsPage({
           <div className="doc-main">
             {c.sections.map((sec) => (
               <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>
-                {sec.body ? <Prose text={sec.body} k={`${sec.id}-body`} /> : null}
                 {sec.items ? <ItemBlocks items={sec.items} k={sec.id} /> : null}
               </Section>
             ))}
