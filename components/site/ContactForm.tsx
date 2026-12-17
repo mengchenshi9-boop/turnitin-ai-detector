@@ -16,6 +16,7 @@ type FormState = "idle" | "missing" | "sending" | "sent" | "error";
 
 export default function ContactForm({ strings: t }: { strings: UiStrings }) {
   const [state, setState] = useState<FormState>("idle");
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
 
@@ -37,36 +38,80 @@ export default function ContactForm({ strings: t }: { strings: UiStrings }) {
     }
   }
 
+  // Read the fields from the form's own elements, not from state: a visitor
+  // who fills the form before React hydrates (or whose typing raced the
+  // hydration) has correct values in the DOM that state never saw, and only
+  // the DOM guarantees the message reaches the Worker.
+  function fieldValues(form: HTMLFormElement) {
+    const value = (selector: string) =>
+      (form.querySelector(selector) as HTMLInputElement | HTMLTextAreaElement | null)?.value ?? "";
+    return {
+      name: value('input[name="name"]'),
+      email: value('input[name="email"]'),
+      message: value('textarea[name="message"]'),
+    };
+  }
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (state === "sending") return;
-    if (!ready) {
+    const values = fieldValues(event.currentTarget);
+    const filled =
+      values.email.trim().length > 3 && values.message.trim().length > 0;
+    if (!filled) {
       setState("missing");
       return;
     }
     setState("sending");
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          email: email.trim(),
-          message: message.trim(),
-          path: typeof window === "undefined" ? "/" : window.location.pathname,
-        }),
-      });
-      if (!response.ok) throw new Error(`status ${response.status}`);
-      setState("sent");
-    } catch {
-      setState("error");
+    const body = JSON.stringify({
+      name: values.name.trim(),
+      email: values.email.trim(),
+      message: values.message.trim(),
+      path: typeof window === "undefined" ? "/" : window.location.pathname,
+    });
+    // Delivery first: a transient failure (a network blip or a 5xx from the
+    // Worker while D1 hiccups) is retried once before the form admits
+    // defeat, so one hiccup never silently loses a visitor's message. A
+    // 4xx is the form's own fault (bad input, rate limit) and retrying
+    // cannot help it.
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const response = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body,
+        });
+        if (response.ok) {
+          setState("sent");
+          return;
+        }
+        if (response.status >= 500) continue;
+        break;
+      } catch {
+        continue;
+      }
     }
+    setState("error");
   }
 
   return (
-    <form className="contact-form" data-shipsite-contact onSubmit={submit}>
+    <form
+      className="contact-form"
+      data-shipsite-contact
+      method="post"
+      action="/api/contact"
+      onSubmit={submit}
+    >
       <label className="contact-field">
         <span>{t.contactName}</span>
-        <input name="name" type="text" autoComplete="name" placeholder={t.contactPlaceholderName} />
+        <input
+          name="name"
+          type="text"
+          autoComplete="name"
+          placeholder={t.contactPlaceholderName}
+          value={name}
+          onChange={(event) => setName(event.target.value)}
+        />
       </label>
       <label className="contact-field">
         <span>{t.contactEmail}</span>

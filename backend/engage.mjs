@@ -4,24 +4,38 @@ import { id, json, nowIso, rateLimited, visitorKey } from "./store.mjs";
 
 export async function contact(env, request) {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  // Two bodies arrive: the hydrated form posts JSON, and a click that lands
+  // before React hydrates (or with JavaScript off) posts the form natively.
+  // Both must store the message — the native one is the fallback that keeps
+  // a visitor's note from being lost to a hydration race.
+  const nativeForm = (request.headers.get("content-type") || "").includes("form-urlencoded");
   let body;
   try {
-    body = await request.json();
+    if (nativeForm) {
+      body = Object.fromEntries((await request.formData()).entries());
+    } else {
+      body = await request.json();
+    }
   } catch {
     return json({ error: "invalid_json" }, 400);
   }
+  // Back to the form either way: a native submit must never leave the
+  // visitor sitting on a bare JSON answer. The hydrated path ignores these
+  // responses (it reads them with fetch), only the fallback follows them.
+  const back = (ok) =>
+    new Response(null, { status: 303, headers: { location: `/contact/?${ok ? "sent" : "error"}=1` } });
   const email = typeof body.email === "string" ? body.email.trim() : "";
   const message = typeof body.message === "string" ? body.message.trim() : "";
   const name = typeof body.name === "string" ? body.name.trim() : "";
-  if (!message) return json({ error: "invalid_message" }, 400);
-  if (!/^[^@\s]+@[^@\s]+$/.test(email)) return json({ error: "invalid_email" }, 400);
-  if (name.length > 200) return json({ error: "invalid_name" }, 400);
-  if (message.length > 20000) return json({ error: "message_too_long" }, 400);
+  if (!message) return nativeForm ? back(false) : json({ error: "invalid_message" }, 400);
+  if (!/^[^@\s]+@[^@\s]+$/.test(email)) return nativeForm ? back(false) : json({ error: "invalid_email" }, 400);
+  if (name.length > 200) return nativeForm ? back(false) : json({ error: "invalid_name" }, 400);
+  if (message.length > 20000) return nativeForm ? back(false) : json({ error: "message_too_long" }, 400);
   // Generous but present: retries, a chatty visitor and QA's scripted
   // batteries (e2e + real-use + replays, one shared egress IP) all fit with
   // room to spare; the cap only stops one address flooding the inbox.
   if (await rateLimited(env, request, { table: "shipsite_contact_messages", windowSeconds: 3600, limit: 240 })) {
-    return json({ error: "rate_limited" }, 429);
+    return nativeForm ? back(false) : json({ error: "rate_limited" }, 429);
   }
   const path = typeof body.path === "string" ? body.path.slice(0, 200) : "/contact/";
   // Storage failures answer a stable code — the handler never throws past
@@ -32,9 +46,9 @@ export async function contact(env, request) {
     ).bind(id("msg"), path, JSON.stringify({ name, email, message }), visitorKey(request), nowIso()).run();
   } catch (error) {
     console.error("contact storage failed", error);
-    return json({ error: "storage_unavailable" }, 503);
+    return nativeForm ? back(false) : json({ error: "storage_unavailable" }, 503);
   }
-  return json({ ok: true });
+  return nativeForm ? back(true) : json({ ok: true });
 }
 
 export async function events(env, request) {
