@@ -137,39 +137,39 @@
     },
     {
       "id": "real-false-positives",
-      "title": "Real false positives: human-written essays flagged as AI",
-      "body": "Both detectors estimate, and both sometimes flag writing that a human wrote. That is not a rare edge case — it is the first thing to understand before you trust any score, theirs or ours.",
+      "title": "Human writing flagged: the record on both sides",
+      "body": "Neither tool is immune, and neither are we: GPTZero and Turnitin have both placed prose a person wrote in the AI column. Hold on to that fact before you weigh any score — theirs, or the estimate this page gives you.",
       "items": [
         {
-          "title": "It happens, on both sides",
-          "body": "Independent reviews have documented false positives on human-written text, and Turnitin's own guidance tells educators not to act on an AI writing indicator alone. GPTZero publishes a similar caution for its scores. A detector estimates style signals; it cannot know who typed the words."
+          "title": "It has happened with each",
+          "body": "Testers working independently of either vendor have caught both tools marking text that a person actually wrote. Turnitin's answer is to tell educators an AI writing indicator must never be the only basis for a decision, and GPTZero ships a matching caution alongside its scores. The honest framing: a detector reads style signals and guesses — it has no way of knowing whose hands produced the text."
         },
         {
-          "title": "Why honest writing gets caught",
-          "body": "Short, formal, evenly structured sentences share signals with machine-generated text, so an honestly written paragraph can read as AI. The full mechanics — predictability, uniform rhythm, segment sums — are explained once, in detail, on [why false positives happen](/turnitin-ai-score-meaning/#false-positive-causes)."
+          "title": "Why honest prose can score high",
+          "body": "Writing that is formal, compact and evenly paced carries the same statistical signature as machine output, which is how a paragraph you typed yourself can come back flagged. The mechanics behind it — predictability, uniform rhythm, how segment scores add up — are laid out once, in depth, on [why false positives happen](/turnitin-ai-score-meaning/#false-positive-causes)."
         },
         {
-          "title": "What it means for the choice",
-          "body": "Because any detector can flag honest work, a pre-check is for revision, not for reassurance. If a paragraph is flagged, rewrite it in your own voice — [the honest guide](/how-to-lower-turnitin-ai-score/) walks through each step — and keep your drafts and notes as your record."
+          "title": "What to do about a flag",
+          "body": "Treat a pre-check as an editing tool, not a clearance certificate. Where a passage comes back flagged, rework it in your own voice — [the honest guide](/how-to-lower-turnitin-ai-score/) takes you through it step by step — and hold on to your drafts and notes, which are your record if a flag ever follows you to school."
         }
       ]
     },
     {
       "id": "billing-pitfalls",
-      "title": "Billing and cancellation pitfalls: checked on both sides",
-      "body": "Both sides were checked on 28 Nov 2026. If you ever pay for a detector, these are the things to verify before the first charge, not after.",
+      "title": "Billing and cancellation pitfalls, checked",
+      "body": "We went through both sides' billing terms on 28 Nov 2026. Whichever detector you ever pay for, confirm the points below before the first charge lands — not once it has.",
       "items": [
         {
-          "title": "GPTZero: subscriptions that auto-renew",
-          "body": "GPTZero's paid individual and team plans are subscriptions that renew automatically, with annual billing saving 45% over monthly. Its pricing page does not publish the paid prices in plain text, so check the current figures and the renewal terms there before you subscribe, and cancel through its own account settings."
+          "title": "GPTZero: renewal by default",
+          "body": "GPTZero's individual and team plans run as subscriptions that keep renewing on their own, with annual billing costing 45% less than monthly. Its pricing page leaves the actual figures out of plain text, so look up the live numbers and the renewal terms there before subscribing — and note that cancelling happens inside its account settings."
         },
         {
-          "title": "This site: free stays free",
-          "body": "The self-check on this page is $0 with no account, and there is no trial that quietly turns into a charge. Paid plans exist for people who want more volume — Pro and Scholar, cancel at any time — with the current prices and the refund terms stated on the [pricing page](/pricing/)."
+          "title": "Here, the free check never bills",
+          "body": "The self-check on this page costs nothing and asks for no account, and no trial is waiting to flip into a charge. The paid tiers — Pro and Scholar, each cancellable at any time — exist for higher volume, and their prices plus the refund terms sit in the open on the [pricing page](/pricing/)."
         },
         {
-          "title": "Before you pay for any detector",
-          "body": "Whatever the product, read three things first: the renewal price after any intro period, where the cancellation control lives, and whether your text is uploaded or checked locally. The free check here needs none of that — nothing is charged and nothing is uploaded."
+          "title": "Three questions to ask before paying any detector",
+          "body": "Settle three things up front, whatever the product: what a renewal costs once an intro rate expires, which page holds the cancel control, and whether your text is sent to a server or read on your own machine. The check on this page sidesteps all three — no payment, and nothing leaves your device."
         }
       ]
     },
