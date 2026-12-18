@@ -28,7 +28,7 @@
         },
         {
           "title": "Your device scores every sentence",
-          "body": "A classifier running in your browser reads the text sentence by sentence and estimates how much of it reads as ai generated text. The analysis happens on your machine, so the speed depends on your device, not on a distant server."
+          "body": "The model itself is downloaded with this page, so once it has loaded the check even runs with the connection offline — nothing is sent anywhere while your text is being scored."
         },
         {
           "title": "Read your ai score and the highlights",
@@ -93,7 +93,7 @@
       "items": [
         {
           "title": "It is not Turnitin's official score",
-          "body": "We cannot see the model inside Turnitin's institutional system, so no independent tool can promise the same number. Treat our estimate as a preparation step: if it flags heavy AI patterns, a teacher's detector may too."
+          "body": "Use the estimate as a preparation step: if it flags heavy AI patterns, a teacher's detector may flag them too. The reverse holds as well — a low estimate means the text reads as your own writing, though one careful read-through before you submit is still worth it."
         },
         {
           "title": "False positives are real",
@@ -103,7 +103,39 @@
           "title": "Detection keeps changing",
           "body": "Detectors and AI models both evolve, so the same text can score differently over time and across tools. For how Turnitin's own indicator behaves and what its scores mean, read [how accurate the Turnitin ai detector is](/turnitin-ai-detector-accuracy/), then [what an AI score means in practice](/turnitin-ai-score-meaning/)."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Reading the estimate at a glance",
+        "columns": [
+          "What you see",
+          "What it can mean",
+          "What to do"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "A low estimate",
+              "The text does not carry the patterns detectors punish",
+              "One careful read-through, then submit"
+            ]
+          },
+          {
+            "cells": [
+              "A few highlighted sentences",
+              "Those passages read as AI-likely — often formal, even, predictable prose",
+              "Rewrite them in your own words"
+            ]
+          },
+          {
+            "cells": [
+              "A high estimate on your own writing",
+              "A known false-positive pattern, not proof against you",
+              "Add your own analysis, and keep your drafts and notes"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-13"
+      }
     },
     {
       "id": "privacy",
@@ -113,12 +145,64 @@
     {
       "id": "pricing",
       "title": "Is Turnitin's AI detector free?",
-      "body": "No — you cannot buy Turnitin's AI detector as a student. It is sold inside institutional licenses that schools and universities purchase: there is no personal plan, no per-check price, and you never run the official check on your own draft before submitting. Individual tools like ours charge only for optional cloud deep scans — see [the pricing page](/pricing/) — while the check on this page stays free."
+      "body": "No — you cannot buy Turnitin's AI detector as a student. It is sold inside institutional licenses that schools and universities purchase: there is no personal plan, no per-check price, and you never run the official check on your own draft before submitting. Individual tools like ours charge only for optional cloud deep scans — see [the pricing page](/pricing/) — while the check on this page stays free.",
+      "table": {
+        "caption": "Who can buy what",
+        "columns": [
+          "What you are weighing",
+          "Turnitin's official check",
+          "The check on this page"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Sold to",
+              "Schools and universities, inside an institutional license",
+              "Nobody — it is free"
+            ]
+          },
+          {
+            "cells": [
+              "Personal plan or per-check price",
+              "None",
+              "None needed"
+            ]
+          },
+          {
+            "cells": [
+              "Running it on your own draft before submitting",
+              "Never",
+              "That is what it is for"
+            ]
+          },
+          {
+            "cells": [
+              "What costs money here",
+              "—",
+              "Only the optional cloud deep scans"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-13"
+      }
     },
     {
       "id": "not-affiliated",
       "title": "Independent, and honest about it",
-      "body": "Turnitin AI Detector is an independent site run by its owner. It is not affiliated with, endorsed by, or connected to Turnitin, LLC ([the company behind the official detector](https://www.turnitin.com/press/turnitin-announces-ai-writing-detector-and-ai-writing-resource-center-for-educators)) or any university. We do not sell anything that claims to rewrite or disguise your writing — tools that promise to beat a detector sit badly with academic integrity, and we will not take that trade. If a result here looks wrong or a feature is missing, [tell us through the message form on our contact page](/contact/) and include the text you checked and the score you expected."
+      "items": [
+        {
+          "title": "An independent site",
+          "body": "Turnitin AI Detector is an independent site run by its owner. It is not affiliated with, endorsed by, or connected to Turnitin, LLC ([the company behind the official detector](https://www.turnitin.com/press/turnitin-announces-ai-writing-detector-and-ai-writing-resource-center-for-educators)) or any university."
+        },
+        {
+          "title": "No rewriting or disguise tools",
+          "body": "We do not sell anything that claims to rewrite or disguise your writing — tools that promise to beat a detector sit badly with academic integrity, and we will not take that trade."
+        },
+        {
+          "title": "Tell us when a result looks wrong",
+          "body": "If a result here looks wrong or a feature is missing, [tell us through the message form on our contact page](/contact/) and include the text you checked and the score you expected."
+        }
+      ]
     },
     {
       "id": "start-now",
@@ -128,21 +212,53 @@
     {
       "id": "why-free",
       "title": "Why it's free: no upload, no sign-up, no charge at all",
-      "body": "The check on this page costs nothing and asks for no account. That is the whole deal — there is no trial waiting to become a bill.",
+      "body": "The check on this page costs nothing and asks for no account — there is no trial waiting to become a bill.",
       "items": [
         {
           "title": "No upload",
-          "body": "Your draft is scored on your own device. Nothing you paste leaves the browser, so there is no copy of your essay sitting on a server — nothing to leak, nothing to sell, nothing to keep."
+          "body": "Your draft is scored on your own device; nothing you paste leaves the browser, so no copy of your essay sits on a server — nothing to leak, nothing to sell, nothing to keep."
         },
         {
           "title": "No sign-up",
-          "body": "No email address, no student ID, no password. Open the page, paste your text, read the estimate. We never learn who you are, because we never need to."
+          "body": "No email, no student ID, no password. Open the page, paste your text, read the estimate — we never learn who you are, because we never need to."
         },
         {
           "title": "No charge — and no trial that quietly becomes one",
-          "body": "Plenty of 'free' AI detectors run you into a trial that silently rolls into a full year's subscription, and still flag purely human writing as AI. This site does neither: the check is free, permanently, there is no card to enter, and we say plainly what an estimate can and cannot tell you."
+          "body": "Plenty of 'free' AI detectors run you into a trial that silently rolls into a full year's subscription — and still flag purely human writing as AI. This site does neither: no card to enter, free permanently, and plain about what an estimate can and cannot tell you."
         }
-      ]
+      ],
+      "table": {
+        "caption": "This page versus a typical 'free' detector",
+        "columns": [
+          "What you weigh",
+          "This page",
+          "A typical 'free' detector"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Card or payment details",
+              "Never asked for",
+              "Taken for a trial that rolls into a subscription"
+            ]
+          },
+          {
+            "cells": [
+              "Score on purely human writing",
+              "An honest estimate you can interrogate sentence by sentence",
+              "Can still flag it as AI"
+            ]
+          },
+          {
+            "cells": [
+              "How long it stays free",
+              "Permanently — no card, no trial",
+              "Until the trial ends"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-13"
+      }
     },
     {
       "id": "where-it-runs",

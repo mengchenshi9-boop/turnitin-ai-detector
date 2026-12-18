@@ -88,6 +88,50 @@ function Figure({ img, wide }: { img: Img; wide?: boolean }) {
   );
 }
 
+/** Code-drawn data-flow figure for the where-it-runs section: the whole path
+ *  the text takes, with the server leg struck out — the section's facts, drawn. */
+function DataFlow() {
+  return (
+    <figure className="flow-fig">
+      <div className="flow-track">
+        <span className="flow-node"><strong>Your text</strong> pasted on this page</span>
+        <span className="flow-arrow" aria-hidden="true">→</span>
+        <span className="flow-node"><strong>This tab&rsquo;s classifier</strong> scores it on your device</span>
+        <span className="flow-arrow" aria-hidden="true">→</span>
+        <span className="flow-node"><strong>Your result</strong> on your screen</span>
+      </div>
+      <div className="flow-track">
+        <span className="flow-node flow-cut">Our server — never contacted, nothing stored</span>
+      </div>
+      <figcaption>The chain stops at your own device: no upload, no queue, no copy on a server.</figcaption>
+    </figure>
+  );
+}
+
+/** Code-drawn sample of the result panel for the what-it-looks-at section —
+ *  an illustration, clearly labelled, never a live-looking fake result. */
+function SampleResult() {
+  return (
+    <figure className="sample-fig">
+      <div
+        className="sample-panel"
+        role="img"
+        aria-label="Illustration of the result panel: a whole-document estimate of 12 percent, with one example sentence marked as reading as your own writing and one marked as reading as AI-likely."
+      >
+        <div className="sample-score">
+          <span className="sample-num">12%</span>
+          <span className="sample-label">estimated AI share, whole document</span>
+        </div>
+        <ul className="sample-lines">
+          <li className="sample-line" data-level="human">This sentence reads as your own writing.</li>
+          <li className="sample-line" data-level="ai">This even, formal sentence reads as AI-likely.</li>
+        </ul>
+      </div>
+      <figcaption>An illustration of the result panel — your estimate is computed on the text you paste, in your browser.</figcaption>
+    </figure>
+  );
+}
+
 export function HomePage({ route, content, config }: { route: Route; content: PageContent; config: SiteConfig }) {
   const t = uiStringsFor("en");
   const c = content as unknown as HomeContent;
@@ -143,6 +187,7 @@ export function HomePage({ route, content, config }: { route: Route; content: Pa
                       <p>{renderBody(item.body, `${sec.id}-item-${i}`)}</p>
                     </div>
                   ))}
+                  {sec.table ? <DataTable table={sec.table} k={sec.id} /> : null}
                   {sec.image ? <Figure img={sec.image} wide /> : null}
                 </Section>
               );
@@ -173,7 +218,14 @@ export function HomePage({ route, content, config }: { route: Route; content: Pa
             case "not-affiliated":
               return (
                 <Section key={sec.id} id={sec.id} title={sec.title}>
-                  <p>{sec.body ? renderBody(sec.body, `${sec.id}-body`) : null}</p>
+                  {sec.items?.length
+                    ? sec.items.map((item, i) => (
+                        <div key={i} className="limit-item">
+                          <h3>{item.title}</h3>
+                          <p>{renderBody(item.body, `${sec.id}-item-${i}`)}</p>
+                        </div>
+                      ))
+                    : <p>{sec.body ? renderBody(sec.body, `${sec.id}-body`) : null}</p>}
                 </Section>
               );
             case "why-free":
@@ -188,6 +240,9 @@ export function HomePage({ route, content, config }: { route: Route; content: Pa
                       <p>{renderBody(item.body, `${sec.id}-item-${i}`)}</p>
                     </div>
                   ))}
+                  {sec.id === "where-it-runs" ? <DataFlow /> : null}
+                  {sec.id === "what-it-looks-at" ? <SampleResult /> : null}
+                  {sec.table ? <DataTable table={sec.table} k={sec.id} /> : null}
                 </Section>
               );
             case "not-turnitin-score":
@@ -242,8 +297,8 @@ export function HomePage({ route, content, config }: { route: Route; content: Pa
               );
             default:
               return (
-                <Section key={sec.id} id={sec.id} title={sec.title}>
-                  <p>{sec.body ? renderBody(sec.body, `${sec.id}-body`) : null}</p>
+                <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>
+                  {sec.table ? <DataTable table={sec.table} k={sec.id} /> : null}
                 </Section>
               );
           }
