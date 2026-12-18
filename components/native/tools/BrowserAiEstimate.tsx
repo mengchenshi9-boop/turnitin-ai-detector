@@ -72,7 +72,16 @@ const saveFreeUsage = (n: number) => {
   }
 };
 
-export default function BrowserAiEstimate({ strings: t, language = "en" }: { strings: UiStrings; language?: string }) {
+export default function BrowserAiEstimate({
+  strings: t,
+  language = "en",
+  noPro = false,
+}: {
+  strings: UiStrings;
+  language?: string;
+  /** Pages that sell nothing (no prices on the page) omit the deep-scan link. */
+  noPro?: boolean;
+}) {
   const [text, setText] = useState("");
   const [state, setState] = useState<"idle" | "working" | "success" | "error">("idle");
   const [result, setResult] = useState<Estimate | null>(null);
@@ -429,9 +438,11 @@ export default function BrowserAiEstimate({ strings: t, language = "en" }: { str
             {t.samplesCredit}
           </span>
         </div>
-        <a className="ss-link deep-scan-link" href="/pricing/">
-          {t.tryDeepScan}
-        </a>
+        {noPro ? null : (
+          <a className="ss-link deep-scan-link" href="/pricing/">
+            {t.tryDeepScan}
+          </a>
+        )}
       </div>
     </section>
   );

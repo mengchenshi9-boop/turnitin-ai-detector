@@ -18,6 +18,7 @@ import {
   Lead,
   type DocContent,
 } from "./doc";
+import BrowserAiEstimate from "./tools/BrowserAiEstimate";
 
 export function HowToLowerTurnitinAiScorePage({
   route,
@@ -42,11 +43,15 @@ export function HowToLowerTurnitinAiScorePage({
           // render through Lead (markdown resolved), not Section's lead prop.
           const body = sec.body ? <Lead text={sec.body} k={sec.id} /> : null;
           switch (sec.id) {
-            case "free-recheck-between-drafts":
-              // The page's named advantage: the free loop, on the band.
+            case "re-check-free-after-each-edit":
+              // The page's named advantage: the free loop, on the band. The
+              // on-device estimator sits right under the section body so the
+              // visitor can paste and re-test after each rewrite step; the
+              // step items follow below the tool.
               return (
                 <Section key={sec.id} id={sec.id} title={sec.title} band>
                   {body}
+                  <BrowserAiEstimate strings={t} language="en" noPro />
                   <ItemBlocks items={sec.items} k={sec.id} />
                   {sec.table ? <DataTable table={sec.table} k={sec.id} /> : null}
                 </Section>

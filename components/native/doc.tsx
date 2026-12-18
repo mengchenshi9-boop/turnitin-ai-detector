@@ -31,6 +31,9 @@ export type DocContent = {
   description?: string;
   h1?: string;
   heroText?: string;
+  /** One short tool hint, rendered once directly under the h1. */
+  heroHint?: string;
+  lastUpdated?: string;
   ctas?: { label: string; href: string; primary?: boolean }[];
   sections: DocSection[];
   faq?: { question: string; answer: string }[];
@@ -101,7 +104,13 @@ export function PageHero({ c }: { c: DocContent }) {
     <div className="page-hero">
       <div className="shell page-hero-inner">
         <h1 className="page-hero-title">{c.h1 ?? c.title}</h1>
+        {c.heroHint ? <p className="page-hero-hint">{c.heroHint}</p> : null}
         {c.heroText ? <p className="page-hero-lead">{c.heroText}</p> : null}
+        {c.lastUpdated ? (
+          <p className="page-hero-updated">
+            Page last updated <time dateTime={c.lastUpdated}>{c.lastUpdated}</time>.
+          </p>
+        ) : null}
         {ctas.length ? (
           <div className="page-hero-ctas">
             {ctas.map((cta, i) =>
