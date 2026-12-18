@@ -100,7 +100,7 @@ export function GptzeroVsTurnitinPage({
         <Closing
           id="check-now"
           title={t.closeBackTitle}
-          line={t.closeBackLine}
+          line={t.closeSelfCheckLine}
           action={
             <a className="ss-cta-primary" href={c.ctas?.[0]?.href ?? "/#tool"}>
               {c.ctas?.[0]?.label ?? t.headerCta}

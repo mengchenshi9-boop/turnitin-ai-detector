@@ -34,10 +34,17 @@ export function PrivacyPage({
       <main id="main">
         <PageHero c={c} />
 
+        {/* Each section's body renders once: as the section lead, or as a
+            paragraph beside its item blocks when a section has them. */}
         <div className="legal-doc">
           {c.sections.map((sec) => (
-            <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>
-              {sec.body ? <Prose text={sec.body} k={`${sec.id}-body`} /> : null}
+            <Section
+              key={sec.id}
+              id={sec.id}
+              title={sec.title}
+              lead={sec.items ? undefined : sec.body}
+            >
+              {sec.items ? <Prose text={sec.body} k={`${sec.id}-body`} /> : null}
               {sec.items ? <ItemBlocks items={sec.items} k={sec.id} /> : null}
               {sec.image ? <Figure img={sec.image} wide /> : null}
             </Section>

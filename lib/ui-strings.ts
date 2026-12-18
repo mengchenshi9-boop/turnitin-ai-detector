@@ -116,6 +116,11 @@ const primary = {
   closeBackTitle: "Check your draft now",
   closeBackLine:
     "Paste a draft and see your estimated AI-writing share — free, in your browser, nothing uploaded.",
+  // /gptzero-vs-turnitin/ only: its closing band sits under a section that
+  // already carries the "paste, free, in your browser" claim, so the line
+  // here points back at it instead of repeating it.
+  closeSelfCheckLine:
+    "The self-check above is ready — run it on whatever you are about to submit.",
 
   // Pricing page tier cards (the amounts are the pricing contract's own;
   // the copy's wording carries each plan's details)
