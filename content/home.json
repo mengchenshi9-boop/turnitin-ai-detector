@@ -1,7 +1,7 @@
 {
   "title": "Turnitin AI Detector – Free AI Score Check",
   "description": "Free Turnitin AI detector that runs in your browser. Paste your essay, get an estimated AI score and per-sentence highlights. No signup required, nothing uploaded.",
-  "lastUpdated": "2026-12-13",
+
   "h1": "Turnitin AI Detector",
   "heroText": "Paste your essay and get an estimated AI score in seconds, with each sentence highlighted by how likely it reads as AI-generated. This free ai checker runs entirely in your browser — no signup required, nothing you paste is uploaded, and your text is never stored. It is an ai detection estimate to check yourself before you submit, not an official Turnitin result.",
   "ctas": [
@@ -24,15 +24,15 @@
       "steps": [
         {
           "title": "Paste your text",
-          "body": "Paste your essay, chapter or report into the box. Plain text is enough — no formatting or citation cleanup needed. A typical essay of a few thousand words is checked in seconds."
+          "body": "Paste your essay, chapter or report into the box. Plain text is enough, and a typical essay is checked in seconds."
         },
         {
           "title": "Your device scores every sentence",
-          "body": "The model itself is downloaded with this page, so once it has loaded the check even runs with the connection offline — nothing is sent anywhere while your text is being scored."
+          "body": "The model downloads with this page, so the check even runs offline — and nothing is sent anywhere while your text is scored."
         },
         {
           "title": "Read your ai score and the highlights",
-          "body": "You get one estimated AI-writing share for the whole text and a likelihood indicator on each sentence. Use the highlights to see which parts a detector would look at hardest."
+          "body": "One estimated AI-writing share for the whole text, plus a likelihood marker on each sentence, shows what a detector would look at hardest."
         }
       ],
       "table": {
@@ -133,8 +133,7 @@
               "Add your own analysis, and keep your drafts and notes"
             ]
           }
-        ],
-        "lastCheckedAt": "2026-12-13"
+        ]
       }
     },
     {
@@ -182,8 +181,7 @@
               "Only the optional cloud deep scans"
             ]
           }
-        ],
-        "lastCheckedAt": "2026-12-13"
+        ]
       }
     },
     {
@@ -256,8 +254,7 @@
               "Until the trial ends"
             ]
           }
-        ],
-        "lastCheckedAt": "2026-12-13"
+        ]
       }
     },
     {
@@ -307,20 +304,37 @@
       "id": "who-uses-it",
       "title": "Who uses it before submitting",
       "body": "The same thirty-second habit, at three different desks:",
-      "items": [
-        {
-          "title": "Students before an essay deadline",
-          "body": "Paste the draft the night before, read the highlights, rewrite the flagged sentences in your own words, and submit something you can defend."
-        },
-        {
-          "title": "Thesis and dissertation writers",
-          "body": "Chapters accumulate over months and borrow phrasing from many sources. A whole-document estimate catches the accumulated pattern one chapter at a time, before the final submission."
-        },
-        {
-          "title": "Non-native English writers",
-          "body": "Formal, evenly structured academic English is exactly what detectors flag most — sometimes for writing that is entirely your own. Checking before submission shows you which passages read as risky, so you can add your own analysis where it counts."
-        }
-      ]
+      "table": {
+        "caption": "Who checks, when, and what the highlights show",
+        "columns": [
+          "Who",
+          "When they check",
+          "What the highlights show"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Students before an essay deadline",
+              "The night before, on the finished draft",
+              "Which sentences to rewrite in their own words, so they submit something they can defend"
+            ]
+          },
+          {
+            "cells": [
+              "Thesis and dissertation writers",
+              "One chapter at a time, over months",
+              "The accumulated pattern chapters borrow from many sources, caught before the final submission"
+            ]
+          },
+          {
+            "cells": [
+              "Non-native English writers",
+              "Before submission",
+              "Which formal, evenly structured passages risk a false flag, so they can add their own analysis where it counts"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "faq",
@@ -330,16 +344,27 @@
     {
       "id": "free-faq",
       "title": "Common questions: is it really free, and how many checks?",
-      "items": [
-        {
-          "title": "Is it really free?",
-          "body": "Yes. No card, no trial, no meter that flips to a paywall after three checks. The whole-document estimate, the per-sentence highlights and the download of your results all cost nothing, on every visit."
-        },
-        {
-          "title": "How many times can I check?",
-          "body": "40 checks a month, counted in your own browser and reset at the start of each month. No account is involved — the count is yours, kept on your device, and signing up for one would change nothing about the estimate."
-        }
-      ]
+      "table": {
+        "caption": "The two free-use questions, answered",
+        "columns": [
+          "Question",
+          "Answer"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Is it really free?",
+              "Yes — no card, no trial, no meter that flips to a paywall after three checks. The whole-document estimate, the per-sentence highlights and the download of your results all cost nothing, on every visit."
+            ]
+          },
+          {
+            "cells": [
+              "How many times can I check?",
+              "40 checks a month, counted in your own browser and reset at the start of each month. No account is involved — the count is yours, kept on your device, and signing up for one would change nothing about the estimate."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "check-now",

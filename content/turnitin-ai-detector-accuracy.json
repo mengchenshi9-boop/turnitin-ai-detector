@@ -210,7 +210,17 @@
     {
       "id": "lower-false-positive-risk",
       "title": "How to lower your false-positive risk before you submit",
-      "body": "You cannot change the detector, but you can change the two things a wrong flag turns on: how your sentences read, and what evidence you can show if one is questioned. The full honest method — varying sentence rhythm, anchoring every claim in specifics, keeping your writing trail, and self-checking the finished draft before the deadline — is the four-step loop in [How to Lower a Turnitin AI Score — Honest Ways](/how-to-lower-turnitin-ai-score/), and the steps live only there. For how the number reads band by band, see [What Your Turnitin AI Score Means](/turnitin-ai-score-meaning/)."
+      "body": "You cannot change the detector, but you can change the two things a wrong flag turns on: how your sentences read, and what evidence you can show if one is questioned.",
+      "items": [
+        {
+          "title": "The honest four-step loop",
+          "body": "Varying sentence rhythm, anchoring every claim in specifics, keeping your writing trail, and self-checking the finished draft before the deadline — the full method is in [How to Lower a Turnitin AI Score — Honest Ways](/how-to-lower-turnitin-ai-score/), and the steps live only there."
+        },
+        {
+          "title": "How the number reads, band by band",
+          "body": "See [What Your Turnitin AI Score Means](/turnitin-ai-score-meaning/) for what each band means and which one matters for your deadline."
+        }
+      ]
     },
     {
       "id": "check-free",

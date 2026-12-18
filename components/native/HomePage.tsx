@@ -262,6 +262,7 @@ export function HomePage({ route, content, config }: { route: Route; content: Pa
                       </div>
                     ))}
                   </div>
+                  {sec.table ? <DataTable table={sec.table} k={sec.id} /> : null}
                 </Section>
               );
             case "check-now":

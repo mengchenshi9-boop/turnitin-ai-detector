@@ -95,6 +95,7 @@ export default function ContactForm({ strings: t }: { strings: UiStrings }) {
   }
 
   return (
+    <>
     <form
       className="contact-form"
       data-shipsite-contact
@@ -157,7 +158,8 @@ export default function ContactForm({ strings: t }: { strings: UiStrings }) {
           {statusText()}
         </p>
       </div>
-      <p className="contact-note">{t.contactPrivacyNote}</p>
     </form>
+    <p className="contact-note">{t.contactPrivacyNote}</p>
+    </>
   );
 }
