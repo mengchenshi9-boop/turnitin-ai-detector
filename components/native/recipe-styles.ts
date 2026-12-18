@@ -191,7 +191,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;hei
 /* FAQ items are quiet open cards: the question is an h3, the answer a p. */
 .faq-item{background:var(--card);border-radius:12px;padding:16px 18px;}
 .faq-item h3{margin:0 0 8px;font-size:16px;font-weight:600;color:var(--text);line-height:1.45;}
-.faq-item>p{margin:0;padding:0;color:var(--text-dim);font-size:15px;max-inline-size:75ch;}
+.faq-item>p{margin:0;padding:0;color:var(--text-dim);}
 blockquote{border-inline-start:3px solid var(--accent);padding-inline-start:18px;color:var(--text-dim);}
 code{font-size:14px;background:var(--card);border-radius:6px;padding:2px 6px;}
 .ss-cta-primary{display:inline-flex;align-items:center;min-height:48px;padding:13px 26px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:16px;text-decoration:none;border:2px solid var(--ink);transition:background 150ms,transform 120ms;}

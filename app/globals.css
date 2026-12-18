@@ -49,3 +49,40 @@
 .ss-anchor { scroll-margin-block-start: var(--space-xl); }
 /* Narrow screens: never crush a table column below its words (QA: "AI score" wrapped at 71px on 390px); the .ss-scroll wrapper scrolls instead. */
 .ss-scroll > table :where(th, td) { min-inline-size: 9ch; }
+
+/* One spacing token between every pair of same-level sections, band or not
+   (QA: band transitions carried two paddings, 144–227px against a 72px median).
+   The frame rule zeroes the second section's top padding only between two
+   non-band sections, so every pair here ends at exactly one token, and a band
+   keeps its own inner padding above its heading. */
+.ss-section + .ss-section { padding-block-start: 0; }
+.ss-section:has(+ .ss-band) { padding-block-end: 0; }
+.ss-section.ss-band { padding-block-start: var(--ss-section); }
+
+/* One measure per role across the page (QA route-1: stacked text blocks used
+   three widths, 704/880/1164, and their right edges jumped from block to
+   block): every reading block — heading, lead, flow copy, list, table note,
+   tool hint — sits on the one 880px lead measure, so the right edges line up.
+   Specificity 0,2,0 so it beats the recipe's 64ch/70ch caps and the frame's
+   0,1,0 flow caps whatever the stylesheet order. */
+.ss-section :is(h2, h3, h4) { max-inline-size: min(var(--ss-lead), 100%); }
+.ss-section :is(p, ul, ol, blockquote, dd, figcaption, .table-note, .tool-hint, .tool-note, .ss-legend, .ss-tool-note) { max-inline-size: min(var(--ss-lead), 100%); }
+.ss-hero-intro :is(p) { max-inline-size: min(var(--ss-lead), 100%); }
+:is(.ss-hero, .ss-tool) :is(.tool-hint, .tool-note, p, .table-note):not(.sample-line) { max-inline-size: min(var(--ss-lead), 100%); }
+
+/* Code-drawn landing points for the homepage's long read: the data-flow
+   figure (where-it-runs) and the labelled sample result panel (what-it-looks-at). */
+.flow-fig, .sample-fig { margin: 0; }
+.flow-fig .flow-track { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); margin-block-end: var(--space-xs); }
+.flow-fig .flow-node { border: 1px solid var(--line-soft); border-radius: var(--radius-control); background: var(--surface-alt); color: var(--ink); padding: 0.5rem 0.75rem; font-size: var(--step--1); }
+.flow-fig .flow-node strong { display: block; font-size: var(--step-0); }
+.flow-fig .flow-arrow { color: var(--text-dim); }
+.flow-fig .flow-node.flow-cut { border-style: dashed; background: transparent; color: var(--text-dim); text-decoration: line-through; }
+.flow-fig figcaption, .sample-fig figcaption { margin-block-start: var(--space-xs); color: var(--text-dim); font-size: var(--step--1); }
+.sample-fig .sample-panel { max-inline-size: var(--ss-lead); border: 1px solid var(--line-soft); border-radius: var(--radius); background: var(--surface); color: var(--ink); padding: var(--space-s-m); }
+.sample-fig .sample-score { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-xs-s); margin-block-end: var(--space-s); }
+.sample-fig .sample-num { font-size: var(--step-3); font-weight: 700; }
+.sample-fig .sample-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2xs-xs); }
+.sample-fig .sample-line { padding: 0.35rem 0.5rem; border-radius: 0.35rem; }
+.sample-fig .sample-line[data-level="human"] { border: 1px solid var(--line-soft); }
+.sample-fig .sample-line[data-level="ai"] { background: var(--mark); }

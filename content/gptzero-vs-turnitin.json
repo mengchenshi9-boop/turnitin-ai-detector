@@ -2,7 +2,7 @@
   "title": "GPTZero vs Turnitin: Which to Use Before You Submit",
   "description": "GPTZero and Turnitin serve different jobs. Compare free access, privacy, pricing and accuracy, and pick the right AI check before you submit your essay.",
   "h1": "GPTZero vs Turnitin: Which AI Detector to Use Before You Submit",
-  "heroText": "Short answer: they are not rivals in the same race. Turnitin's AI writing indicator is an institutional tool your school runs after you submit; GPTZero is a standalone detector anyone can use. If you are a student who wants a private estimate before submitting, the free self-check on this page runs entirely in your browser, needs no sign-up, and shows an estimated AI-writing share plus a per-sentence highlight.",
+  "heroText": "Short answer: they are not rivals in the same race. On this page: the one-line verdict, a table comparing access, privacy and price across all three options, the places GPTZero genuinely does better, the billing pitfalls on both sides, and the gap between Turnitin's lab claims and classroom results. If you are a student who wants a private estimate before submitting, the free self-check at the bottom runs entirely in your browser, needs no sign-up, and shows an estimated AI-writing share plus a per-sentence highlight.",
   "ctas": [
     {
       "label": "Run the free self-check",
@@ -214,6 +214,11 @@
           "body": "Detection is one signal in an academic misconduct review, not proof. Turnitin itself says AI scores should inform a conversation, not end one. What to do next is covered on our [AI score meaning](/turnitin-ai-score-meaning/) page."
         }
       ]
+    },
+    {
+      "id": "faq",
+      "title": "GPTZero vs Turnitin: frequently asked questions",
+      "body": "Short answers to the questions students ask most before choosing a detector."
     },
     {
       "id": "free-self-check",
