@@ -227,7 +227,9 @@ code{font-size:14px;background:var(--card);border-radius:6px;padding:2px 6px;}
 /* Page hero: h1, one lead, the page's CTAs on the site ground. */
 .page-hero{padding:56px 0 10px;}
 .page-hero-title{font-size:clamp(2.05rem,4vw,2.8rem);line-height:1.13;max-width:34ch;margin:0 0 16px;text-wrap:balance;}
+.page-hero-hint{font-size:15px;line-height:1.55;font-weight:600;color:var(--ink,#1d2733);max-width:64ch;margin:0 0 14px;padding:10px 14px;background:var(--surface-alt,#f0e9d8);border-radius:8px;}
 .page-hero-lead{font-size:1.06rem;line-height:1.65;color:var(--text-dim);max-width:64ch;margin:0 0 22px;text-wrap:pretty;}
+.page-hero-updated{font-size:13.5px;color:var(--text-dim);margin:-12px 0 22px;}
 .page-hero-ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
 /* Desktop: the quiet CTA sits on the page's shared second column line (the
    same 14rem label column + gap the section bodies use), not wherever the

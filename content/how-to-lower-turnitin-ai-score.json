@@ -2,11 +2,13 @@
   "title": "How to Lower a Turnitin AI Score Honestly – Guide",
   "description": "Honest ways to lower a Turnitin AI score: rewrite flagged sentences, vary rhythm, add your own voice, then re-check free after each edit. No bypass tools.",
   "h1": "How to Lower a Turnitin AI Score (Honestly)",
+  "lastUpdated": "2026-12-18",
+  "heroHint": "Rewrite one flagged stretch, paste it into the free check below, and re-test after every step to watch the highlights change.",
   "heroText": "You wrote the paper yourself, the score came out high anyway, and submission is close. The honest fix is not a trick that hides AI traces — it is rewriting the flagged sentences in your own voice, varying your rhythm, grounding the argument in your own reading, and re-checking after each edit. This guide walks you through each step, and tells you what never works so you do not waste your deadline on it.",
   "ctas": [
     {
       "label": "Check my text free",
-      "href": "/",
+      "href": "#re-check-free-after-each-edit",
       "primary": true
     },
     {
@@ -18,26 +20,22 @@
     {
       "id": "why-your-score-came-out-high",
       "title": "Why your score came out high",
-      "body": "AI writing detectors do not read for meaning. They measure how your sentences are built: if every sentence is roughly the same length, every word choice is the most predictable one, and the rhythm never surprises the reader, the whole passage looks machine-made — even when you wrote every word of it. That is why a high score is an estimate, not evidence of misconduct: Turnitin's own guidance tells educators to treat the number as the start of a conversation, and its design goal is a very low false positive rate, not zero false positives. False positives happen to honest students for exactly the reason above — clean, formulaic academic prose reads as AI.\n\nOne thing to keep straight before we start: this site is not affiliated with Turnitin, and every score on it, including the official-style percentage, is an estimate from a detector model — not a match for the number your university sees. We say it once here and let the steps speak for the rest.",
+      "body": "AI writing detectors do not read for meaning. They measure how your sentences are built: if every sentence is roughly the same length, every word choice is the most predictable one, and the rhythm never surprises the reader, the whole passage looks machine-made — even when you wrote every word of it. That is why a high score is an estimate, not evidence of misconduct: Turnitin's own guidance tells educators to treat the number as the start of a conversation, and its design goal is a very low false positive rate, not zero false positives.\n\nOne thing to keep straight before we start: this site is not affiliated with Turnitin, and every score on it, including the official-style percentage, is an estimate from a detector model — not a match for the number your university sees. We say it once here and let the steps speak for the rest.",
       "items": [
         {
-          "title": "Uniform rhythm is the trigger",
-          "body": "The detector reads statistical texture, not authorship. Consistent sentence length and predictable word patterns raise the score; varied, uneven writing lowers it."
+          "title": "Uniform rhythm is the trigger, and where false positives come from",
+          "body": "The detector reads statistical texture, not authorship. Consistent sentence length and predictable word patterns raise the score; varied, uneven writing lowers it. Formal templates, heavily edited prose and non-native phrasing can all produce that even, predictable rhythm, so if your draft scored high, that texture, not cheating, is usually the cause."
         },
         {
           "title": "An estimate, not a verdict",
           "body": "A percentage is the model's best guess about how much text looks AI-written. It can be wrong in both directions, which is why institutions are told not to act on it alone."
-        },
-        {
-          "title": "Where false positives come from",
-          "body": "Formal templates, heavily edited prose and non-native phrasing can all produce even, predictable rhythm. If your draft scored high, that texture — not cheating — is usually the cause."
         }
       ]
     },
     {
       "id": "rewrite-the-flagged-sentences",
       "title": "Step 1: Rewrite the flagged sentences first",
-      "body": "Do not rewrite the whole paper. The score concentrates where the detector flags specific stretches, so start there. Paste your draft into the [free checker](/) and look at the sentence-level highlights: they show which sentences carry the AI-like pattern, not just how much of the paper does.",
+      "body": "Do not rewrite the whole paper. The score concentrates where the detector flags specific stretches, so start there. Paste your draft into the [free checker](#re-check-free-after-each-edit) and look at the sentence-level highlights: they show which sentences carry the AI-like pattern, not just how much of the paper does.",
       "items": [
         {
           "title": "Find the flagged stretches",
@@ -113,7 +111,7 @@
     {
       "id": "re-check-free-after-each-edit",
       "title": "Step 4: Re-check free after each edit",
-      "body": "Work in a loop: rewrite one flagged section, re-check, read the new highlights, move on. The [free checker](/) runs entirely in your browser — no signup, and your text is not stored — so you can re-score a revision in seconds and see exactly which sentences still read as AI.",
+      "body": "Work in a loop: rewrite one flagged section, re-check, read the new highlights, move on. The checker below runs entirely in your browser, with no signup, and your text is not stored, so you can re-score a revision in seconds and see exactly which sentences still read as AI.",
       "items": [
         {
           "title": "One section per pass",
@@ -128,6 +126,49 @@
           "body": "For a full-document cloud scan with faster results and saved history across drafts, that is what the paid plans on [our pricing page](/pricing/) add. The browser checker stays free either way."
         }
       ]
+    },
+    {
+      "id": "how-the-score-moves",
+      "title": "How the score actually moves, pass by pass",
+      "body": "If you are working out how to lower a Turnitin AI score, know first that the number does not fall in even steps. Each pass removes a different kind of AI-like texture, so the movement is largest where the flagged writing was most generic, and later passes often shift the percentage less while still clearing highlights. No tool can promise a fixed drop per pass, and this browser estimate will not match the number your university sees; judge a draft by the shape of the movement and the signals below, not by any promised figure.\n\nAs you go, watch three signals. The longest highlighted stretch should break up, highlights should scatter instead of clustering in whole paragraphs, and sentences you wrote from your own reading should stay unhighlighted. When every remaining highlight is a sentence you have deliberately chosen to keep as it is, further passes are buying almost nothing.",
+      "table": {
+        "caption": "The typical shape of movement across rewrite passes",
+        "columns": ["Pass", "What you did", "What the score usually does", "Signal to watch"],
+        "rows": [
+          {
+            "cells": [
+              "First pass",
+              "Rewrite the most generic highlighted sentences in your own words",
+              "Usually the largest single drop, as the biggest flagged stretches break up",
+              "The longest highlighted stretch splits into short pieces"
+            ]
+          },
+          {
+            "cells": [
+              "Second pass",
+              "Vary sentence length and rhythm across the paragraphs still flagged",
+              "A smaller, uneven drop; a pass can sometimes move little",
+              "Highlights scatter instead of clustering in whole paragraphs"
+            ]
+          },
+          {
+            "cells": [
+              "Third pass",
+              "Add your own evidence, sources and voice",
+              "Steady but modest movement, and it holds",
+              "New sentences drawn from your own reading stay unhighlighted"
+            ]
+          },
+          {
+            "cells": [
+              "Later passes",
+              "Re-check, then touch only what is still flagged",
+              "Diminishing returns; only small changes",
+              "Every remaining highlight is one you chose to keep"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "when-to-talk-to-your-instructor",
@@ -169,7 +210,7 @@
     },
     {
       "question": "How many times can I re-check my text for free?",
-      "answer": "The browser checker is free to use with no signup, so you can re-run it after every edit during your revision — there is no count to keep track of. For long documents it processes text in segments with a per-check limit; the paid cloud plans handle full documents in one pass."
+      "answer": "The browser checker is free to use with no signup, and it allows 40 checks a month, counted on your own device: more than enough to re-run after every edit during a revision. For long documents it processes text in segments with a per-check limit; the paid cloud plans handle full documents in one pass."
     }
   ]
 }
