@@ -1,0 +1,103 @@
+{
+  "title": "About This Site – How Our AI Score Estimates Work",
+  "description": "What this independent AI detector site is, how its AI score estimates are produced in your browser, what they do and do not mean, and how your text stays private.",
+  "h1": "About This Site: How Our AI Score Estimates Work",
+  "heroText": "This is an independent AI writing detection tool with no affiliation to Turnitin. The AI score you see here is an estimate produced on your own device — never Turnitin's official result, and we claim no match rate against it. Below is exactly how the estimate is made, what it means, and what happens to your text.",
+  "ctas": [
+    {
+      "label": "Run a free AI score check",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See paid deep scans",
+      "href": "/pricing/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "independent-estimate",
+      "title": "Independent, and honest about it",
+      "body": "We built this site because students before a deadline need a truthful pre-submission check, not a clone site promising a number it cannot verify.",
+      "items": [
+        {
+          "title": "No affiliation with Turnitin",
+          "body": "Turnitin is a registered product of its own company, sold to institutions. This site is run independently, has no connection to it, and does not present itself as official in any way."
+        },
+        {
+          "title": "An estimate, not the official result",
+          "body": "The score here is our own model's estimate of AI-written share in your text. It is not Turnitin's result, and we make no claim about how closely it matches what your institution's system would show."
+        }
+      ]
+    },
+    {
+      "id": "how-the-estimate-is-made",
+      "title": "How the free estimate is produced",
+      "body": "The whole check runs in your browser, which is what makes it both instant to start and private.",
+      "items": [
+        {
+          "title": "The model downloads with the page",
+          "body": "When you open the checker, the detection model loads alongside the page itself. There is no server round trip for your text and nothing to install."
+        },
+        {
+          "title": "Each sentence is scored on your device",
+          "body": "The model evaluates your text sentence by sentence, marking how likely each one is to be AI-written, and combines those into one whole-text estimated AI-writing share."
+        }
+      ]
+    },
+    {
+      "id": "free-tier",
+      "title": "What the free tier includes",
+      "body": "The free check is the whole entry point: no account, no friction.",
+      "items": [
+        {
+          "title": "Paste and check on the spot",
+          "body": "Paste your draft into the checker and get your estimate immediately — no signup required."
+        },
+        {
+          "title": "Your text never leaves your device",
+          "body": "Because scoring happens in the browser, your text is processed on your device: it is never uploaded and never stored."
+        }
+      ]
+    },
+    {
+      "id": "what-the-score-means",
+      "title": "What the score does and does not represent",
+      "body": "Read the number as a signal, not a verdict.",
+      "items": [
+        {
+          "title": "A signal, not proof",
+          "body": "The estimate shows where your text carries patterns a model reads as AI-like. It cannot show who wrote the text or whether any misconduct occurred."
+        },
+        {
+          "title": "False positives are real",
+          "body": "Human-written text can be flagged. That is true of every detector, ours included, which is why we publish what the score means rather than promising accuracy."
+        },
+        {
+          "title": "Both sides keep changing",
+          "body": "Detection models and AI writing models both evolve over time, so today's estimate is a snapshot, not a permanent judgment of your draft."
+        }
+      ]
+    },
+    {
+      "id": "speed-and-paid-tier",
+      "title": "A note on speed",
+      "body": "The free tier promises no speed: it completes the check, but a long draft may take its time and the page stays usable while it runs. Deep scans with faster results are the paid tier — see /pricing/ for what it includes."
+    },
+    {
+      "id": "what-we-dont-do",
+      "title": "What this site will not do",
+      "body": "We do detection and honest interpretation only. We do not humanize text, rewrite drafts to evade detectors, or help anyone bypass AI detection — no exceptions, on this page or anywhere on the site."
+    },
+    {
+      "id": "next-steps",
+      "title": "Where to go from here",
+      "body": "If a sentence-level marker worries you, read our guide to the Turnitin AI score meaning (/turnitin-ai-score-meaning/) for score bands and false positives, then our honest revision guide on how to lower your Turnitin AI score (/how-to-lower-turnitin-ai-score/) — rewriting in your own voice, not gaming a detector."
+    },
+    {
+      "id": "contact-and-policies",
+      "title": "Contact and feedback",
+      "body": "Questions, corrections or feedback about how this site works? Reach us any time through the contact page at /contact/ — we read everything. The fine print lives in our /privacy/, /terms/, /refund/ and /cookies/ pages."
+    }
+  ]
+}

@@ -306,6 +306,17 @@
       "navLabel": "Lower Your AI Score",
       "lastModified": "2026-12-11",
       "canonical": "/how-to-lower-turnitin-ai-score/"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "role": "about",
+      "title": "About This Site – How Our AI Score Estimates Work",
+      "description": "What this independent AI detector site is, how its AI score estimates are produced in your browser, what they do and do not mean, and how your text stays private.",
+      "index": true,
+      "navLabel": "About",
+      "lastModified": "2026-12-23",
+      "canonical": "/about/"
     }
   ],
   "nav": [
@@ -337,6 +348,10 @@
         {
           "label": "Lower Your AI Score",
           "href": "/how-to-lower-turnitin-ai-score/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
         }
       ]
     }
@@ -1970,6 +1985,10 @@
         {
           "label": "Lower Your AI Score",
           "href": "/how-to-lower-turnitin-ai-score/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
         }
       ]
     },
