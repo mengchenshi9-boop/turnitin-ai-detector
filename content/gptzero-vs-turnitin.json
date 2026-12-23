@@ -161,7 +161,7 @@
       "items": [
         {
           "title": "GPTZero: renewal by default",
-          "body": "GPTZero's individual and team plans run as subscriptions that keep renewing on their own, with annual billing costing 45% less than monthly. Its pricing page leaves the actual figures out of plain text, so look up the live numbers and the renewal terms there before subscribing — and note that cancelling happens inside its account settings."
+          "body": "GPTZero's individual and team plans run as subscriptions that keep renewing on their own, with annual billing cheaper than monthly (the figure is in the section above). Its pricing page leaves the actual figures out of plain text, so look up the live numbers and the renewal terms there before subscribing — and note that cancelling happens inside its account settings."
         },
         {
           "title": "Here, the free check never bills",
@@ -237,7 +237,7 @@
     },
     {
       "question": "Is GPTZero free to use?",
-      "answer": "Yes, GPTZero's pricing page advertises a free detection tier alongside paid individual and team plans, with annual billing saving 45% as of 28 Nov 2026. The page does not publish the paid plan prices in plain text, so check its pricing page for current figures. The free check on this site is free with no account."
+      "answer": "Yes, GPTZero's pricing page advertises a free detection tier alongside paid individual and team plans with an annual option as of 28 Nov 2026. The page does not publish the paid plan prices in plain text, so check its pricing page for current figures. The free check on this site is free with no account."
     },
     {
       "question": "Can my school see that I used GPTZero or this site?",
@@ -281,7 +281,7 @@
             "name": "Is GPTZero free to use?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, GPTZero's pricing page advertises a free detection tier alongside paid individual and team plans, with annual billing saving 45% as of 28 Nov 2026. The page does not publish the paid plan prices in plain text, so check its pricing page for current figures. The free check on this site is free with no account."
+              "text": "Yes, GPTZero's pricing page advertises a free detection tier alongside paid individual and team plans with an annual option as of 28 Nov 2026. The page does not publish the paid plan prices in plain text, so check its pricing page for current figures. The free check on this site is free with no account."
             }
           },
           {
