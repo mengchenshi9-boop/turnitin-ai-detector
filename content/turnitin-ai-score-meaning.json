@@ -191,7 +191,7 @@
     {
       "id": "recheck-free",
       "title": "Re-test free after you revise",
-      "body": "See whether a rewrite worked: open the free check on the homepage, paste your revised text, and the check runs in your browser — an estimated AI score plus a highlight on every sentence, nothing uploaded, no account."
+      "body": "See whether a rewrite worked: open the free check on the homepage, paste your revised text, and the check runs in your browser — an estimated AI score plus a highlight on every sentence, nothing uploaded, no account. For who runs this site and how the estimate is calculated, read [about this site](/about/)."
     },
     {
       "id": "faq",
