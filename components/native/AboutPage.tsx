@@ -58,7 +58,7 @@ export function AboutPage({
             band={sec.id === "what-the-score-means" || sec.id === "how-the-estimate-is-made"}
           >
             {sec.items ? <ItemBlocks items={sec.items} k={sec.id} /> : null}
-            {!sec.items ? <p>{withRouteLinks(renderBody(sec.body ?? "", sec.id))}</p> : null}
+            {/* A section without items shows its body once, as the lead above. */}
           </Section>
         ))}
 
