@@ -1,10 +1,12 @@
 // GPTZero vs Turnitin (/gptzero-vs-turnitin/)
 // The deciding question before a submission: which detector to run, and
-// what the difference actually is. Composition: the one-line verdict, the
-// deciding-facts table on the cream band (who can use it / where text goes /
-// price, three columns), GPTZero's three real strengths, real false
-// positives, billing pitfalls, the school gap, when-to-use-which — and the
-// free browser self-check embedded right on the page.
+// what the difference actually is. Composition: the disagreement test (a
+// verbatim public-domain excerpt any reader can run through both detectors
+// and the site's own self-check), the deciding-facts table on the cream band
+// (who can use it / where text goes / price, three columns), GPTZero's three
+// real strengths, real false positives, billing pitfalls, the school gap,
+// when-to-use-which — and the free browser self-check embedded right on the
+// page.
 
 import { Fragment } from "react";
 import { Section, Closing } from "../../components/Layout";
@@ -15,6 +17,7 @@ import {
   DataTable,
   ItemBlocks,
   FaqList,
+  StepsList,
   renderBody,
   type DocContent,
 } from "./doc";
@@ -42,6 +45,36 @@ export function GptzeroVsTurnitinPage({
 
         {c.sections.map((sec) => {
           switch (sec.id) {
+            case "disagreement-test":
+              // The disagreement test: one verbatim public-domain excerpt,
+              // labelled with its source, and the four steps that turn two
+              // conflicting reports into something the reader can judge.
+              return (
+                <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>
+                  {sec.quote ? (
+                    <figure className="source-quote">
+                      <blockquote>{sec.quote.text}</blockquote>
+                      <figcaption>
+                        {sec.quote.source}
+                        {sec.quote.sourceUrl ? (
+                          <>
+                            {" "}
+                            <a
+                              href={sec.quote.sourceUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              Source
+                            </a>
+                          </>
+                        ) : null}
+                      </figcaption>
+                    </figure>
+                  ) : null}
+                  {sec.steps ? <StepsList steps={sec.steps} k={sec.id} /> : null}
+                  {sec.note ? <p>{renderBody(sec.note, `${sec.id}-note`)}</p> : null}
+                </Section>
+              );
             case "where-gptzero-stronger":
               return (
                 <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>

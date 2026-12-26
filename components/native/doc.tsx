@@ -23,6 +23,10 @@ export type DocSection = {
   items?: Item[];
   table?: TableSpec;
   image?: Img;
+  /** A verbatim excerpt with its named source (public-domain reference text). */
+  quote?: { text: string; source: string; sourceUrl?: string };
+  /** One closing note after the section's steps or items. */
+  note?: string;
   /** One-line tool invitation, verbatim from the owner (may be zh-CN). */
   toolLine?: string;
 };

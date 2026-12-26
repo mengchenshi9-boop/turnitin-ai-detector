@@ -17,9 +17,33 @@
   ],
   "sections": [
     {
-      "id": "one-line-verdict",
-      "title": "Why do GPTZero and Turnitin disagree?",
-      "body": "First, read the report labels. A Turnitin similarity score describes text matches, not AI writing. Comparing it with a GPTZero AI result won’t tell you which detector is right. Next, check the version: did you test one paragraph but submit the whole paper? Even on identical text, two detectors can flag different passages. Don’t average their scores. If a passage is questioned, bring the draft history and source notes for that passage to your instructor and ask which wording raised concern."
+      "id": "disagreement-test",
+      "title": "Two reports disagree? Test the same known passage",
+      "body": "You don't have to take either report on faith. Below is the opening of \"The Gift of the Magi\", a short story O. Henry published in 1905 and now in the public domain — a passage whose human authorship is not in dispute. Run it through both detectors and through the free self-check on this page, and the disagreement becomes something you can judge instead of something you have to guess at.",
+      "quote": {
+        "text": "One dollar and eighty-seven cents. That was all. And sixty cents of it was in pennies. Pennies saved one and two at a time by bulldozing the grocer and the vegetable man and the butcher until one’s cheeks burned with the silent imputation of parsimony that such close dealing implied. Three times Della counted it. One dollar and eighty-seven cents. And the next day would be Christmas.",
+        "source": "Verbatim opening of O. Henry, “The Gift of the Magi” (1905), public domain.",
+        "sourceUrl": "https://www.gutenberg.org/ebooks/7256"
+      },
+      "steps": [
+        {
+          "title": "Paste the exact passage into both detectors — and the self-check below",
+          "body": "Copy the excerpt exactly as printed, word for word, into GPTZero, into your school's Turnitin draft folder if you have access, and into the free self-check on this page. Same text, same version, three results."
+        },
+        {
+          "title": "A heavy AI flag on this passage is a false positive, checkable sentence by sentence",
+          "body": "The excerpt is verbatim from a known published human author, so any detector calling it heavily AI-written is wrong by definition. Go through its result sentence by sentence: the sentences it highlights are the ones its model misread, and you can see that with your own eyes."
+        },
+        {
+          "title": "Compare which sentences each report highlights, and against what stated evidence",
+          "body": "Two reports that highlight different sentences are measuring different things. A highlight that comes with a stated reason — burstiness, perplexity, a match to a training pattern — is an argument you can weigh. A highlight with no reason attached is not proof; it is a claim."
+        },
+        {
+          "title": "Only then decide whether to change the essay — and bring draft history to the instructor",
+          "body": "If your own draft's flagged passages read nothing like the misjudged excerpt, the scores say more about the detector than about you. Keep your draft history and source notes for the flagged passages, and take them to your instructor: that is the evidence that actually settles a dispute."
+        }
+      ],
+      "note": "Two cautions that still apply to every run: a Turnitin similarity score describes text matches, not AI writing, so it was never comparable with a GPTZero AI result in the first place; and always test the same version you will submit, because a detector run on one paragraph can flag differently than a run on the whole paper. Never average the numbers."
     },
     {
       "id": "comparison-table",
@@ -223,7 +247,7 @@
     {
       "id": "free-self-check",
       "title": "Run the free self-check right here",
-      "body": "You do not need to leave this page: paste your text below and the check runs in your browser — an estimated AI-writing share plus a per-sentence highlight, nothing uploaded, no account. Try it with a paragraph you are unsure about, then weigh it against the verdict and the table above."
+      "body": "You do not need to leave this page: paste your text below and the check runs in your browser — an estimated AI-writing share plus a per-sentence highlight, nothing uploaded, no account. Try it with a paragraph you are unsure about, then weigh it against the comparison table above and the disagreement test at the top of the page."
     }
   ],
   "faq": [

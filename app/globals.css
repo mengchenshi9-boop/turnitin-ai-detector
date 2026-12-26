@@ -70,6 +70,25 @@
 .ss-hero-intro :is(p) { max-inline-size: min(var(--ss-lead), 100%); }
 :is(.ss-hero, .ss-tool) :is(.tool-hint, .tool-note, p, .table-note):not(.sample-line) { max-inline-size: min(var(--ss-lead), 100%); }
 
+/* A verbatim reference excerpt with its named source (the disagreement test
+   on /gptzero-vs-turnitin/: a public-domain passage any reader can re-run
+   through every detector). Same panel tokens as the homepage's sample figure. */
+.source-quote { margin: 0; }
+.source-quote blockquote {
+  max-inline-size: min(var(--ss-lead), 100%);
+  margin: 0;
+  border: 1px solid var(--line-soft);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: var(--space-s-m);
+}
+.source-quote figcaption {
+  margin-block-start: var(--space-xs);
+  color: var(--text-dim);
+  font-size: var(--step--1);
+}
+
 /* Code-drawn landing points for the homepage's long read: the data-flow
    figure (where-it-runs) and the labelled sample result panel (what-it-looks-at). */
 .flow-fig, .sample-fig { margin: 0; }
