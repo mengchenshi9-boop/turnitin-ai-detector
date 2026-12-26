@@ -59,6 +59,14 @@
    the frame's top padding above its heading (QA: headings sat 0px below a
    band edge). */
 .ss-section:has(+ .ss-band) { padding-block-end: 0; }
+/* A section whose heading follows a full-width band needs the band edge to
+   read as a break, not as the heading's own border (post-launch re-check of
+   ver_95661dc3-bce: "Three things GPTZero really does better" sat its
+   heading 0px below the comparison band's background change): one extra
+   token of the site's own scale above the heading, inside that section. */
+section#where-gptzero-stronger {
+  padding-block-start: calc(var(--ss-section) + var(--space-m-l));
+}
 
 /* One measure per role across the page (QA route-1: stacked text blocks used
    three widths, 704/880/1164, and their right edges jumped from block to
