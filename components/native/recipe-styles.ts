@@ -191,7 +191,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;hei
 /* FAQ items are quiet open cards: the question is an h3, the answer a p. */
 .faq-item{background:var(--card);border-radius:12px;padding:16px 18px;}
 .faq-item h3{margin:0 0 8px;font-size:16px;font-weight:600;color:var(--text);line-height:1.45;}
-.faq-item>p{margin:0;padding:0;color:var(--text-dim);}
+.faq-item>p{margin:0;padding:0;color:var(--text-dim);max-inline-size:64ch;}
 blockquote{border-inline-start:3px solid var(--accent);padding-inline-start:18px;color:var(--text-dim);}
 code{font-size:14px;background:var(--card);border-radius:6px;padding:2px 6px;}
 .ss-cta-primary{display:inline-flex;align-items:center;min-height:48px;padding:13px 26px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:16px;text-decoration:none;border:2px solid var(--ink);transition:background 150ms,transform 120ms;}
@@ -228,7 +228,7 @@ code{font-size:14px;background:var(--card);border-radius:6px;padding:2px 6px;}
 .page-hero{padding:56px 0 10px;}
 .page-hero-title{font-size:clamp(2.05rem,4vw,2.8rem);line-height:1.13;max-width:34ch;margin:0 0 16px;text-wrap:balance;}
 .page-hero-hint{font-size:15px;line-height:1.55;font-weight:600;color:var(--ink,#1d2733);max-width:64ch;margin:0 0 14px;padding:10px 14px;background:var(--surface-alt,#f0e9d8);border-radius:8px;}
-.page-hero-lead{font-size:1.06rem;line-height:1.65;color:var(--text-dim);max-width:min(var(--ss-lead,880px),100%);margin:0 0 22px;text-wrap:balance;}
+.page-hero-lead{font-size:1.06rem;line-height:1.65;color:var(--text-dim);max-width:min(var(--ss-reading,44rem),var(--ss-lead,880px),100%);margin:0 0 22px;text-wrap:balance;}
 .page-hero-updated{font-size:13.5px;color:var(--text-dim);margin:-12px 0 22px;}
 .page-hero-ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
 /* Desktop: the quiet CTA sits on the page's shared second column line (the

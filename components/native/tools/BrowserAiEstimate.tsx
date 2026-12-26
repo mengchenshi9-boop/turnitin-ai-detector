@@ -194,9 +194,16 @@ export default function BrowserAiEstimate({
 
   const onPrimary = () => analyze(text);
 
-  const loadSample = (sample: string) => {
-    setText(sample);
-    analyze(sample);
+  // Sample interactions stay separate from customer actions: an example never
+  // overwrites the visitor's draft and never spends one of the month's free
+  // checks — it shows what the tool produces on a credited sample, in place.
+  const [example, setExample] = useState<{ label: string; est: Estimate } | null>(null);
+  const tryExample = (sample: string, label: string) => {
+    try {
+      setExample({ label, est: estimateText(sample) });
+    } catch {
+      setExample(null);
+    }
   };
 
   const clear = () => {
@@ -426,17 +433,24 @@ export default function BrowserAiEstimate({
       </div>
       <div className="tool-foot">
         <p className="tool-note">{t.toolNote}</p>
-        <div className="tool-samples">
+        <div className="tool-samples" role="group" aria-label={t.samplesLabel}>
           <span className="samples-label">{t.samplesLabel}</span>
-          <button type="button" className="ss-link" data-shipsite-example onClick={() => loadSample(HUMAN_SAMPLE)}>
+          <button type="button" className="ss-link" data-shipsite-example onClick={() => tryExample(HUMAN_SAMPLE, t.sampleHumanLabel)}>
             {t.sampleHumanLabel}
           </button>
-          <button type="button" className="ss-link" data-shipsite-example onClick={() => loadSample(AI_SAMPLE)}>
+          <button type="button" className="ss-link" data-shipsite-example onClick={() => tryExample(AI_SAMPLE, t.sampleAiLabel)}>
             {t.sampleAiLabel}
           </button>
           <span className="samples-credit" data-shipsite-example-credit>
             {t.samplesCredit}
           </span>
+          {example ? (
+            <p className="example-result" data-tool-example-output role="status">
+              <strong>{example.label}</strong> — {formatNumber(example.est.pct, language)}% · {bandWord(example.est.band.key)} ·{" "}
+              {formatMessage(t.wordCount, { n: formatNumber(example.est.words, language) })}
+              <span className="example-note">{t.exampleResultNote}</span>
+            </p>
+          ) : null}
         </div>
         {noPro ? null : (
           <a className="ss-link deep-scan-link" href="/pricing/">
