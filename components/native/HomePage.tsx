@@ -132,6 +132,27 @@ function SampleResult() {
   );
 }
 
+/** Code-drawn provenance figure for the not-affiliated section — the
+ *  section's own facts, drawn: who this independent site is not connected
+ *  to, and what it does not sell. */
+function Affiliation() {
+  return (
+    <figure className="flow-fig">
+      <div className="flow-track">
+        <span className="flow-node"><strong>Turnitin AI Detector</strong> independent, run by its owner</span>
+        <span className="flow-arrow" aria-hidden="true">×</span>
+        <span className="flow-node"><strong>Turnitin, LLC</strong> not affiliated, endorsed or connected</span>
+        <span className="flow-arrow" aria-hidden="true">×</span>
+        <span className="flow-node"><strong>Any university</strong> not affiliated, endorsed or connected</span>
+      </div>
+      <div className="flow-track">
+        <span className="flow-node flow-cut"><strong>Rewriting or disguise tools</strong> not sold here</span>
+      </div>
+      <figcaption>Who this independent site is not connected to, and what it does not sell.</figcaption>
+    </figure>
+  );
+}
+
 export function HomePage({ route, content, config }: { route: Route; content: PageContent; config: SiteConfig }) {
   const t = uiStringsFor("en");
   const c = content as unknown as HomeContent;
@@ -226,6 +247,7 @@ export function HomePage({ route, content, config }: { route: Route; content: Pa
                         </div>
                       ))
                     : <p>{sec.body ? renderBody(sec.body, `${sec.id}-body`) : null}</p>}
+                  <Affiliation />
                 </Section>
               );
             case "why-free":
