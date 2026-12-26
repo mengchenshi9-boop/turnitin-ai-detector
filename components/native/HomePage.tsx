@@ -132,6 +132,27 @@ function SampleResult() {
   );
 }
 
+/** Code-drawn band scale for the FAQ section: the tool's own score bands,
+ *  drawn from the same thresholds the live result uses (bandFor() in
+ *  lib/ai-estimate-core.mjs) so the eye has something to land on. */
+function Bands() {
+  const t = uiStringsFor("en");
+  return (
+    <figure className="band-fig">
+      <div
+        className="band-track"
+        role="img"
+        aria-label="Illustration of the tool's score bands: 0–34 percent low AI likelihood, 35–64 percent medium, 65–100 percent high."
+      >
+        <span className="band-seg" data-band="low"><strong>{t.bandLow}</strong>0–34%</span>
+        <span className="band-seg" data-band="medium"><strong>{t.bandMedium}</strong>35–64%</span>
+        <span className="band-seg" data-band="high"><strong>{t.bandHigh}</strong>65–100%</span>
+      </div>
+      <figcaption>The estimate bands the on-device tool reports — the same thresholds the live result uses.</figcaption>
+    </figure>
+  );
+}
+
 /** Code-drawn provenance figure for the not-affiliated section — the
  *  section's own facts, drawn: who this independent site is not connected
  *  to, and what it does not sell. */
@@ -226,6 +247,7 @@ export function HomePage({ route, content, config }: { route: Route; content: Pa
             case "faq":
               return (
                 <Section key={sec.id} id={sec.id} title={sec.title} lead={sec.body}>
+                  <Bands />
                   <div className="faq-list">
                     {(c.faq ?? []).map((q, i) => (
                       <div key={i} className="faq-item">

@@ -197,7 +197,18 @@ export default function BrowserAiEstimate({
   // Sample interactions stay separate from customer actions: an example never
   // overwrites the visitor's draft and never spends one of the month's free
   // checks — it shows what the tool produces on a credited sample, in place.
-  const [example, setExample] = useState<{ label: string; est: Estimate } | null>(null);
+  // The sample control comes with a visible output from the first paint: the
+  // AI sample is scored eagerly, so a visitor can verify what the tool
+  // produces before clicking anything. estimateText is a pure, deterministic
+  // function of its input (lib/ai-estimate-core.mjs), so the same result
+  // renders on the server and on hydration.
+  const [example, setExample] = useState<{ label: string; est: Estimate } | null>(() => {
+    try {
+      return { label: t.sampleAiLabel, est: estimateText(AI_SAMPLE) };
+    } catch {
+      return null;
+    }
+  });
   const tryExample = (sample: string, label: string) => {
     try {
       setExample({ label, est: estimateText(sample) });
