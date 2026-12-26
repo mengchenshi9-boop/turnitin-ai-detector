@@ -2,7 +2,7 @@
   "title": "GPTZero vs Turnitin: Which to Use Before You Submit",
   "description": "GPTZero and Turnitin serve different jobs. Compare free access, privacy, pricing and accuracy, and pick the right AI check before you submit your essay.",
   "h1": "GPTZero vs Turnitin: Which AI Detector to Use Before You Submit",
-  "heroText": "Short answer: they are not rivals in the same race. On this page: the one-line verdict, a table comparing access, privacy and price across all three options, the places GPTZero genuinely does better, the billing pitfalls on both sides, and the gap between Turnitin's lab claims and classroom results. If you are a student who wants a private estimate before submitting, the free self-check at the bottom runs entirely in your browser, needs no sign-up, and shows an estimated AI-writing share plus a per-sentence highlight.",
+  "heroText": "GPTZero can give you a second opinion on a draft, but it cannot predict what your school’s Turnitin report will say. If you already have two different results, check what each report measured before changing your essay.",
   "ctas": [
     {
       "label": "Run the free self-check",
@@ -18,8 +18,8 @@
   "sections": [
     {
       "id": "one-line-verdict",
-      "title": "The one-line verdict: one runs at school, one is a quick self-check",
-      "body": "Turnitin's AI writing indicator is institutional — your school runs it after you submit, inside its LMS. GPTZero is a standalone detector anyone can open. A third option sits at the bottom of this page: the free self-check runs entirely in your browser — paste text, get an estimated AI-writing share and a per-sentence highlight — so you can try it here and then compare it against the two of them."
+      "title": "Why do GPTZero and Turnitin disagree?",
+      "body": "First, read the report labels. A Turnitin similarity score describes text matches, not AI writing. Comparing it with a GPTZero AI result won’t tell you which detector is right. Next, check the version: did you test one paragraph but submit the whole paper? Even on identical text, two detectors can flag different passages. Don’t average their scores. If a passage is questioned, bring the draft history and source notes for that passage to your instructor and ask which wording raised concern."
     },
     {
       "id": "comparison-table",
